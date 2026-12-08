@@ -1,0 +1,363 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Digital AI and creator tool subscription product listed on AI BuySelling.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Display name of the digital subscription tool."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL-safe slug for SEO and routing."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["AI Assistants", "Video & Editing", "Voice & Audio"],
+          "description": "Storefront category."
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 140,
+          "description": "Short 1-line summary shown on product cards."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 2500,
+          "description": "SEO-optimized product description."
+        },
+        "seoKeywords": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240,
+          "description": "Comma-separated SEO keywords."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300,
+          "description": "Local generated product studio asset path."
+        },
+        "deliveryTime": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "description": "Expected WhatsApp delivery timeframe."
+        },
+        "warrantyNote": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Subscription warranty guarantee note."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the product is currently available for purchase."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Catalog display priority order."
+        },
+        "features": {
+          "type": "array",
+          "description": "Up to 8 feature highlights for the product."
+        },
+        "plans": {
+          "type": "array",
+          "description": "Up to 4 pricing plan variants (Shared, Personal, etc.) in BDT."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "category",
+        "tagline",
+        "description",
+        "seoKeywords",
+        "imageUrl",
+        "deliveryTime",
+        "warrantyNote",
+        "inStock",
+        "sortOrder",
+        "features",
+        "plans",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSetting": {
+      "title": "StoreSetting",
+      "description": "Public storefront payment and WhatsApp delivery configuration.",
+      "type": "object",
+      "properties": {
+        "bkashNumber": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-]+$",
+          "description": "bKash Send Money number."
+        },
+        "nagadNumber": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-]+$",
+          "description": "Nagad Send Money number."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-]+$",
+          "description": "WhatsApp support and delivery number."
+        },
+        "announcementText": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Top storefront announcement bar copy."
+        },
+        "supportHours": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "description": "Active delivery and support hours."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "bkashNumber",
+        "nagadNumber",
+        "whatsappNumber",
+        "announcementText",
+        "supportHours",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer digital subscription order containing payment TrxID and WhatsApp PII.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^ORD-[A-Z0-9]{6,12}$",
+          "description": "Unique order reference code."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Customer full name."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 16,
+          "pattern": "^(\\+?88)?01[3-9][0-9]{8}$",
+          "description": "Customer Bangladesh WhatsApp number for delivery."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["bKash", "Nagad"],
+          "description": "Selected mobile financial service."
+        },
+        "senderNumber": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 16,
+          "pattern": "^(\\+?88)?01[3-9][0-9]{8}$",
+          "description": "Sender bKash/Nagad wallet number."
+        },
+        "trxId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30,
+          "pattern": "^[A-Za-z0-9\\-_]+$",
+          "description": "bKash or Nagad Transaction ID."
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered subscription line items (1 to 10 items)."
+        },
+        "totalBdt": {
+          "type": "number",
+          "description": "Total order amount in Bangladeshi Taka."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "processing", "delivered", "cancelled"],
+          "description": "Fulfillment lifecycle status."
+        },
+        "deliveryNote": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Admin note or delivery confirmation details."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "description": "Authenticated user UID or 'guest' for guest checkout."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "orderCode",
+        "customerName",
+        "whatsappNumber",
+        "paymentMethod",
+        "senderNumber",
+        "trxId",
+        "items",
+        "totalBdt",
+        "status",
+        "deliveryNote",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "PII-free public order status record keyed by exact orderCode for single-doc tracking.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^ORD-[A-Z0-9]{6,12}$",
+          "description": "Matching order reference code."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "processing", "delivered", "cancelled"],
+          "description": "Current fulfillment status."
+        },
+        "productSummary": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240,
+          "description": "Non-PII summary of ordered items."
+        },
+        "totalBdt": {
+          "type": "number",
+          "description": "Order total in BDT."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["bKash", "Nagad"],
+          "description": "Payment channel used."
+        },
+        "phoneLast4": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[0-9]{4}$",
+          "description": "Last 4 digits of customer WhatsApp number for verification."
+        },
+        "statusNote": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Public status update note (never includes credentials)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "orderCode",
+        "status",
+        "productSummary",
+        "totalBdt",
+        "paymentMethod",
+        "phoneLast4",
+        "statusNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Verified admin email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable digital product catalog managed by store administrators."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSetting" },
+      "description": "Public storefront configuration document (storeSettings/public)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with TrxID and WhatsApp PII; restricted to owner or admin."
+    },
+    "/orderTracking/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "PII-free single-doc order tracking status synced atomically with orders."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role directory checked by Firestore security rules."
+    }
+  }
+}

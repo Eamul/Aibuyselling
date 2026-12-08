@@ -1,0 +1,368 @@
+import { onAuthStateChanged, User } from 'firebase/auth';
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+} from 'firebase/firestore';
+import { Search } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AdminDashboard } from './components/AdminDashboard';
+import { CartCheckoutDrawer } from './components/CartCheckoutDrawer';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { Footer } from './components/Footer';
+import { ActiveView, Header } from './components/Header';
+import { Hero } from './components/Hero';
+import { HowItWorksAndFaq } from './components/HowItWorksAndFaq';
+import { ProductCard } from './components/ProductCard';
+import { ProductModal } from './components/ProductModal';
+import { TrackOrderView } from './components/TrackOrderView';
+import { DEFAULT_PRODUCTS, DEFAULT_STORE_SETTINGS } from './data/catalog';
+import { auth, db, handleFirestoreError, OperationType } from './firebase';
+import {
+  CartItem,
+  Product,
+  ProductCategory,
+  ProductPlan,
+  StoreSettings,
+} from './types';
+
+const CART_STORAGE_KEY = 'aibuyselling_cart_v1';
+
+const CATEGORIES: ('All' | ProductCategory)[] = [
+  'All',
+  'AI Assistants',
+  'Video & Editing',
+  'Voice & Audio',
+];
+
+export default function App() {
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+
+  const [activeView, setActiveView] = useState<ActiveView>('store');
+  const [trackCode, setTrackCode] = useState('');
+
+  const [products, setProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
+  const [storeSettings, setStoreSettings] = useState<StoreSettings>(
+    DEFAULT_STORE_SETTINGS,
+  );
+  const [selectedCategory, setSelectedCategory] = useState<
+    'All' | ProductCategory
+  >('All');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const [modalProduct, setModalProduct] = useState<Product | null>(null);
+  const [modalInitialPlan, setModalInitialPlan] = useState<ProductPlan | null>(
+    null,
+  );
+
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      return saved ? (JSON.parse(saved) as CartItem[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [cart]);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setAuthReady(true);
+    });
+    return unsubscribe;
+  }, []);
+
+  const loadStorefrontData = useCallback(async () => {
+    try {
+      const productsQ = query(
+        collection(db, 'products'),
+        orderBy('sortOrder', 'asc'),
+        limit(24),
+      );
+      const productsSnap = await getDocs(productsQ);
+      if (!productsSnap.empty) {
+        const loaded = productsSnap.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<Product, 'id'>),
+        }));
+        setProducts(loaded);
+      }
+
+      const settingsSnap = await getDoc(doc(db, 'storeSettings', 'public'));
+      if (settingsSnap.exists()) {
+        setStoreSettings(settingsSnap.data() as StoreSettings);
+      }
+    } catch (error) {
+      try {
+        handleFirestoreError(error, OperationType.LIST, 'products');
+      } catch (wrapped) {
+        console.error(wrapped);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    loadStorefrontData();
+  }, [loadStorefrontData]);
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((p) => {
+      const matchesCategory =
+        selectedCategory === 'All' || p.category === selectedCategory;
+      const q = searchQuery.trim().toLowerCase();
+      const matchesQuery =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.tagline.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.seoKeywords.toLowerCase().includes(q);
+      return matchesCategory && matchesQuery;
+    });
+  }, [products, selectedCategory, searchQuery]);
+
+  const handleNavigate = (view: ActiveView, sectionId?: string) => {
+    setActiveView(view);
+    if (view === 'store' && sectionId) {
+      setTimeout(() => {
+        document
+          .getElementById(sectionId)
+          ?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const addItemToCart = (product: Product, plan: ProductPlan) => {
+    setCart((prev) => {
+      const existingIdx = prev.findIndex(
+        (item) => item.productId === product.id && item.planId === plan.id,
+      );
+      if (existingIdx >= 0) {
+        return prev.map((item, idx) =>
+          idx === existingIdx
+            ? { ...item, quantity: Math.min(10, item.quantity + 1) }
+            : item,
+        );
+      }
+      return [
+        ...prev,
+        {
+          productId: product.id,
+          productName: product.name,
+          planId: plan.id,
+          planLabel: plan.label,
+          duration: plan.duration,
+          priceBdt: plan.priceBdt,
+          quantity: 1,
+          imageUrl: product.imageUrl,
+        },
+      ];
+    });
+  };
+
+  const handleQuickAdd = (product: Product, plan: ProductPlan) => {
+    addItemToCart(product, plan);
+    setCartOpen(true);
+  };
+
+  const handleBuyNow = (product: Product, plan: ProductPlan) => {
+    addItemToCart(product, plan);
+    setCartOpen(true);
+  };
+
+  const handleUpdateQty = (
+    productId: string,
+    planId: string,
+    delta: number,
+  ) => {
+    setCart((prev) =>
+      prev
+        .map((item) =>
+          item.productId === productId && item.planId === planId
+            ? { ...item, quantity: item.quantity + delta }
+            : item,
+        )
+        .filter((item) => item.quantity > 0),
+    );
+  };
+
+  const handleRemoveItem = (productId: string, planId: string) => {
+    setCart((prev) =>
+      prev.filter(
+        (item) => !(item.productId === productId && item.planId === planId),
+      ),
+    );
+  };
+
+  const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  return (
+    <ErrorBoundary>
+      <div className="min-h-screen flex flex-col bg-[#F8F9FB] text-slate-900">
+        <Header
+          announcementText={storeSettings.announcementText}
+          activeView={activeView}
+          onNavigate={handleNavigate}
+          cartCount={totalCartItems}
+          onOpenCart={() => setCartOpen(true)}
+        />
+
+        <main className="flex-1">
+          {activeView === 'store' && (
+            <>
+              <Hero
+                onBrowseCatalog={() => handleNavigate('store', 'catalog')}
+                onTrackOrder={() => handleNavigate('track')}
+              />
+
+              <section
+                id="catalog"
+                className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8"
+              >
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                  <div>
+                    <p className="text-xs font-medium text-emerald-700 mb-1.5">
+                      Featured Subscriptions
+                    </p>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+                      AI &amp; Creator Tools Catalog
+                    </h2>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="relative">
+                      <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="search"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search tools..."
+                        aria-label="Search digital tools"
+                        className="pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 w-52"
+                      />
+                    </div>
+
+                    <div
+                      className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg overflow-x-auto"
+                      role="tablist"
+                      aria-label="Filter products by category"
+                    >
+                      {CATEGORIES.map((cat) => (
+                        <button
+                          key={cat}
+                          type="button"
+                          role="tab"
+                          aria-selected={selectedCategory === cat}
+                          onClick={() => setSelectedCategory(cat)}
+                          className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            selectedCategory === cat
+                              ? 'bg-white text-slate-900 shadow-sm'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {filteredProducts.length === 0 ? (
+                  <div className="bg-white border border-slate-200 rounded-xl p-12 text-center">
+                    <p className="text-sm font-medium text-slate-900">
+                      No matching subscriptions found
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory('All');
+                        setSearchQuery('');
+                      }}
+                      className="mt-3 text-xs font-semibold text-emerald-700 hover:underline cursor-pointer"
+                    >
+                      Reset filters
+                    </button>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-7">
+                    {filteredProducts.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        onSelectProduct={(prod, plan) => {
+                          setModalProduct(prod);
+                          setModalInitialPlan(plan);
+                        }}
+                        onQuickAdd={handleQuickAdd}
+                      />
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              <HowItWorksAndFaq bkashNumber={storeSettings.bkashNumber} />
+            </>
+          )}
+
+          {activeView === 'track' && (
+            <TrackOrderView
+              initialOrderCode={trackCode}
+              user={user}
+              authReady={authReady}
+            />
+          )}
+
+          {activeView === 'admin' && (
+            <AdminDashboard
+              user={user}
+              authReady={authReady}
+              products={products}
+              storeSettings={storeSettings}
+              onRefreshStore={loadStorefrontData}
+            />
+          )}
+        </main>
+
+        <Footer storeSettings={storeSettings} onNavigate={handleNavigate} />
+
+        <ProductModal
+          product={modalProduct}
+          initialPlan={modalInitialPlan}
+          onClose={() => setModalProduct(null)}
+          onAddToCart={addItemToCart}
+          onBuyNow={handleBuyNow}
+        />
+
+        <CartCheckoutDrawer
+          open={cartOpen}
+          onClose={() => setCartOpen(false)}
+          items={cart}
+          onUpdateQty={handleUpdateQty}
+          onRemoveItem={handleRemoveItem}
+          onClearCart={() => setCart([])}
+          storeSettings={storeSettings}
+          user={user}
+          onTrackCreatedOrder={(code) => {
+            setTrackCode(code);
+            setActiveView('track');
+          }}
+        />
+      </div>
+    </ErrorBoundary>
+  );
+}

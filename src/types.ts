@@ -1,0 +1,83 @@
+export type ProductCategory = 'AI Assistants' | 'Video & Editing' | 'Voice & Audio';
+
+export interface ProductPlan {
+  id: string;
+  label: string;
+  duration: string;
+  priceBdt: number;
+  note: string;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  slug: string;
+  category: ProductCategory;
+  tagline: string;
+  description: string;
+  seoKeywords: string;
+  imageUrl: string;
+  deliveryTime: string;
+  warrantyNote: string;
+  inStock: boolean;
+  sortOrder: number;
+  features: string[];
+  plans: ProductPlan[];
+}
+
+export interface StoreSettings {
+  bkashNumber: string;
+  nagadNumber: string;
+  whatsappNumber: string;
+  announcementText: string;
+  supportHours: string;
+}
+
+export interface CartItem {
+  productId: string;
+  productName: string;
+  planId: string;
+  planLabel: string;
+  duration: string;
+  priceBdt: number;
+  quantity: number;
+  imageUrl: string;
+}
+
+export type OrderStatus = 'pending' | 'processing' | 'delivered' | 'cancelled';
+
+export interface OrderRecord {
+  id: string;
+  orderCode: string;
+  customerName: string;
+  whatsappNumber: string;
+  paymentMethod: 'bKash' | 'Nagad';
+  senderNumber: string;
+  trxId: string;
+  items: {
+    productId: string;
+    productName: string;
+    planLabel: string;
+    duration: string;
+    priceBdt: number;
+    quantity: number;
+  }[];
+  totalBdt: number;
+  status: OrderStatus;
+  deliveryNote: string;
+  userId: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface OrderTrackingRecord {
+  orderCode: string;
+  status: OrderStatus;
+  productSummary: string;
+  totalBdt: number;
+  paymentMethod: 'bKash' | 'Nagad';
+  phoneLast4: string;
+  statusNote: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}

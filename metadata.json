@@ -1,0 +1,8 @@
+{
+  "name": "AI BuySelling",
+  "description": "Buy genuine ChatGPT Plus, CapCut Pro, Descript, and ElevenLabs subscriptions in Bangladesh via bKash and Nagad with fast WhatsApp delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

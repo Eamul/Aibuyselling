@@ -1,0 +1,206 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 2 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOrderId(id) {
+      return id is string && id.size() >= 10 && id.size() <= 16 && id.matches('^ORD-[A-Z0-9]{6,12}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email == 'mdeamulmiah@gmail.com' && request.auth.token.email_verified == true)
+      );
+    }
+
+    function isValidBdPhone(phone) {
+      return phone is string && phone.size() >= 11 && phone.size() <= 16 && phone.matches('^(\\+?88)?01[3-9][0-9]{8}$');
+    }
+
+    // --- Validation Blueprints ---
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+        'name', 'slug', 'category', 'tagline', 'description', 'seoKeywords',
+        'imageUrl', 'deliveryTime', 'warrantyNote', 'inStock', 'sortOrder',
+        'features', 'plans', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'name', 'slug', 'category', 'tagline', 'description', 'seoKeywords',
+        'imageUrl', 'deliveryTime', 'warrantyNote', 'inStock', 'sortOrder',
+        'features', 'plans', 'createdAt', 'updatedAt'
+      ]) &&
+      data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+      data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 80 && data.slug.matches('^[a-z0-9\\-]+$') &&
+      data.category in ['AI Assistants', 'Video & Editing', 'Voice & Audio'] &&
+      data.tagline is string && data.tagline.size() >= 4 && data.tagline.size() <= 140 &&
+      data.description is string && data.description.size() >= 20 && data.description.size() <= 2500 &&
+      data.seoKeywords is string && data.seoKeywords.size() >= 3 && data.seoKeywords.size() <= 240 &&
+      data.imageUrl is string && data.imageUrl.size() >= 5 && data.imageUrl.size() <= 300 &&
+      data.deliveryTime is string && data.deliveryTime.size() >= 3 && data.deliveryTime.size() <= 80 &&
+      data.warrantyNote is string && data.warrantyNote.size() >= 3 && data.warrantyNote.size() <= 160 &&
+      data.inStock is bool &&
+      data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000 &&
+      data.features is list && data.features.size() >= 1 && data.features.size() <= 8 && data.features[0] is string &&
+      data.plans is list && data.plans.size() >= 1 && data.plans.size() <= 4 && data.plans[0] is map &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidStoreSetting(data) {
+      return data.keys().hasAll([
+        'bkashNumber', 'nagadNumber', 'whatsappNumber', 'announcementText', 'supportHours', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'bkashNumber', 'nagadNumber', 'whatsappNumber', 'announcementText', 'supportHours', 'updatedAt'
+      ]) &&
+      data.bkashNumber is string && data.bkashNumber.size() >= 11 && data.bkashNumber.size() <= 20 && data.bkashNumber.matches('^[0-9+\\-]+$') &&
+      data.nagadNumber is string && data.nagadNumber.size() >= 11 && data.nagadNumber.size() <= 20 && data.nagadNumber.matches('^[0-9+\\-]+$') &&
+      data.whatsappNumber is string && data.whatsappNumber.size() >= 11 && data.whatsappNumber.size() <= 20 && data.whatsappNumber.matches('^[0-9+\\-]+$') &&
+      data.announcementText is string && data.announcementText.size() >= 5 && data.announcementText.size() <= 160 &&
+      data.supportHours is string && data.supportHours.size() >= 3 && data.supportHours.size() <= 80 &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'orderCode', 'customerName', 'whatsappNumber', 'paymentMethod',
+        'senderNumber', 'trxId', 'items', 'totalBdt', 'status',
+        'deliveryNote', 'userId', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'orderCode', 'customerName', 'whatsappNumber', 'paymentMethod',
+        'senderNumber', 'trxId', 'items', 'totalBdt', 'status',
+        'deliveryNote', 'userId', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidOrderId(data.orderCode) &&
+      data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80 &&
+      isValidBdPhone(data.whatsappNumber) &&
+      data.paymentMethod in ['bKash', 'Nagad'] &&
+      isValidBdPhone(data.senderNumber) &&
+      data.trxId is string && data.trxId.size() >= 6 && data.trxId.size() <= 30 && data.trxId.matches('^[A-Za-z0-9\\-_]+$') &&
+      data.items is list && data.items.size() >= 1 && data.items.size() <= 10 && data.items[0] is map &&
+      data.totalBdt is number && data.totalBdt > 0 && data.totalBdt <= 500000 &&
+      data.status in ['pending', 'processing', 'delivered', 'cancelled'] &&
+      data.deliveryNote is string && data.deliveryNote.size() <= 600 &&
+      data.userId is string && data.userId.size() >= 3 && data.userId.size() <= 128 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidOrderTracking(data) {
+      return data.keys().hasAll([
+        'orderCode', 'status', 'productSummary', 'totalBdt',
+        'paymentMethod', 'phoneLast4', 'statusNote', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'orderCode', 'status', 'productSummary', 'totalBdt',
+        'paymentMethod', 'phoneLast4', 'statusNote', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidOrderId(data.orderCode) &&
+      data.status in ['pending', 'processing', 'delivered', 'cancelled'] &&
+      data.productSummary is string && data.productSummary.size() >= 3 && data.productSummary.size() <= 240 &&
+      data.totalBdt is number && data.totalBdt > 0 && data.totalBdt <= 500000 &&
+      data.paymentMethod in ['bKash', 'Nagad'] &&
+      data.phoneLast4 is string && data.phoneLast4.size() == 4 && data.phoneLast4.matches('^[0-9]{4}$') &&
+      data.statusNote is string && data.statusNote.size() <= 300 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Products Catalog (Public Read, Admin Write)
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) &&
+        incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // 2. Public Store Settings (Public Read, Admin Write)
+    match /storeSettings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(settingId) && isValidStoreSetting(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(settingId) && isValidStoreSetting(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // 3. Orders with Customer PII (Atomic Create, Owner/Admin Read, Admin Update)
+    match /orders/{orderId} {
+      allow get: if isValidOrderId(orderId) && (
+        isAdmin() || (isSignedIn() && existing().userId == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow create: if isValidOrderId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().orderCode == orderId &&
+        incoming().status == 'pending' &&
+        incoming().deliveryNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (isSignedIn() ? incoming().userId == request.auth.uid : incoming().userId == 'guest') &&
+        existsAfter(/databases/$(database)/documents/orderTracking/$(orderId));
+      allow update: if isAdmin() &&
+        isValidOrderId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'deliveryNote', 'updatedAt']) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidOrderId(orderId);
+    }
+
+    // 4. PII-Free Order Tracking (Single-Doc Lookup by Exact Order ID, Admin List/Update)
+    match /orderTracking/{orderId} {
+      allow get: if isValidOrderId(orderId);
+      allow list: if isAdmin();
+      allow create: if isValidOrderId(orderId) &&
+        isValidOrderTracking(incoming()) &&
+        incoming().orderCode == orderId &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/orders/$(orderId));
+      allow update: if isAdmin() &&
+        isValidOrderId(orderId) &&
+        isValidOrderTracking(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'statusNote', 'updatedAt']) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidOrderId(orderId);
+    }
+
+    // 5. Admin Directory (Locked down, read own or admin)
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+  }
+}
