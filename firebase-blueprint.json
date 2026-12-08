@@ -175,6 +175,11 @@
           "maxLength": 80,
           "description": "Customer full name."
         },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional customer email address for invoice or updates."
+        },
         "whatsappNumber": {
           "type": "string",
           "minLength": 11,
@@ -189,17 +194,16 @@
         },
         "senderNumber": {
           "type": "string",
-          "minLength": 11,
+          "minLength": 4,
           "maxLength": 16,
-          "pattern": "^(\\+?88)?01[3-9][0-9]{8}$",
-          "description": "Sender bKash/Nagad wallet number."
+          "pattern": "^([0-9]{4}|(\\+?88)?01[3-9][0-9]{8})$",
+          "description": "Full sender bKash/Nagad number or last 4 digits for verification."
         },
         "trxId": {
           "type": "string",
-          "minLength": 6,
           "maxLength": 30,
-          "pattern": "^[A-Za-z0-9\\-_]+$",
-          "description": "bKash or Nagad Transaction ID."
+          "pattern": "^([A-Za-z0-9\\-_]{4,30})?$",
+          "description": "Optional bKash or Nagad Transaction ID."
         },
         "items": {
           "type": "array",
@@ -239,6 +243,7 @@
       "required": [
         "orderCode",
         "customerName",
+        "customerEmail",
         "whatsappNumber",
         "paymentMethod",
         "senderNumber",

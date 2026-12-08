@@ -50,6 +50,7 @@ export interface OrderRecord {
   id: string;
   orderCode: string;
   customerName: string;
+  customerEmail?: string;
   whatsappNumber: string;
   paymentMethod: 'bKash' | 'Nagad';
   senderNumber: string;

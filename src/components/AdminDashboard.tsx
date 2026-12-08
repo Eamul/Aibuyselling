@@ -429,12 +429,19 @@ export function AdminDashboard({
                           <span className="text-xs font-medium text-slate-500">
                             {order.paymentMethod} · TrxID:{' '}
                             <strong className="font-mono text-slate-900">
-                              {order.trxId}
+                              {order.trxId || 'Optional / Not provided'}
                             </strong>
                           </span>
                         </div>
                         <p className="text-sm font-medium text-slate-800 mt-1">
-                          {order.customerName} ·{' '}
+                          {order.customerName}
+                          {order.customerEmail ? (
+                            <span className="text-xs font-normal text-slate-600">
+                              {' '}
+                              · {order.customerEmail}
+                            </span>
+                          ) : null}{' '}
+                          ·{' '}
                           <span className="font-mono">
                             {order.whatsappNumber}
                           </span>{' '}

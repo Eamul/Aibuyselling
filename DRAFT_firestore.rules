@@ -39,6 +39,13 @@ service cloud.firestore {
       return phone is string && phone.size() >= 11 && phone.size() <= 16 && phone.matches('^(\\+?88)?01[3-9][0-9]{8}$');
     }
 
+    function isValidSenderNumber(val) {
+      return val is string && val.size() >= 4 && val.size() <= 16 && (
+        val.matches('^[0-9]{4}$') ||
+        val.matches('^(\\+?88)?01[3-9][0-9]{8}$')
+      );
+    }
+
     // --- Validation Blueprints ---
     function isValidProduct(data) {
       return data.keys().hasAll([
@@ -85,21 +92,22 @@ service cloud.firestore {
 
     function isValidOrder(data) {
       return data.keys().hasAll([
-        'orderCode', 'customerName', 'whatsappNumber', 'paymentMethod',
+        'orderCode', 'customerName', 'customerEmail', 'whatsappNumber', 'paymentMethod',
         'senderNumber', 'trxId', 'items', 'totalBdt', 'status',
         'deliveryNote', 'userId', 'createdAt', 'updatedAt'
       ]) &&
       data.keys().hasOnly([
-        'orderCode', 'customerName', 'whatsappNumber', 'paymentMethod',
+        'orderCode', 'customerName', 'customerEmail', 'whatsappNumber', 'paymentMethod',
         'senderNumber', 'trxId', 'items', 'totalBdt', 'status',
         'deliveryNote', 'userId', 'createdAt', 'updatedAt'
       ]) &&
       isValidOrderId(data.orderCode) &&
       data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80 &&
+      data.customerEmail is string && data.customerEmail.size() <= 120 && (data.customerEmail == '' || data.customerEmail.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')) &&
       isValidBdPhone(data.whatsappNumber) &&
       data.paymentMethod in ['bKash', 'Nagad'] &&
-      isValidBdPhone(data.senderNumber) &&
-      data.trxId is string && data.trxId.size() >= 6 && data.trxId.size() <= 30 && data.trxId.matches('^[A-Za-z0-9\\-_]+$') &&
+      isValidSenderNumber(data.senderNumber) &&
+      data.trxId is string && data.trxId.size() <= 30 && (data.trxId == '' || data.trxId.matches('^[A-Za-z0-9\\-_]{4,30}$')) &&
       data.items is list && data.items.size() >= 1 && data.items.size() <= 10 && data.items[0] is map &&
       data.totalBdt is number && data.totalBdt > 0 && data.totalBdt <= 500000 &&
       data.status in ['pending', 'processing', 'delivered', 'cancelled'] &&

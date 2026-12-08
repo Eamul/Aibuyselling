@@ -28,7 +28,9 @@ interface CartCheckoutDrawerProps {
 }
 
 const BD_PHONE_REGEX = /^(\+?88)?01[3-9][0-9]{8}$/;
-const TRX_REGEX = /^[A-Za-z0-9\-_]{6,30}$/;
+const SENDER_REGEX = /^([0-9]{4}|(\+?88)?01[3-9][0-9]{8})$/;
+const TRX_REGEX = /^[A-Za-z0-9\-_]{4,30}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function generateOrderCode(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -53,6 +55,7 @@ export function CartCheckoutDrawer({
   const [step, setStep] = useState<'cart' | 'checkout' | 'receipt'>('cart');
   const [paymentMethod, setPaymentMethod] = useState<'bKash' | 'Nagad'>('bKash');
   const [customerName, setCustomerName] = useState('');
+  const [customerEmail, setCustomerEmail] = useState('');
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [senderNumber, setSenderNumber] = useState('');
   const [trxId, setTrxId] = useState('');
@@ -90,6 +93,7 @@ export function CartCheckoutDrawer({
     setErrorMsg('');
 
     const cleanName = customerName.trim().slice(0, 80);
+    const cleanEmail = customerEmail.trim().slice(0, 120);
     const cleanWhatsapp = whatsappNumber.replace(/\s+/g, '').trim();
     const cleanSender = senderNumber.replace(/\s+/g, '').trim();
     const cleanTrx = trxId.trim();
@@ -98,21 +102,25 @@ export function CartCheckoutDrawer({
       setErrorMsg('দয়া করে আপনার পুরো নাম লিখুন।');
       return;
     }
+    if (cleanEmail.length > 0 && !EMAIL_REGEX.test(cleanEmail)) {
+      setErrorMsg('সঠিক ইমেইল ঠিকানা দিন অথবা ঘরটি খালি রাখুন।');
+      return;
+    }
     if (!BD_PHONE_REGEX.test(cleanWhatsapp)) {
       setErrorMsg(
         'সঠিক বাংলাদেশি WhatsApp নম্বর দিন (যেমন: 017XXXXXXXX)।',
       );
       return;
     }
-    if (!BD_PHONE_REGEX.test(cleanSender)) {
+    if (!SENDER_REGEX.test(cleanSender)) {
       setErrorMsg(
-        `সঠিক ${paymentMethod} সেন্ডার নম্বর দিন (যেমন: 017XXXXXXXX)।`,
+        `${paymentMethod} এর পূর্ণ নম্বর (01XXXXXXXXX) অথবা নম্বরের শেষ ৪ ডিজিট লিখুন।`,
       );
       return;
     }
-    if (!TRX_REGEX.test(cleanTrx)) {
+    if (cleanTrx.length > 0 && !TRX_REGEX.test(cleanTrx)) {
       setErrorMsg(
-        'সঠিক Transaction ID (TrxID) লিখুন (৬–৩০ অক্ষর)।',
+        'Transaction ID দিলে সঠিক TrxID লিখুন (৪–৩০ অক্ষর) অথবা খালি রাখুন।',
       );
       return;
     }
@@ -148,6 +156,7 @@ export function CartCheckoutDrawer({
       batch.set(orderRef, {
         orderCode,
         customerName: cleanName,
+        customerEmail: cleanEmail,
         whatsappNumber: cleanWhatsapp,
         paymentMethod,
         senderNumber: cleanSender,
@@ -168,7 +177,9 @@ export function CartCheckoutDrawer({
         totalBdt: subtotal,
         paymentMethod,
         phoneLast4,
-        statusNote: 'Payment received. Waiting for TrxID verification.',
+        statusNote: cleanTrx
+          ? 'Payment received. Waiting for TrxID verification.'
+          : 'Order received. Waiting for payment verification.',
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -207,7 +218,7 @@ export function CartCheckoutDrawer({
   const cleanWaAdmin = storeSettings.whatsappNumber.replace(/[^0-9]/g, '');
   const waAdminHref = receipt
     ? `https://wa.me/${cleanWaAdmin.startsWith('88') ? cleanWaAdmin : `88${cleanWaAdmin}`}?text=${encodeURIComponent(
-        `Hello AI BuySelling, I just placed order ${receipt.orderCode} (${receipt.summary}) for ৳${receipt.totalBdt} via ${receipt.paymentMethod}. TrxID: ${receipt.trxId}`,
+        `Hello AI BuySelling, I just placed order ${receipt.orderCode} (${receipt.summary}) for ৳${receipt.totalBdt} via ${receipt.paymentMethod}.${receipt.trxId ? ` TrxID: ${receipt.trxId}` : ''}`,
       )}`
     : '#';
 
@@ -411,6 +422,23 @@ export function CartCheckoutDrawer({
 
                 <div>
                   <label
+                    htmlFor="cust-email"
+                    className="block text-xs font-medium text-slate-700 mb-1"
+                  >
+                    ইমেইল ঠিকানা / Email (Optional)
+                  </label>
+                  <input
+                    id="cust-email"
+                    type="email"
+                    value={customerEmail}
+                    onChange={(e) => setCustomerEmail(e.target.value)}
+                    placeholder="যেমন: name@gmail.com"
+                    className="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+
+                <div>
+                  <label
                     htmlFor="cust-wa"
                     className="block text-xs font-medium text-slate-700 mb-1"
                   >
@@ -432,15 +460,16 @@ export function CartCheckoutDrawer({
                     htmlFor="sender-num"
                     className="block text-xs font-medium text-slate-700 mb-1"
                   >
-                    যে {paymentMethod} নম্বর থেকে টাকা পাঠিয়েছেন
+                    যে {paymentMethod} নম্বর থেকে টাকা পাঠিয়েছেন (পূর্ণ নম্বর বা শেষ ৪ ডিজিট)
                   </label>
                   <input
                     id="sender-num"
-                    type="tel"
+                    type="text"
+                    inputMode="tel"
                     required
                     value={senderNumber}
                     onChange={(e) => setSenderNumber(e.target.value)}
-                    placeholder="01XXXXXXXXX"
+                    placeholder="01XXXXXXXXX বা শেষ ৪ ডিজিট (যেমন: 5687)"
                     className="w-full px-3 py-2.5 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
                   />
                 </div>
@@ -450,15 +479,14 @@ export function CartCheckoutDrawer({
                     htmlFor="trx-id"
                     className="block text-xs font-medium text-slate-700 mb-1"
                   >
-                    {paymentMethod} Transaction ID (TrxID)
+                    {paymentMethod} Transaction ID / TrxID (Optional)
                   </label>
                   <input
                     id="trx-id"
                     type="text"
-                    required
                     value={trxId}
                     onChange={(e) => setTrxId(e.target.value)}
-                    placeholder="যেমন: BL72K9P4MX"
+                    placeholder="ঐচ্ছিক — যেমন: BL72K9P4MX"
                     className="w-full px-3 py-2.5 text-sm font-mono uppercase border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
                   />
                 </div>
@@ -516,7 +544,10 @@ export function CartCheckoutDrawer({
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-500">Payment</span>
                   <span className="font-mono text-slate-800">
-                    {receipt.paymentMethod} · {receipt.trxId}
+                    {receipt.paymentMethod}
+                    {receipt.trxId
+                      ? ` · ${receipt.trxId}`
+                      : ' · Pending Verification'}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-sm pt-2 border-t border-slate-200">
