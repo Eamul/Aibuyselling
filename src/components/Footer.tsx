@@ -48,13 +48,6 @@ export function Footer({ storeSettings, onNavigate }: FooterProps) {
             >
               How It Works &amp; FAQ
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('admin')}
-              className="hover:text-slate-900 cursor-pointer"
-            >
-              Admin Portal
-            </button>
           </div>
         </div>
 

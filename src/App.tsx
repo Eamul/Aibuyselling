@@ -39,11 +39,21 @@ const CATEGORIES: ('All' | ProductCategory)[] = [
   'Voice & Audio',
 ];
 
+function getInitialViewFromLocation(): ActiveView {
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (path === '/admin' || window.location.hash === '#/admin') {
+    return 'admin';
+  }
+  return 'store';
+}
+
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
-  const [activeView, setActiveView] = useState<ActiveView>('store');
+  const [activeView, setActiveView] = useState<ActiveView>(
+    getInitialViewFromLocation,
+  );
   const [trackCode, setTrackCode] = useState('');
 
   const [products, setProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
@@ -134,8 +144,21 @@ export default function App() {
     });
   }, [products, selectedCategory, searchQuery]);
 
+  useEffect(() => {
+    const syncRoute = () => setActiveView(getInitialViewFromLocation());
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
+  }, []);
+
   const handleNavigate = (view: ActiveView, sectionId?: string) => {
     setActiveView(view);
+    if (view !== 'admin' && (window.location.pathname === '/admin' || window.location.hash === '#/admin')) {
+      window.history.pushState(null, '', '/');
+    }
     if (view === 'store' && sectionId) {
       setTimeout(() => {
         document

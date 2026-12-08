@@ -88,17 +88,6 @@ export function Header({
           >
             How It Works
           </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('admin')}
-            className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
-              activeView === 'admin'
-                ? 'text-slate-900 border-emerald-600'
-                : 'border-transparent hover:text-slate-900'
-            }`}
-          >
-            Admin
-          </button>
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -151,13 +140,6 @@ export function Header({
             className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
             How It Works
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('admin')}
-            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
-          >
-            Admin
           </button>
         </div>
       )}
