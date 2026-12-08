@@ -1,4 +1,4 @@
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { Menu, ShoppingCart, X } from 'lucide-react';
 import { useState } from 'react';
 
 export type ActiveView = 'store' | 'track' | 'admin';
@@ -107,8 +107,8 @@ export function Header({
             onClick={onOpenCart}
             className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
           >
-            <ShoppingBag className="w-4 h-4" />
-            <span>Bag</span>
+            <ShoppingCart className="w-4 h-4" />
+            <span>Cart</span>
             <span className="tabular-nums font-mono text-xs bg-emerald-700/80 px-1.5 py-0.5 rounded">
               {cartCount}
             </span>

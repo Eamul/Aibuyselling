@@ -1,4 +1,4 @@
-import { Check, ShieldCheck, ShoppingBag, X, Zap } from 'lucide-react';
+import { Check, ShieldCheck, ShoppingCart, X, Zap } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Product, ProductPlan } from '../types';
 
@@ -172,8 +172,8 @@ export function ProductModal({
                   }}
                   className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] border border-slate-300 hover:border-slate-400 text-slate-800 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                 >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>Add to Bag</span>
+                  <ShoppingCart className="w-4 h-4" />
+                  <span>Add to Cart</span>
                 </button>
                 <button
                   type="button"

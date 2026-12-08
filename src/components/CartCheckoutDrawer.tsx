@@ -7,7 +7,7 @@ import {
   ExternalLink,
   Minus,
   Plus,
-  ShoppingBag,
+  ShoppingCart,
   Trash2,
   X,
 } from 'lucide-react';
@@ -117,7 +117,7 @@ export function CartCheckoutDrawer({
       return;
     }
     if (items.length === 0 || subtotal <= 0) {
-      setErrorMsg('Your bag is empty.');
+      setErrorMsg('Your cart is empty.');
       return;
     }
 
@@ -216,21 +216,21 @@ export function CartCheckoutDrawer({
       className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex justify-end"
       role="dialog"
       aria-modal="true"
-      aria-label="Shopping Bag and Checkout"
+      aria-label="Shopping Cart and Checkout"
     >
       <div className="bg-white w-full max-w-md h-full flex flex-col border-l border-slate-200">
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-emerald-600" />
+            <ShoppingCart className="w-5 h-5 text-emerald-600" />
             <h2 className="text-base font-bold text-slate-900">
-              {step === 'cart' && 'Your Bag'}
+              {step === 'cart' && 'Your Cart'}
               {step === 'checkout' && 'bKash / Nagad Checkout'}
               {step === 'receipt' && 'Order Submitted'}
             </h2>
           </div>
           <button
             type="button"
-            aria-label="Close bag"
+            aria-label="Close cart"
             onClick={resetAndClose}
             className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
           >
@@ -244,7 +244,7 @@ export function CartCheckoutDrawer({
               {items.length === 0 ? (
                 <div className="py-16 text-center">
                   <p className="text-sm font-medium text-slate-900 mb-1">
-                    Your bag is empty
+                    Your cart is empty
                   </p>
                   <p className="text-xs text-slate-500">
                     Select ChatGPT Plus, CapCut Pro, Descript, or ElevenLabs to

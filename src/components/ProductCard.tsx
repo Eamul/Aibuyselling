@@ -1,4 +1,4 @@
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 import { useState } from 'react';
 import { Product, ProductPlan } from '../types';
 
@@ -133,8 +133,8 @@ export function ProductCard({
               onClick={() => onQuickAdd(product, selectedPlan)}
               className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[40px] bg-slate-900 hover:bg-emerald-600 disabled:bg-slate-300 text-white text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed"
             >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Add</span>
+              <ShoppingCart className="w-3.5 h-3.5" />
+              <span>Add to Cart</span>
             </button>
           </div>
         </div>

@@ -153,7 +153,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
 export const STORE_FAQS = [
   {
     q: 'How do I pay for a subscription from Bangladesh?',
-    a: 'Select your preferred product and plan, open your Bag, and send the exact BDT total via bKash or Nagad (Send Money) to 01405656871. Enter your WhatsApp number, sender number, and TrxID to place your order.',
+    a: 'Select your preferred product and plan, open your Cart, and send the exact BDT total via bKash or Nagad (Send Money) to 01405656871. Enter your WhatsApp number, sender number, and TrxID to place your order.',
   },
   {
     q: 'How fast will I receive my account credentials?',
