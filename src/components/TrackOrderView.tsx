@@ -160,12 +160,12 @@ export function TrackOrderView({
     <section className="max-w-[900px] mx-auto px-4 sm:px-6 py-12 space-y-10">
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
         <h1 className="text-2xl font-bold text-slate-900 mb-2">
-          Track Your Subscription Order
+          অর্ডার স্ট্যাটাস ট্র্যাক করুন (Track Order)
         </h1>
         <p className="text-sm text-slate-600 mb-6">
-          Enter the Order ID shown on your checkout receipt (for example{' '}
-          <span className="font-mono text-slate-900">ORD-7K9M2X</span>) to check
-          payment verification and WhatsApp delivery status.
+          চেকআউট রিসিপ্টে পাওয়া Order ID (যেমন{' '}
+          <span className="font-mono text-slate-900">ORD-7K9M2X</span>) দিয়ে
+          পেমেন্ট ভেরিফিকেশন ও WhatsApp ডেলিভারি স্ট্যাটাস দেখুন।
         </p>
 
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
@@ -175,7 +175,7 @@ export function TrackOrderView({
               type="text"
               value={orderInput}
               onChange={(e) => setOrderInput(e.target.value)}
-              placeholder="Enter Order ID (e.g. ORD-7K9M2X)"
+              placeholder="Order ID লিখুন (যেমন ORD-7K9M2X)"
               className="w-full pl-10 pr-4 py-3 text-sm font-mono uppercase border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
             />
           </div>
@@ -184,7 +184,7 @@ export function TrackOrderView({
             disabled={loading}
             className="px-6 py-3 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            {loading ? 'Checking...' : 'Check Status'}
+            {loading ? 'চেক হচ্ছে...' : 'স্ট্যাটাস দেখুন'}
           </button>
         </form>
 
@@ -231,7 +231,7 @@ export function TrackOrderView({
             {trackingResult.statusNote && (
               <div className="text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-4">
                 <p className="text-xs font-semibold text-slate-900 mb-1">
-                  Latest Update
+                  সর্বশেষ আপডেট
                 </p>
                 <p>{trackingResult.statusNote}</p>
               </div>
@@ -244,10 +244,10 @@ export function TrackOrderView({
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
           <div>
             <h2 className="text-lg font-bold text-slate-900">
-              Your Signed-In Order History
+              আপনার অর্ডার হিস্ট্রি (Order History)
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Sign in with Google before checkout to save orders to your account.
+              অর্ডারের আগে Google দিয়ে Sign in করলে আপনার সব অর্ডার এখানে সেভ থাকবে।
             </p>
           </div>
           {!user && (

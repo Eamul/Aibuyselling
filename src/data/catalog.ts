@@ -5,8 +5,8 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   nagadNumber: '01405656871',
   whatsappNumber: '01405656871',
   announcementText:
-    'Fast WhatsApp delivery (5–15 min) · Pay in BDT via bKash & Nagad: 01405656871',
-  supportHours: '9:00 AM – 11:30 PM BST (Daily)',
+    '৫–১৫ মিনিটে WhatsApp ডেলিভারি · bKash ও Nagad (Send Money): 01405656871',
+  supportHours: 'সকাল ৯:০০ – রাত ১১:৩০ (প্রতিদিন)',
 };
 
 export const DEFAULT_PRODUCTS: Product[] = [
@@ -15,21 +15,22 @@ export const DEFAULT_PRODUCTS: Product[] = [
     name: 'ChatGPT Plus',
     slug: 'chatgpt-plus',
     category: 'AI Assistants',
-    tagline: 'GPT-4o, voice mode, file analysis & image generation in BDT.',
+    tagline:
+      'GPT-4o, ভয়েস মোড, PDF অ্যানালাইসিস ও ইমেজ জেনারেশন—সবকিছু এখন টাকায়।',
     description:
-      'Get full ChatGPT Plus access in Bangladesh without needing an international dual-currency card. Unlock GPT-4o, advanced data & PDF analysis, DALL-E image generation, web browsing, and custom GPT workflows for freelancing, coding, academic research, and content writing. Choose between an affordable Shared slot or a dedicated Personal account delivered directly to your WhatsApp.',
+      'কোনো আন্তর্জাতিক ডুয়েল-কারেন্সি কার্ড ছাড়াই বাংলাদেশে বসে ChatGPT Plus ব্যবহার করুন। ফ্রি ভার্সনের তুলনায় দ্রুত রেসপন্স, GPT-4o অ্যাক্সেস, PDF ও ডেটা অ্যানালাইসিস, DALL-E ইমেজ জেনারেশন এবং Custom GPT—ফ্রিল্যান্সিং, কোডিং, অ্যাসাইনমেন্ট ও কন্টেন্ট রাইটিংয়ের জন্য সেরা। আপনার বাজেট অনুযায়ী Shared অথবা Personal অ্যাকাউন্ট বেছে নিন।',
     seoKeywords:
-      'ChatGPT Plus price in Bangladesh, ChatGPT Plus bKash, buy ChatGPT Plus BD, AI BuySelling ChatGPT',
-    imageUrl: '/src/assets/images/product_chatgpt_plus_1796726087971.jpg',
-    deliveryTime: '5–15 min delivery',
-    warrantyNote: 'Full 30-day replacement guarantee on login issues.',
+      'ChatGPT Plus price in Bangladesh, ChatGPT Plus bKash, buy ChatGPT Plus BD, ChatGPT Plus বাংলা দাম',
+    imageUrl: '/assets/aistudio/ChatGPT_Plus_Premium_Access_Banner_a6938a38.png',
+    deliveryTime: '৫–১৫ মিনিটে ডেলিভারি',
+    warrantyNote: 'লগইন সমস্যায় ৩০ দিনের ফুল রিপ্লেসমেন্ট ওয়ারেন্টি।',
     inStock: true,
     sortOrder: 1,
     features: [
-      'Full GPT-4o & latest reasoning model access',
-      'Upload PDFs, spreadsheets, and images for instant analysis',
-      'Fast priority response speeds during peak hours',
-      'Includes DALL-E image generation and Custom GPTs',
+      'লেটেস্ট GPT-4o ও রিজনিং মডেলের ফুল অ্যাক্সেস',
+      'PDF, Excel ও ইমেজ আপলোড করে ইনস্ট্যান্ট অ্যানালাইসিস',
+      'পিক আওয়ারেও ফাস্ট ও প্রায়োরিটি রেসপন্স স্পিড',
+      'DALL-E ইমেজ জেনারেশন ও Custom GPTs সুবিধা',
     ],
     plans: [
       {
@@ -37,14 +38,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
         label: 'Shared Account',
         duration: '1 Month',
         priceBdt: 280,
-        note: 'Managed slot with strict login limits & full warranty',
+        note: 'বাজেট-ফ্রেন্ডলি শেয়ার্ড স্লট · ফুল ওয়ারেন্টি',
       },
       {
         id: 'chatgpt-personal',
         label: 'Personal Account',
         duration: '1 Month',
         priceBdt: 2200,
-        note: 'Private dedicated account for solo heavy usage',
+        note: 'সম্পূর্ণ প্রাইভেট ডেডিকেটেড অ্যাকাউন্ট',
       },
     ],
   },
@@ -53,21 +54,22 @@ export const DEFAULT_PRODUCTS: Product[] = [
     name: 'CapCut Pro',
     slug: 'capcut-pro',
     category: 'Video & Editing',
-    tagline: 'Watermark-free 4K export, AI captions & Pro effects for creators.',
+    tagline:
+      'Watermark ছাড়া 4K ভিডিও এক্সপোর্ট, AI ক্যাপশন ও সব Pro ইফেক্ট আনলক।',
     description:
-      'Upgrade your Reels, Shorts, and YouTube editing workflow with CapCut Pro in Bangladesh. Export crisp 4K 60fps videos without watermarks while unlocking Pro-only transitions, auto-captions, AI background removal, voice isolation, and premium LUTs across Windows, Mac, Android, and iOS. Pay effortlessly via bKash or Nagad.',
+      'Reels, Shorts ও YouTube ভিডিও এডিটিংকে আরও প্রফেশনাল করতে ব্যবহার করুন CapCut Pro। কোনো Watermark ছাড়াই 4K 60fps ভিডিও এক্সপোর্ট করুন এবং পান সব Pro ট্রানজিশন, AI Auto-Captions, Background Remover, Voice Isolation ও প্রিমিয়াম LUTs—Windows, Mac, Android ও iOS-এ। bKash বা Nagad-এ সহজেই অর্ডার করুন।',
     seoKeywords:
-      'CapCut Pro price in Bangladesh, CapCut Pro bKash, buy CapCut Pro BD, CapCut Pro shared personal',
-    imageUrl: '/src/assets/images/product_capcut_pro_1796726086996.jpg',
-    deliveryTime: '5–15 min delivery',
-    warrantyNote: '100% Pro unlock guaranteed for the entire billing month.',
+      'CapCut Pro price in Bangladesh, CapCut Pro bKash, buy CapCut Pro BD, CapCut Pro বাংলা',
+    imageUrl: '/assets/aistudio/CapCut_Pro_Digital_Editing_Bundle_1a1b61bc.png',
+    deliveryTime: '৫–১৫ মিনিটে ডেলিভারি',
+    warrantyNote: 'পুরো ১ মাসের জন্য ১০০% Pro ফিচার আনলক গ্যারান্টি।',
     inStock: true,
     sortOrder: 2,
     features: [
-      '4K 60fps watermark-free exports on PC and mobile',
-      'All Pro effects, animations, transitions & templates unlocked',
-      'One-click AI auto-captions, noise reduction & cutout',
-      'Sync projects smoothly across desktop and smartphone',
+      'PC ও মোবাইলে Watermark ছাড়া 4K 60fps এক্সপোর্ট',
+      'সব Pro ইফেক্ট, অ্যানিমেশন, ট্রানজিশন ও টেমপ্লেট আনলক',
+      'এক ক্লিকে AI Auto-Captions, Noise Reduction ও Cutout',
+      'ডেস্কটপ ও স্মার্টফোনে স্মুথলি প্রজেক্ট সিঙ্ক সুবিধা',
     ],
     plans: [
       {
@@ -75,14 +77,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
         label: 'Shared Account',
         duration: '1 Month',
         priceBdt: 300,
-        note: 'Single-device access with full Pro feature unlock',
+        note: 'সিঙ্গেল ডিভাইস অ্যাক্সেস · ফুল Pro আনলক',
       },
       {
         id: 'capcut-personal',
         label: 'Personal Account',
         duration: '1 Month',
         priceBdt: 600,
-        note: 'Private account for multi-device creator workflows',
+        note: 'মাল্টি-ডিভাইসের জন্য প্রাইভেট অ্যাকাউন্ট',
       },
     ],
   },
@@ -91,21 +93,22 @@ export const DEFAULT_PRODUCTS: Product[] = [
     name: 'Descript',
     slug: 'descript',
     category: 'Video & Editing',
-    tagline: 'Edit podcasts and talking-head videos as easily as a document.',
+    tagline:
+      'Word ডকুমেন্ট এডিট করার মতো সহজেই পডকাস্ট ও ভিডিও এডিট করুন।',
     description:
-      'Built for YouTubers, podcasters, and course creators in Bangladesh—Descript transcribes your recordings automatically so you can cut video clips simply by editing text. Includes Studio Sound to make any mic sound like a broadcast studio, automatic filler-word removal ("um", "uh"), and AI Eye Contact correction.',
+      'বাংলাদেশের YouTuber, পডকাস্টার ও অনলাইন কোর্স ক্রিয়েটরদের জন্য Descript একটি দারুণ সময়-বাঁচানো টুল। আপনার ভিডিও বা অডিও অটোমেটিক ট্রান্সক্রাইব করে দেবে—ফলে লেখা এডিট করলেই ভিডিও কাট হয়ে যাবে। সাথে পাচ্ছেন Studio Sound নয়েজ রিমুভাল, Filler Word ("um", "uh") রিমুভার ও AI Eye Contact।',
     seoKeywords:
-      'Descript subscription Bangladesh, Descript Pro price BD, buy Descript via bKash, podcast video editor BD',
-    imageUrl: '/src/assets/images/product_descript_studio_1796726089213.jpg',
-    deliveryTime: '10–20 min delivery',
-    warrantyNote: 'Verified monthly Creator/Pro workspace access with full support.',
+      'Descript subscription Bangladesh, Descript Pro price BD, buy Descript via bKash, Descript বাংলা',
+    imageUrl: '/assets/aistudio/Descript_AI_BuySelling_Premium_Access_35d16c66.png',
+    deliveryTime: '১০–২০ মিনিটে ডেলিভারি',
+    warrantyNote: 'ভেরিফায়েড মাসিক Creator/Pro ওয়ার্কস্পেস ও সাপোর্ট।',
     inStock: true,
     sortOrder: 3,
     features: [
-      'Edit video & audio directly from AI-generated transcripts',
-      'Studio Sound AI echo and background noise removal',
-      'One-click filler word and silence trimming',
-      'AI Eye Contact and green-screen background replacement',
+      'AI ট্রান্সক্রিপ্ট দেখে সরাসরি টেক্সট এডিট করে ভিডিও কাট',
+      'Studio Sound দিয়ে যেকোনো মাইকের ব্যাকগ্রাউন্ড নয়েজ রিমুভ',
+      'এক ক্লিকে Filler Word এবং অপ্রয়োজনীয় নীরবতা ট্রিম',
+      'AI Eye Contact ও গ্রিন-স্ক্রিন ছাড়াই ব্যাকগ্রাউন্ড রিমুভ',
     ],
     plans: [
       {
@@ -113,7 +116,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
         label: 'Pro / Creator Plan',
         duration: '1 Month',
         priceBdt: 1700,
-        note: 'Full monthly workspace for video & podcast production',
+        note: 'ভিডিও ও পডকাস্ট প্রোডাকশনের ফুল মাসিক প্যাকেজ',
       },
     ],
   },
@@ -122,21 +125,22 @@ export const DEFAULT_PRODUCTS: Product[] = [
     name: 'ElevenLabs',
     slug: 'elevenlabs',
     category: 'Voice & Audio',
-    tagline: '131,000 monthly credits for realistic AI voiceovers & dubbing.',
+    tagline:
+      '১৩১,০০০ ক্রেডিটসহ মানুষের মতো ন্যাচারাল AI ভয়েসওভার ও ডাবিং।',
     description:
-      'Produce studio-grade, lifelike AI narration for faceless YouTube channels, documentaries, ads, and audiobooks using ElevenLabs. This monthly plan includes 131,000 character credits, instant voice cloning, emotion control, and multilingual dubbing across 29+ languages—payable in BDT via bKash or Nagad.',
+      'Faceless YouTube চ্যানেল, ডকুমেন্টারি, বিজ্ঞাপন ও অডিওবুকের জন্য একদম মানুষের মতো প্রাণবন্ত AI ভয়েস তৈরি করুন ElevenLabs দিয়ে। এই মাসিক প্ল্যানে পাচ্ছেন ১৩১,০০০ ক্যারেক্টার ক্রেডিট, ইনস্ট্যান্ট ভয়েস ক্লোনিং, ইমোশন কন্ট্রোল এবং ২৯+ ভাষায় ডাবিং সুবিধা—পেমেন্ট করুন bKash বা Nagad-এ।',
     seoKeywords:
-      'ElevenLabs price in Bangladesh, ElevenLabs 131k credits bKash, AI voiceover subscription BD',
-    imageUrl: '/src/assets/images/product_elevenlabs_voice_1796726088529.jpg',
-    deliveryTime: '10–20 min delivery',
-    warrantyNote: 'Full 131k credit balance verified before WhatsApp delivery.',
+      'ElevenLabs price in Bangladesh, ElevenLabs 131k credits bKash, AI voiceover BD, ElevenLabs বাংলা',
+    imageUrl: '/assets/aistudio/ElevenLabs_AI_Voice_Promotion_eaad8036.png',
+    deliveryTime: '১০–২০ মিনিটে ডেলিভারি',
+    warrantyNote: 'WhatsApp ডেলিভারির আগে ১৩১k ক্রেডিট ব্যালেন্স ভেরিফায়েড।',
     inStock: true,
     sortOrder: 4,
     features: [
-      '131,000 monthly character credits (~2+ hours of audio)',
-      'Instant & professional AI voice cloning capabilities',
-      '29+ languages with natural pacing and emotion control',
-      'Commercial usage rights for YouTube, Reels & client work',
+      'প্রতি মাসে ১৩১,০০০ ক্যারেক্টার ক্রেডিট (~২+ ঘণ্টা অডিও)',
+      'ইনস্ট্যান্ট ও প্রফেশনাল AI ভয়েস ক্লোনিং সুবিধা',
+      '২৯+ ভাষায় ন্যাচারাল ভয়েস ও ইমোশন কন্ট্রোল',
+      'YouTube, Reels ও ক্লায়েন্ট কাজের কমার্শিয়াল রাইটস',
     ],
     plans: [
       {
@@ -144,7 +148,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
         label: '131k Credits Plan',
         duration: '1 Month',
         priceBdt: 1600,
-        note: 'Includes 131,000 monthly voice generation credits',
+        note: '১৩১,০০০ মাসিক ভয়েস জেনারেশন ক্রেডিটসহ',
       },
     ],
   },
@@ -152,19 +156,19 @@ export const DEFAULT_PRODUCTS: Product[] = [
 
 export const STORE_FAQS = [
   {
-    q: 'How do I pay for a subscription from Bangladesh?',
-    a: 'Select your preferred product and plan, open your Cart, and send the exact BDT total via bKash or Nagad (Send Money) to 01405656871. Enter your WhatsApp number, sender number, and TrxID to place your order.',
+    q: 'বাংলাদেশ থেকে কীভাবে পেমেন্ট করবো?',
+    a: 'আপনার পছন্দের প্রোডাক্ট ও প্ল্যান সিলেক্ট করে Cart-এ যান। এরপর 01405656871 নম্বরে bKash বা Nagad (Send Money) করে আপনার WhatsApp নম্বর, সেন্ডার নম্বর এবং TrxID দিয়ে অর্ডার কনফার্ম করুন।',
   },
   {
-    q: 'How fast will I receive my account credentials?',
-    a: 'During active support hours (9:00 AM – 11:30 PM BST), orders are verified and delivered to your WhatsApp within 5 to 15 minutes. You can also track live progress anytime using your Order ID.',
+    q: 'পেমেন্ট করার কতক্ষণের মধ্যে অ্যাকাউন্ট ডেলিভারি পাবো?',
+    a: 'আমাদের সাপোর্ট আওয়ারে (সকাল ৯:০০ – রাত ১১:৩০) TrxID যাচাইয়ের পর সাধারণত ৫ থেকে ১৫ মিনিটের মধ্যে আপনার WhatsApp নম্বরে লগইন অ্যাক্সেস পাঠিয়ে দেওয়া হয়। Track Order পেজ থেকেও লাইভ স্ট্যাটাস দেখতে পারবেন।',
   },
   {
-    q: 'What is the difference between Shared and Personal plans?',
-    a: 'Shared accounts are budget-friendly slots managed with strict login limits and full replacement warranty. Personal plans provide private, dedicated access solely for you.',
+    q: 'Shared এবং Personal অ্যাকাউন্টের মধ্যে পার্থক্য কী?',
+    a: 'Shared অ্যাকাউন্ট হলো কম খরচে ব্যবহৃত শেয়ার্ড স্লট যেখানে নির্ধারিত লগইন নিয়ম ও ফুল ওয়ারেন্টি থাকে। আর Personal অ্যাকাউন্ট হলো সম্পূর্ণ আপনার নিজের জন্য প্রাইভেট ডেডিকেটেড অ্যাক্সেস।',
   },
   {
-    q: 'What happens if I face a login or subscription issue?',
-    a: 'Every active subscription is covered by our full-term replacement warranty. Message us on WhatsApp with your Order ID and our team will resolve or replace access promptly.',
+    q: 'সাবস্ক্রিপশন চলাকালীন কোনো সমস্যা হলে কী করবো?',
+    a: 'আমাদের প্রতিটি সাবস্ক্রিপশনে ফুল-মান্থ ওয়ারেন্টি রয়েছে। কোনো লগইন বা অ্যাক্সেস সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp-এ মেসেজ দিন—দ্রুত সমাধান বা রিপ্লেসমেন্ট পাবেন।',
   },
 ];

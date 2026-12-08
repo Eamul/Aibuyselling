@@ -18,42 +18,43 @@ export function HowItWorksAndFaq({ bkashNumber }: HowItWorksAndFaqProps) {
         <div className="lg:col-span-5 space-y-6">
           <div>
             <p className="text-xs font-medium text-emerald-700 mb-2">
-              Simple Local Checkout
+              সহজ ও নিরাপদ Checkout
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 [text-wrap:balance]">
-              How AI BuySelling works in 3 steps
+              ৩টি সহজ ধাপে সাবস্ক্রিপশন অর্ডার করুন
             </h2>
           </div>
 
           <div className="space-y-5">
             <div className="bg-white border border-slate-200 rounded-xl p-5">
               <h3 className="text-sm font-semibold text-slate-900">
-                01. Choose your tool and plan
+                ০১. পছন্দের Tool ও Plan বেছে নিন
               </h3>
               <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                Pick ChatGPT Plus, CapCut Pro, Descript, or ElevenLabs and
-                select either a Shared or Personal plan in BDT.
+                ChatGPT Plus, CapCut Pro, Descript অথবা ElevenLabs থেকে আপনার
+                প্রয়োজন অনুযায়ী Shared বা Personal প্ল্যান Add to Cart করুন।
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-5">
               <h3 className="text-sm font-semibold text-slate-900">
-                02. Send Money via bKash or Nagad
+                ০২. bKash বা Nagad-এ Send Money করুন
               </h3>
               <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                Transfer the exact total to{' '}
+                আমাদের পার্সোনাল নম্বর{' '}
                 <span className="font-mono font-semibold text-slate-900">
                   {bkashNumber}
-                </span>{' '}
-                and submit your WhatsApp number plus Transaction ID (TrxID).
+                </span>
+                -এ ঠিক পরিমাণ টাকা পাঠিয়ে আপনার WhatsApp নম্বর ও TrxID সাবমিট
+                করুন।
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-5">
               <h3 className="text-sm font-semibold text-slate-900">
-                03. Receive access on WhatsApp
+                ০৩. WhatsApp-এ অ্যাক্সেস বুঝে নিন
               </h3>
               <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                Our team verifies your TrxID within 5–15 minutes and delivers
-                verified login credentials directly to your WhatsApp.
+                TrxID ভেরিফিকেশনের পর ৫–১৫ মিনিটের মধ্যে সরাসরি আপনার WhatsApp
+                নম্বরে লগইন ডিটেইলস পৌঁছে যাবে।
               </p>
             </div>
           </div>
@@ -62,10 +63,10 @@ export function HowItWorksAndFaq({ bkashNumber }: HowItWorksAndFaqProps) {
         <div className="lg:col-span-7">
           <div className="mb-6">
             <p className="text-xs font-medium text-emerald-700 mb-2">
-              Frequently Asked Questions
+              সাধারণ জিজ্ঞাসা (FAQ)
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-              Answers for buyers in Bangladesh
+              অর্ডার ও ডেলিভারি সম্পর্কিত প্রশ্নোত্তর
             </h2>
           </div>
 

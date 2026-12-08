@@ -56,32 +56,32 @@ export function ProductModal({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12">
-          <div className="md:col-span-5 bg-[#ECEAE4] flex flex-col justify-between">
-            <div className="aspect-[4/3] w-full overflow-hidden">
+          <div className="md:col-span-5 bg-slate-950 flex flex-col justify-between">
+            <div className="aspect-[4/3] w-full overflow-hidden bg-slate-950">
               {!imgFailed ? (
                 <img
                   src={product.imageUrl}
-                  alt={product.name}
+                  alt={`${product.name} Bangladesh subscription`}
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center p-6 text-slate-700 font-bold">
+                <div className="w-full h-full flex items-center justify-center p-6 text-white font-bold">
                   {product.name}
                 </div>
               )}
             </div>
 
-            <div className="p-6 border-t border-slate-200/70 bg-slate-50 space-y-2.5 text-xs text-slate-600">
-              <div className="flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="p-6 border-t border-slate-800 bg-slate-900 space-y-3 text-xs text-slate-300 flex-1 flex flex-col justify-center">
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>{product.warrantyNote}</span>
               </div>
-              <div className="flex items-start gap-2">
-                <Zap className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5">
+                <Zap className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
-                  Pay via bKash or Nagad Send Money · WhatsApp account delivery
+                  bKash বা Nagad-এ Send Money করুন · সরাসরি WhatsApp-এ অ্যাক্সেস ডেলিভারি
                 </span>
               </div>
             </div>
@@ -101,7 +101,7 @@ export function ProductModal({
 
               <div className="mb-6">
                 <p className="text-xs font-semibold text-slate-900 mb-2.5">
-                  Included Features
+                  যা যা থাকছে (Included Features)
                 </p>
                 <ul className="space-y-2">
                   {product.features.map((feat) => (
@@ -118,7 +118,7 @@ export function ProductModal({
 
               <div>
                 <p className="text-xs font-semibold text-slate-900 mb-2.5">
-                  Select Plan Variant
+                  প্ল্যান সিলেক্ট করুন (Select Plan)
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {product.plans.map((plan) => {
@@ -155,7 +155,7 @@ export function ProductModal({
             <div className="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="text-xs text-slate-500 block">
-                  Total Price
+                  মোট মূল্য (Total Price)
                 </span>
                 <span className="text-2xl font-bold font-mono tabular-nums text-slate-900">
                   ৳{selectedPlan?.priceBdt.toLocaleString('en-US')}

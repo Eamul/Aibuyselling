@@ -95,29 +95,29 @@ export function CartCheckoutDrawer({
     const cleanTrx = trxId.trim();
 
     if (cleanName.length < 2) {
-      setErrorMsg('Please enter your full name (at least 2 characters).');
+      setErrorMsg('দয়া করে আপনার পুরো নাম লিখুন।');
       return;
     }
     if (!BD_PHONE_REGEX.test(cleanWhatsapp)) {
       setErrorMsg(
-        'Enter a valid Bangladesh WhatsApp number (e.g. 017XXXXXXXX).',
+        'সঠিক বাংলাদেশি WhatsApp নম্বর দিন (যেমন: 017XXXXXXXX)।',
       );
       return;
     }
     if (!BD_PHONE_REGEX.test(cleanSender)) {
       setErrorMsg(
-        `Enter a valid ${paymentMethod} sender number (e.g. 017XXXXXXXX).`,
+        `সঠিক ${paymentMethod} সেন্ডার নম্বর দিন (যেমন: 017XXXXXXXX)।`,
       );
       return;
     }
     if (!TRX_REGEX.test(cleanTrx)) {
       setErrorMsg(
-        'Enter a valid Transaction ID (6–30 alphanumeric characters).',
+        'সঠিক Transaction ID (TrxID) লিখুন (৬–৩০ অক্ষর)।',
       );
       return;
     }
     if (items.length === 0 || subtotal <= 0) {
-      setErrorMsg('Your cart is empty.');
+      setErrorMsg('আপনার Cart খালি রয়েছে।');
       return;
     }
 
@@ -225,7 +225,7 @@ export function CartCheckoutDrawer({
             <h2 className="text-base font-bold text-slate-900">
               {step === 'cart' && 'Your Cart'}
               {step === 'checkout' && 'bKash / Nagad Checkout'}
-              {step === 'receipt' && 'Order Submitted'}
+              {step === 'receipt' && 'অর্ডার সম্পন্ন হয়েছে'}
             </h2>
           </div>
           <button
@@ -244,11 +244,11 @@ export function CartCheckoutDrawer({
               {items.length === 0 ? (
                 <div className="py-16 text-center">
                   <p className="text-sm font-medium text-slate-900 mb-1">
-                    Your cart is empty
+                    আপনার Cart খালি
                   </p>
                   <p className="text-xs text-slate-500">
-                    Select ChatGPT Plus, CapCut Pro, Descript, or ElevenLabs to
-                    get started.
+                    শুরু করতে ChatGPT Plus, CapCut Pro, Descript বা ElevenLabs
+                    সিলেক্ট করুন।
                   </p>
                 </div>
               ) : (
@@ -333,7 +333,7 @@ export function CartCheckoutDrawer({
             >
               <div>
                 <p className="text-xs font-semibold text-slate-900 mb-2">
-                  1. Choose Payment Channel
+                  ১. পেমেন্ট মাধ্যম বেছে নিন
                 </p>
                 <div className="grid grid-cols-2 gap-2.5">
                   {(['bKash', 'Nagad'] as const).map((method) => {
@@ -359,12 +359,12 @@ export function CartCheckoutDrawer({
               </div>
 
               <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
-                <p className="text-xs text-slate-600">
-                  Send Money exact amount{' '}
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  নিচের {paymentMethod} পার্সোনাল নম্বরে ঠিক{' '}
                   <strong className="font-mono tabular-nums text-slate-900">
                     ৳{subtotal.toLocaleString('en-US')}
                   </strong>{' '}
-                  to this {paymentMethod} Personal number:
+                  টাকা <strong>Send Money</strong> করুন:
                 </p>
                 <div className="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-md px-3 py-2">
                   <span className="font-mono text-sm font-bold text-slate-900 tabular-nums">
@@ -396,7 +396,7 @@ export function CartCheckoutDrawer({
                     htmlFor="cust-name"
                     className="block text-xs font-medium text-slate-700 mb-1"
                   >
-                    Full Name
+                    আপনার নাম (Full Name)
                   </label>
                   <input
                     id="cust-name"
@@ -404,7 +404,7 @@ export function CartCheckoutDrawer({
                     required
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="e.g. Tanvir Ahmed"
+                    placeholder="যেমন: Tanvir Ahmed"
                     className="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
                   />
                 </div>
@@ -414,7 +414,7 @@ export function CartCheckoutDrawer({
                     htmlFor="cust-wa"
                     className="block text-xs font-medium text-slate-700 mb-1"
                   >
-                    WhatsApp Number (for delivery)
+                    WhatsApp নম্বর (ডেলিভারির জন্য)
                   </label>
                   <input
                     id="cust-wa"
@@ -432,7 +432,7 @@ export function CartCheckoutDrawer({
                     htmlFor="sender-num"
                     className="block text-xs font-medium text-slate-700 mb-1"
                   >
-                    Your {paymentMethod} Sender Number
+                    যে {paymentMethod} নম্বর থেকে টাকা পাঠিয়েছেন
                   </label>
                   <input
                     id="sender-num"
@@ -458,7 +458,7 @@ export function CartCheckoutDrawer({
                     required
                     value={trxId}
                     onChange={(e) => setTrxId(e.target.value)}
-                    placeholder="e.g. BL72K9P4MX"
+                    placeholder="যেমন: BL72K9P4MX"
                     className="w-full px-3 py-2.5 text-sm font-mono uppercase border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
                   />
                 </div>
@@ -478,11 +478,11 @@ export function CartCheckoutDrawer({
                 <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-lg font-bold text-slate-900">
-                    Order Received
+                    অর্ডার গ্রহণ করা হয়েছে!
                   </h3>
                   <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    Your payment is queued for verification. Account credentials
-                    will be delivered to your WhatsApp within 5–15 minutes.
+                    আপনার পেমেন্ট ভেরিফিকেশনের জন্য পাঠানো হয়েছে। ৫–১৫ মিনিটের
+                    মধ্যে আপনার WhatsApp নম্বরে অ্যাক্সেস পাঠিয়ে দেওয়া হবে।
                   </p>
                 </div>
               </div>
@@ -520,7 +520,7 @@ export function CartCheckoutDrawer({
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-sm pt-2 border-t border-slate-200">
-                  <span className="font-medium text-slate-700">Total Paid</span>
+                  <span className="font-medium text-slate-700">মোট পেমেন্ট</span>
                   <span className="font-mono font-bold tabular-nums text-slate-900">
                     ৳{receipt.totalBdt.toLocaleString('en-US')}
                   </span>
@@ -534,7 +534,7 @@ export function CartCheckoutDrawer({
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition-colors"
                 >
-                  <span>Send Order Receipt on WhatsApp</span>
+                  <span>WhatsApp-এ রিসিপ্ট পাঠান</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
                 <button
@@ -545,7 +545,7 @@ export function CartCheckoutDrawer({
                   }}
                   className="w-full px-4 py-3 border border-slate-200 hover:border-slate-300 text-slate-800 text-sm font-medium rounded-lg transition-colors cursor-pointer"
                 >
-                  Track Live Status
+                  লাইভ স্ট্যাটাস ট্র্যাক করুন
                 </button>
               </div>
             </div>
@@ -555,7 +555,7 @@ export function CartCheckoutDrawer({
         {step !== 'receipt' && items.length > 0 && (
           <div className="p-6 border-t border-slate-200 bg-slate-50 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-slate-600">Total Payable</span>
+              <span className="text-sm text-slate-600">সর্বমোট (Total)</span>
               <span className="text-xl font-bold font-mono tabular-nums text-slate-900">
                 ৳{subtotal.toLocaleString('en-US')}
               </span>
@@ -567,7 +567,7 @@ export function CartCheckoutDrawer({
                 onClick={() => setStep('checkout')}
                 className="w-full py-3 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
               >
-                Proceed to bKash / Nagad Checkout
+                bKash / Nagad দিয়ে Checkout করুন
               </button>
             ) : (
               <div className="flex items-center gap-2.5">
@@ -584,7 +584,7 @@ export function CartCheckoutDrawer({
                   disabled={submitting}
                   className="flex-1 py-3 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
                 >
-                  {submitting ? 'Submitting Order...' : 'Confirm & Submit Order'}
+                  {submitting ? 'অর্ডার জমা হচ্ছে...' : 'অর্ডার কনফার্ম করুন'}
                 </button>
               </div>
             )}

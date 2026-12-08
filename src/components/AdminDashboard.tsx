@@ -570,7 +570,7 @@ export function AdminDashboard({
                     description: '',
                     seoKeywords: '',
                     imageUrl:
-                      '/src/assets/images/product_chatgpt_plus_1796726087971.jpg',
+                      '/assets/aistudio/ChatGPT_Plus_Premium_Access_Banner_a6938a38.png',
                     deliveryTime: '5–15 min delivery',
                     warrantyNote: 'Full monthly replacement warranty.',
                     inStock: true,

@@ -6,7 +6,8 @@ interface HeroProps {
   onTrackOrder: () => void;
 }
 
-const HERO_IMAGE = '/src/assets/images/hero_ai_workspace_1796726088775.jpg';
+const HERO_IMAGE =
+  '/assets/aistudio/Bangladesh_Digital_Subscription_Marketplace_c1eb78b4.png';
 
 export function Hero({ onBrowseCatalog, onTrackOrder }: HeroProps) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -14,28 +15,28 @@ export function Hero({ onBrowseCatalog, onTrackOrder }: HeroProps) {
   return (
     <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-12">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-8 sm:p-10 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-7 sm:p-9 flex flex-col justify-between">
           <div>
             <p className="text-xs font-medium text-emerald-700 tracking-wide mb-3">
-              Bangladesh Digital Subscription Store
+              বাংলাদেশের বিশ্বস্ত Digital Subscription স্টোর
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-slate-900 leading-[1.12] [text-wrap:balance] mb-5">
-              Premium AI and creator subscriptions in BDT.
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-[1.2] [text-wrap:balance] mb-4">
+              Premium AI ও Creator Tools কিনুন সহজেই টাকায় (BDT)
             </h1>
-            <p className="text-base text-slate-600 leading-relaxed max-w-xl mb-8">
-              Get verified monthly access to ChatGPT Plus, CapCut Pro, Descript,
-              and ElevenLabs without an international credit card. Pay via bKash
-              or Nagad and receive your credentials directly on WhatsApp.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-7">
+              ডলার বা ডুয়েল-কারেন্সি কার্ডের ঝামেলা ছাড়াই ChatGPT Plus, CapCut
+              Pro, Descript এবং ElevenLabs সাবস্ক্রিপশন নিন। bKash বা Nagad-এ
+              পেমেন্ট করুন, আর ৫–১৫ মিনিটে WhatsApp-এ অ্যাক্সেস বুঝে নিন।
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={onBrowseCatalog}
-              className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+              className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
             >
-              <span>Browse Subscriptions</span>
+              <span>সাবস্ক্রিপশন দেখুন</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -44,38 +45,30 @@ export function Hero({ onBrowseCatalog, onTrackOrder }: HeroProps) {
               onClick={onTrackOrder}
               className="inline-flex items-center px-5 py-3 min-h-[44px] text-sm font-medium text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 bg-white rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Track Existing Order
+              Track Order
             </button>
           </div>
         </div>
 
-        <div className="lg:col-span-6 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900 min-h-[280px]">
+        <div className="lg:col-span-7 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900 flex items-center justify-center">
           {!imgFailed ? (
             <img
               src={HERO_IMAGE}
-              alt="Creator studio workstation displaying AI and video editing timeline software"
+              alt="AI BuySelling – Best Digital Subscription Selling Platform in Bangladesh"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
-              className="w-full h-full lg:h-full object-cover aspect-video lg:aspect-auto"
+              className="w-full h-full object-cover aspect-video"
             />
           ) : (
-            <div className="w-full h-full min-h-[280px] bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 flex flex-col items-center justify-center p-8 text-center">
+            <div className="w-full aspect-video bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 flex flex-col items-center justify-center p-8 text-center">
               <p className="text-lg font-semibold text-white mb-1">
-                AI BuySelling Studio Access
+                AI BuySelling Bangladesh
               </p>
               <p className="text-sm text-slate-300">
                 ChatGPT Plus · CapCut Pro · Descript · ElevenLabs
               </p>
             </div>
           )}
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6">
-            <p className="text-xs text-slate-300 mb-1">
-              Local Checkout · Instant Verification
-            </p>
-            <p className="text-sm font-medium text-white">
-              ChatGPT Plus from ৳280 · CapCut Pro from ৳300 · Descript ৳1,700 · ElevenLabs ৳1,600
-            </p>
-          </div>
         </div>
       </div>
 
@@ -83,36 +76,44 @@ export function Hero({ onBrowseCatalog, onTrackOrder }: HeroProps) {
         <div className="bg-white border border-slate-200 rounded-xl p-4 flex items-start gap-3">
           <Clock className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm font-semibold text-slate-900">5–15 Min Delivery</p>
+            <p className="text-sm font-semibold text-slate-900">
+              ৫–১৫ মিনিটে ডেলিভারি
+            </p>
             <p className="text-xs text-slate-500 mt-0.5">
-              Fast manual TrxID verification
+              দ্রুত TrxID ভেরিফিকেশন ও অ্যাক্টিভেশন
             </p>
           </div>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4 flex items-start gap-3">
           <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm font-semibold text-slate-900">bKash &amp; Nagad</p>
+            <p className="text-sm font-semibold text-slate-900">
+              bKash ও Nagad পেমেন্ট
+            </p>
             <p className="text-xs text-slate-500 mt-0.5">
-              Pay in BDT via Send Money
+              সহজেই BDT টাকায় Send Money করুন
             </p>
           </div>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4 flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm font-semibold text-slate-900">Full-Month Warranty</p>
+            <p className="text-sm font-semibold text-slate-900">
+              ফুল-মান্থ ওয়ারেন্টি
+            </p>
             <p className="text-xs text-slate-500 mt-0.5">
-              Prompt replacement guarantee
+              যেকোনো সমস্যায় দ্রুত রিপ্লেসমেন্ট
             </p>
           </div>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4 flex items-start gap-3">
           <MessageSquare className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm font-semibold text-slate-900">WhatsApp Support</p>
+            <p className="text-sm font-semibold text-slate-900">
+              WhatsApp সাপোর্ট
+            </p>
             <p className="text-xs text-slate-500 mt-0.5">
-              Direct local assistance daily
+              প্রতিদিন সরাসরি কাস্টমার সহায়তা
             </p>
           </div>
         </div>

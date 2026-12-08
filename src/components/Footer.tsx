@@ -16,12 +16,11 @@ export function Footer({ storeSettings, onNavigate }: FooterProps) {
         <div className="md:col-span-5 space-y-3">
           <p className="text-lg font-bold text-slate-900">AI BuySelling</p>
           <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-            Trusted Bangladesh storefront for ChatGPT Plus, CapCut Pro,
-            Descript, and ElevenLabs subscriptions with local bKash and Nagad
-            checkout.
+            বাংলাদেশের নির্ভরযোগ্য ডিজিটাল সাবস্ক্রিপশন স্টোর। ChatGPT Plus,
+            CapCut Pro, Descript এবং ElevenLabs কিনুন সহজেই bKash ও Nagad-এ।
           </p>
           <p className="text-xs text-slate-500">
-            Support Hours: {storeSettings.supportHours}
+            সাপোর্ট সময়: {storeSettings.supportHours}
           </p>
         </div>
 
@@ -61,7 +60,7 @@ export function Footer({ storeSettings, onNavigate }: FooterProps) {
 
         <div className="md:col-span-4 space-y-2.5 text-sm">
           <p className="font-semibold text-slate-900">
-            Payment &amp; Delivery Contact
+            পেমেন্ট ও ডেলিভারি যোগাযোগ
           </p>
           <p className="text-slate-600">
             bKash / Nagad (Send Money):{' '}
@@ -70,7 +69,7 @@ export function Footer({ storeSettings, onNavigate }: FooterProps) {
             </span>
           </p>
           <p className="text-slate-600">
-            WhatsApp Support:{' '}
+            WhatsApp সাপোর্ট:{' '}
             <a
               href={waHref}
               target="_blank"
@@ -86,7 +85,7 @@ export function Footer({ storeSettings, onNavigate }: FooterProps) {
       <div className="border-t border-slate-100 py-5 px-4 sm:px-6 text-xs text-slate-500">
         <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} AI BuySelling · aibuyselling.com</p>
-          <p>Prices shown in Bangladeshi Taka (BDT)</p>
+          <p>সকল মূল্য বাংলাদেশি টাকায় (BDT) নির্ধারিত</p>
         </div>
       </div>
     </footer>

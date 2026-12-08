@@ -26,7 +26,7 @@ export function ProductCard({
       <button
         type="button"
         onClick={() => onSelectProduct(product, selectedPlan)}
-        className="relative aspect-[4/3] w-full bg-[#ECEAE4] overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-600"
+        className="relative aspect-[4/3] w-full bg-slate-950 overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-600"
       >
         {!imgFailed ? (
           <img
@@ -115,7 +115,7 @@ export function ProductCard({
               ৳{selectedPlan?.priceBdt.toLocaleString('en-US')}
             </p>
             <p className="text-xs text-slate-500">
-              per {selectedPlan?.duration.toLowerCase()}
+              প্রতি {selectedPlan?.duration}
             </p>
           </div>
 
@@ -125,7 +125,7 @@ export function ProductCard({
               onClick={() => onSelectProduct(product, selectedPlan)}
               className="px-3.5 py-2.5 min-h-[40px] text-xs font-medium text-slate-700 border border-slate-200 hover:border-slate-300 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Details
+              বিস্তারিত
             </button>
             <button
               type="button"
