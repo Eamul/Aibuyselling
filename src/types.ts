@@ -8,6 +8,25 @@ export interface ProductPlan {
   note: string;
 }
 
+export interface ProductAccountSpec {
+  title: string;
+  accountType: string;
+  subscription: string;
+  validity: string;
+  features: string;
+  deliveryTime: string;
+}
+
+export interface ProductFaqItem {
+  q: string;
+  a: string;
+}
+
+export interface ProductDescriptionSection {
+  heading: string;
+  body: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -23,6 +42,13 @@ export interface Product {
   sortOrder: number;
   features: string[];
   plans: ProductPlan[];
+  seoTitle?: string;
+  seoDescription?: string;
+  productTags?: string[];
+  accountSpecs?: ProductAccountSpec[];
+  importantNotices?: string[];
+  longDescription?: ProductDescriptionSection[];
+  faqs?: ProductFaqItem[];
 }
 
 export interface StoreSettings {

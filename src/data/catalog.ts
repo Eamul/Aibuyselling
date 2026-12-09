@@ -16,21 +16,32 @@ export const DEFAULT_PRODUCTS: Product[] = [
     slug: 'chatgpt-plus',
     category: 'AI Assistants',
     tagline:
-      'GPT-4o, ভয়েস মোড, PDF অ্যানালাইসিস ও ইমেজ জেনারেশন—সবকিছু এখন টাকায়।',
+      'GPT-4o, ভয়েস মোড, PDF অ্যানালাইসিস ও ইমেজ জেনারেশন—সবকিছু এখন টাকায় (BDT)।',
     description:
-      'কোনো আন্তর্জাতিক ডুয়েল-কারেন্সি কার্ড ছাড়াই বাংলাদেশে বসে ChatGPT Plus ব্যবহার করুন। ফ্রি ভার্সনের তুলনায় দ্রুত রেসপন্স, GPT-4o অ্যাক্সেস, PDF ও ডেটা অ্যানালাইসিস, DALL-E ইমেজ জেনারেশন এবং Custom GPT—ফ্রিল্যান্সিং, কোডিং, অ্যাসাইনমেন্ট ও কন্টেন্ট রাইটিংয়ের জন্য সেরা। আপনার বাজেট অনুযায়ী Shared অথবা Personal অ্যাকাউন্ট বেছে নিন।',
+      'কোনো আন্তর্জাতিক ডুয়েল-কারেন্সি কার্ড ছাড়াই বাংলাদেশে বসে ChatGPT Plus সাবস্ক্রিপশন কিনুন bKash বা Nagad-এ। GPT-4o, ফাইল ও PDF অ্যানালাইসিস, DALL-E ইমেজ জেনারেশন এবং রিজনিং মডেলের প্রিমিয়াম অ্যাক্সেস পাচ্ছেন Shared Account অথবা Dedicated Personal Account প্ল্যানে।',
     seoKeywords:
-      'ChatGPT Plus price in Bangladesh, ChatGPT Plus bKash, buy ChatGPT Plus BD, ChatGPT Plus বাংলা দাম',
+      'chatgpt plus subscriptions price in bd, chatgpt plus price in bangladesh, buy chatgpt plus bkash, chatgpt plus nagad bd, chatgpt plus shared account bd',
+    seoTitle:
+      'ChatGPT Plus Subscriptions Price in BD (৳280) – bKash & Nagad | AI BuySelling',
+    seoDescription:
+      'Buy ChatGPT Plus subscription in Bangladesh from ৳280/month via bKash or Nagad. Choose Shared Account or Dedicated Personal Account with 5 min–24h WhatsApp delivery.',
+    productTags: [
+      'chatgpt plus subscriptions price in bd',
+      'chatgpt plus price in bangladesh',
+      'buy chatgpt plus via bkash',
+      'chatgpt plus dedicated personal account bd',
+      'chatgpt plus shared account price bd',
+    ],
     imageUrl: '/assets/aistudio/ChatGPT_Plus_Premium_Access_Banner_a6938a38.png',
-    deliveryTime: '৫–১৫ মিনিটে ডেলিভারি',
-    warrantyNote: 'লগইন সমস্যায় ৩০ দিনের ফুল রিপ্লেসমেন্ট ওয়ারেন্টি।',
+    deliveryTime: '৫ মিনিট – ২৪ ঘণ্টার মধ্যে ডেলিভারি',
+    warrantyNote: 'অর্ডার করার আগে বিস্তারিত পড়ে নিন। পারচেজের পর কোনো রিটার্ন বা রিফান্ড নেই।',
     inStock: true,
     sortOrder: 1,
     features: [
-      'লেটেস্ট GPT-4o ও রিজনিং মডেলের ফুল অ্যাক্সেস',
-      'PDF, Excel ও ইমেজ আপলোড করে ইনস্ট্যান্ট অ্যানালাইসিস',
-      'পিক আওয়ারেও ফাস্ট ও প্রায়োরিটি রেসপন্স স্পিড',
-      'DALL-E ইমেজ জেনারেশন ও Custom GPTs সুবিধা',
+      'লেটেস্ট GPT-4o ও প্রিমিয়াম AI রিজনিং মডেলের ফুল অ্যাক্সেস',
+      'PDF, Excel, কোড ও ইমেজ আপলোড করে দ্রুত অ্যানালাইসিস',
+      'ফাস্ট ও প্রায়োরিটি রেসপন্স স্পিড — পিক আওয়ারেও কোনো দেরি নয়',
+      'DALL-E ইমেজ জেনারেশন, ওয়েব ব্রাউজিং ও Custom GPTs সুবিধা',
     ],
     plans: [
       {
@@ -38,14 +49,78 @@ export const DEFAULT_PRODUCTS: Product[] = [
         label: 'Shared Account',
         duration: '1 Month',
         priceBdt: 280,
-        note: 'বাজেট-ফ্রেন্ডলি শেয়ার্ড স্লট · ফুল ওয়ারেন্টি',
+        note: 'Shared Account · 1 Month Validity · Delivery: 5 min – 24 hours',
       },
       {
         id: 'chatgpt-personal',
-        label: 'Personal Account',
+        label: 'Dedicated Personal Account',
         duration: '1 Month',
         priceBdt: 2200,
-        note: 'সম্পূর্ণ প্রাইভেট ডেডিকেটেড অ্যাকাউন্ট',
+        note: 'Dedicated Personal Account · 1 Month Validity · Delivery: 5 min – 24 hours',
+      },
+    ],
+    accountSpecs: [
+      {
+        title: '1. Shared Account',
+        accountType: 'Shared Account',
+        subscription: 'ChatGPT Plus',
+        validity: '1 Month',
+        features: 'Access to premium AI models and features.',
+        deliveryTime: 'Within 5 minutes to a maximum of 24 hours.',
+      },
+      {
+        title: '2. Dedicated Personal Account',
+        accountType: 'Dedicated Personal Account',
+        subscription: 'ChatGPT Plus',
+        validity: '1 Month',
+        features: 'Access to premium AI models and features.',
+        deliveryTime: 'Within 5 minutes to a maximum of 24 hours.',
+      },
+    ],
+    importantNotices: [
+      'Shared accounts are used by multiple users.',
+      'Personal accounts are dedicated to one customer.',
+      'No returns or refunds are accepted after purchase.',
+      'Please read the product details carefully before ordering.',
+    ],
+    longDescription: [
+      {
+        heading: 'ChatGPT Plus Subscriptions Price in BD — বাংলাদেশে সহজ সমাধান',
+        body: 'বাংলাদেশে ফ্রিল্যান্সিং, সফটওয়্যার ডেভেলপমেন্ট, ডিজিটাল মার্কেটিং, কনটেন্ট রাইটিং এবং একাডেমিক রিসার্চের জন্য ChatGPT Plus এখন সবচেয়ে প্রয়োজনীয় AI টুল। আন্তর্জাতিক ডলার কার্ড না থাকায় অনেকেই সরাসরি সাবস্ক্রিপশন নিতে পারেন না। AI BuySelling-এ আপনি মাত্র ৳২৮০ টাকায় Shared Account অথবা ৳২,২০০ টাকায় Dedicated Personal Account নিতে পারবেন সম্পূর্ণ বাংলাদেশি টাকায় (bKash ও Nagad-এর মাধ্যমে)।',
+      },
+      {
+        heading: 'Shared Account vs Dedicated Personal Account — কোনটি আপনার জন্য সেরা?',
+        body: 'আপনি যদি বাজেট-ফ্রেন্ডলি খরচে GPT-4o, প্রিমিয়াম AI মডেল ও রিসার্চ ফিচার ব্যবহার করতে চান, তাহলে Shared Account প্ল্যানটি বেছে নিতে পারেন—যেখানে একাধিক ইউজার একসাথে শেয়ার্ড স্লটে অ্যাক্সেস ব্যবহার করেন। আর আপনার প্রজেক্ট যদি সম্পূর্ণ প্রাইভেট হয়, চ্যাট হিস্ট্রি একান্ত ব্যক্তিগত রাখতে চান বা অফিস/টিম ছাড়াই একা ব্যবহার করতে চান, তাহলে Dedicated Personal Account নেওয়া সবচেয়ে নিরাপদ ও নিরবচ্ছিন্ন সমাধান।',
+      },
+      {
+        heading: 'কেন AI BuySelling থেকে ChatGPT Plus নেবেন?',
+        body: 'আমাদের অর্ডার প্রসেস সম্পূর্ণ সহজ ও স্বচ্ছ। bKash বা Nagad Send Money করার পর আপনার WhatsApp নম্বর ও পেমেন্ট নম্বর (পূর্ণ নম্বর অথবা শেষ ৪ ডিজিট; TrxID ঐচ্ছিক) দিয়ে অর্ডার কনফার্ম করলেই সাপোর্ট টিম দ্রুত ভেরিফাই করে সাধারণত ৫ মিনিট থেকে সর্বোচ্চ ২৪ ঘণ্টার মধ্যে আপনার WhatsApp-এ অ্যাক্সেস পাঠিয়ে দেয়।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'ChatGPT Plus subscription price in Bangladesh কতো?',
+        a: 'AI BuySelling-এ ১ মাসের ChatGPT Plus Shared Account-এর দাম ৳২৮০ এবং Dedicated Personal Account-এর দাম ৳২,২০০। কোনো লুকানো চার্জ বা ডলার কার্ডের প্রয়োজন নেই।',
+      },
+      {
+        q: 'Shared Account এবং Dedicated Personal Account-এর মধ্যে মূল পার্থক্য কী?',
+        a: 'Shared Account একাধিক কাস্টমার শেয়ার করে ব্যবহার করেন, তাই এর দাম অনেক কম। অন্যদিকে Dedicated Personal Account শুধুমাত্র একজন কাস্টমারের জন্যই নির্ধারিত থাকে, ফলে আপনার চ্যাট ও প্রাইভেসি সম্পূর্ণ আলাদা থাকে।',
+      },
+      {
+        q: 'অর্ডার করার পর কত সময়ের মধ্যে ডেলিভারি পাবো?',
+        a: 'পেমেন্ট ভেরিফিকেশনের পর সাধারণত ৫ মিনিটের মধ্যেই WhatsApp-এ ডেলিভারি দেওয়া হয়, তবে টেকনিক্যাল বা সার্ভারের ব্যস্ততার কারণে সর্বোচ্চ ২৪ ঘণ্টা পর্যন্ত সময় লাগতে পারে।',
+      },
+      {
+        q: 'পেমেন্ট করার পর কি রিটার্ন বা রিফান্ড পাওয়া যাবে?',
+        a: 'না, ডিজিটাল সাবস্ক্রিপশন প্রোডাক্ট হওয়ায় একবার পারচেজ ও ডেলিভারি সম্পন্ন হলে কোনো রিটার্ন বা রিফান্ড গ্রহণ করা হয় না। তাই অর্ডার করার আগে অনুগ্রহ করে Shared এবং Personal প্ল্যানের বিস্তারিত ও Important Notice ভালোভাবে পড়ে নিন।',
+      },
+      {
+        q: 'bKash বা Nagad-এ অর্ডার করতে কি TrxID দেওয়া বাধ্যতামূলক?',
+        a: 'না, আমাদের চেকআউট ফর্মে TrxID সম্পূর্ণ ঐচ্ছিক (Optional)। আপনি যে bKash বা Nagad নম্বর থেকে টাকা পাঠিয়েছেন তার পূর্ণ নম্বর অথবা শেষ ৪ ডিজিট দিলেই অর্ডার সাবমিট করতে পারবেন।',
+      },
+      {
+        q: 'Shared Account ব্যবহার করলে কি সব প্রিমিয়াম AI ফিচার পাবো?',
+        a: 'হ্যাঁ, Shared এবং Dedicated Personal দুই অ্যাকাউন্টেই আপনি ChatGPT Plus-এর প্রিমিয়াম AI মডেল, ফাইল ও ইমেজ অ্যানালাইসিস এবং উন্নত ফিচারসমূহ ব্যবহার করতে পারবেন।',
       },
     ],
   },

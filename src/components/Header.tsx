@@ -1,7 +1,7 @@
 import { Menu, ShoppingCart, X } from 'lucide-react';
 import { useState } from 'react';
 
-export type ActiveView = 'store' | 'track' | 'admin';
+export type ActiveView = 'store' | 'product' | 'track' | 'admin';
 
 interface HeaderProps {
   announcementText: string;
@@ -63,7 +63,7 @@ export function Header({
             type="button"
             onClick={() => handleLinkClick('store', 'catalog')}
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
-              activeView === 'store'
+              activeView === 'store' || activeView === 'product'
                 ? 'text-slate-900 border-emerald-600'
                 : 'border-transparent hover:text-slate-900'
             }`}

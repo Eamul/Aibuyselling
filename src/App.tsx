@@ -18,10 +18,12 @@ import { ActiveView, Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { HowItWorksAndFaq } from './components/HowItWorksAndFaq';
 import { ProductCard } from './components/ProductCard';
+import { ProductDetailView } from './components/ProductDetailView';
 import { ProductModal } from './components/ProductModal';
 import { TrackOrderView } from './components/TrackOrderView';
 import { DEFAULT_PRODUCTS, DEFAULT_STORE_SETTINGS } from './data/catalog';
 import { auth, db, handleFirestoreError, OperationType } from './firebase';
+import { applySeoForRoute } from './utils/seo';
 import {
   CartItem,
   Product,
@@ -39,12 +41,23 @@ const CATEGORIES: ('All' | ProductCategory)[] = [
   'Voice & Audio',
 ];
 
-function getInitialViewFromLocation(): ActiveView {
+function getRouteFromLocation(): { view: ActiveView; slug: string | null } {
   const path = window.location.pathname.replace(/\/+$/, '');
   if (path === '/admin' || window.location.hash === '#/admin') {
-    return 'admin';
+    return { view: 'admin', slug: null };
   }
-  return 'store';
+  if (path === '/track') {
+    return { view: 'track', slug: null };
+  }
+  if (path.startsWith('/product/')) {
+    const rawSlug = path.slice('/product/'.length).trim().toLowerCase();
+    const slug =
+      rawSlug === 'chatgpt-subscription-bd' ? 'chatgpt-plus' : rawSlug;
+    if (slug) {
+      return { view: 'product', slug };
+    }
+  }
+  return { view: 'store', slug: null };
 }
 
 export default function App() {
@@ -52,7 +65,10 @@ export default function App() {
   const [authReady, setAuthReady] = useState(false);
 
   const [activeView, setActiveView] = useState<ActiveView>(
-    getInitialViewFromLocation,
+    () => getRouteFromLocation().view,
+  );
+  const [activeProductSlug, setActiveProductSlug] = useState<string | null>(
+    () => getRouteFromLocation().slug,
   );
   const [trackCode, setTrackCode] = useState('');
 
@@ -105,10 +121,16 @@ export default function App() {
       );
       const productsSnap = await getDocs(productsQ);
       if (!productsSnap.empty) {
-        const loaded = productsSnap.docs.map((d) => ({
-          id: d.id,
-          ...(d.data() as Omit<Product, 'id'>),
-        }));
+        const baseBySlug = new Map(DEFAULT_PRODUCTS.map((p) => [p.slug, p]));
+        const loaded = productsSnap.docs.map((d) => {
+          const data = d.data() as Omit<Product, 'id'>;
+          const base = baseBySlug.get(data.slug) || baseBySlug.get(d.id);
+          return {
+            ...(base || {}),
+            id: d.id,
+            ...data,
+          };
+        });
         setProducts(loaded);
       }
 
@@ -144,8 +166,25 @@ export default function App() {
     });
   }, [products, selectedCategory, searchQuery]);
 
+  const activeProduct = useMemo(() => {
+    if (!activeProductSlug) return null;
+    return (
+      products.find(
+        (p) => p.slug === activeProductSlug || p.id === activeProductSlug,
+      ) || null
+    );
+  }, [products, activeProductSlug]);
+
   useEffect(() => {
-    const syncRoute = () => setActiveView(getInitialViewFromLocation());
+    applySeoForRoute({ view: activeView, product: activeProduct });
+  }, [activeView, activeProduct]);
+
+  useEffect(() => {
+    const syncRoute = () => {
+      const next = getRouteFromLocation();
+      setActiveView(next.view);
+      setActiveProductSlug(next.slug);
+    };
     window.addEventListener('popstate', syncRoute);
     window.addEventListener('hashchange', syncRoute);
     return () => {
@@ -156,8 +195,16 @@ export default function App() {
 
   const handleNavigate = (view: ActiveView, sectionId?: string) => {
     setActiveView(view);
-    if (view !== 'admin' && (window.location.pathname === '/admin' || window.location.hash === '#/admin')) {
-      window.history.pushState(null, '', '/');
+    if (view === 'store') {
+      setActiveProductSlug(null);
+      if (window.location.pathname !== '/' || window.location.hash) {
+        window.history.pushState(null, '', '/');
+      }
+    } else if (view === 'track') {
+      setActiveProductSlug(null);
+      if (window.location.pathname !== '/track') {
+        window.history.pushState(null, '', '/track');
+      }
     }
     if (view === 'store' && sectionId) {
       setTimeout(() => {
@@ -168,6 +215,17 @@ export default function App() {
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const handleOpenProductPage = (prod: Product, plan?: ProductPlan) => {
+    setModalInitialPlan(plan || null);
+    setActiveProductSlug(prod.slug);
+    setActiveView('product');
+    const targetPath = `/product/${prod.slug}`;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const addItemToCart = (product: Product, plan: ProductPlan) => {
@@ -328,8 +386,7 @@ export default function App() {
                         key={product.id}
                         product={product}
                         onSelectProduct={(prod, plan) => {
-                          setModalProduct(prod);
-                          setModalInitialPlan(plan);
+                          handleOpenProductPage(prod, plan);
                         }}
                         onQuickAdd={handleQuickAdd}
                       />
@@ -340,6 +397,40 @@ export default function App() {
 
               <HowItWorksAndFaq bkashNumber={storeSettings.bkashNumber} />
             </>
+          )}
+
+          {activeView === 'product' && (
+            activeProduct ? (
+              <ProductDetailView
+                product={activeProduct}
+                initialPlan={modalInitialPlan}
+                relatedProducts={products.filter(
+                  (p) => p.id !== activeProduct.id,
+                )}
+                onBackToStore={() => handleNavigate('store', 'catalog')}
+                onSelectRelated={(rel) => handleOpenProductPage(rel)}
+                onAddToCart={addItemToCart}
+                onBuyNow={handleBuyNow}
+              />
+            ) : (
+              <section className="max-w-md mx-auto px-4 py-16 text-center">
+                <div className="bg-white border border-slate-200 rounded-xl p-8 space-y-4">
+                  <h1 className="text-lg font-bold text-slate-900">
+                    প্রোডাক্টটি পাওয়া যায়নি
+                  </h1>
+                  <p className="text-sm text-slate-600">
+                    অনুগ্রহ করে আমাদের সব ডিজিটাল সাবস্ক্রিপশন দেখতে Catalog-এ ফিরে যান।
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('store', 'catalog')}
+                    className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg cursor-pointer"
+                  >
+                    Back to Catalog
+                  </button>
+                </div>
+              </section>
+            )
           )}
 
           {activeView === 'track' && (
@@ -382,7 +473,7 @@ export default function App() {
           user={user}
           onTrackCreatedOrder={(code) => {
             setTrackCode(code);
-            setActiveView('track');
+            handleNavigate('track');
           }}
         />
       </div>

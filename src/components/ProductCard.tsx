@@ -21,12 +21,17 @@ export function ProductCard({
   const selectedPlan =
     product.plans.find((p) => p.id === selectedPlanId) || product.plans[0];
 
+  const productHref = `/product/${product.slug}`;
+
   return (
     <article className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      <button
-        type="button"
-        onClick={() => onSelectProduct(product, selectedPlan)}
-        className="relative aspect-[4/3] w-full bg-slate-950 overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-600"
+      <a
+        href={productHref}
+        onClick={(e) => {
+          e.preventDefault();
+          onSelectProduct(product, selectedPlan);
+        }}
+        className="relative aspect-[4/3] w-full bg-slate-950 overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-600 block"
       >
         {!imgFailed ? (
           <img
@@ -43,7 +48,7 @@ export function ProductCard({
             </span>
           </div>
         )}
-      </button>
+      </a>
 
       <div className="p-3 sm:p-4 flex flex-col flex-1 justify-between gap-3 sm:gap-4">
         <div>
@@ -58,15 +63,18 @@ export function ProductCard({
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onSelectProduct(product, selectedPlan)}
-            className="text-left cursor-pointer group w-full"
+          <a
+            href={productHref}
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectProduct(product, selectedPlan);
+            }}
+            className="text-left cursor-pointer group block w-full"
           >
             <h3 className="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug line-clamp-1">
               {product.name}
             </h3>
-          </button>
+          </a>
 
           <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mt-1 line-clamp-2">
             {product.tagline}
@@ -85,7 +93,7 @@ export function ProductCard({
                     key={plan.id}
                     type="button"
                     onClick={() => setSelectedPlanId(plan.id)}
-                    className={`px-1.5 sm:px-2 py-1.5 text-[11px] sm:text-xs font-medium rounded-md transition-colors leading-tight text-center cursor-pointer ${
+                    className={`px-1 sm:px-2 py-1.5 text-[10px] sm:text-[11px] font-medium rounded-md transition-colors leading-tight text-center cursor-pointer ${
                       isSelected
                         ? 'bg-white text-slate-900 shadow-sm'
                         : 'text-slate-600 hover:text-slate-900'
@@ -115,13 +123,16 @@ export function ProductCard({
           </div>
 
           <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => onSelectProduct(product, selectedPlan)}
-              className="px-2.5 sm:px-3 py-2 min-h-[36px] sm:min-h-[38px] text-[11px] sm:text-xs font-medium text-slate-700 border border-slate-200 hover:border-slate-300 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            <a
+              href={productHref}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectProduct(product, selectedPlan);
+              }}
+              className="inline-flex items-center justify-center px-2.5 sm:px-3 py-2 min-h-[36px] sm:min-h-[38px] text-[11px] sm:text-xs font-medium text-slate-700 border border-slate-200 hover:border-slate-300 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               বিস্তারিত
-            </button>
+            </a>
             <button
               type="button"
               disabled={!product.inStock}
