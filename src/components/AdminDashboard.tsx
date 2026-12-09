@@ -14,6 +14,7 @@ import {
   Check,
   ExternalLink,
   LogOut,
+  Mail,
   Plus,
   RefreshCw,
   Save,
@@ -73,6 +74,16 @@ export function AdminDashboard({
   const [savingSettings, setSavingSettings] = useState(false);
   const [settingsSaved, setSettingsSaved] = useState(false);
 
+  const [emailStatus, setEmailStatus] = useState<{
+    configured: boolean;
+    recipient: string;
+  } | null>(null);
+  const [sendingTestEmail, setSendingTestEmail] = useState(false);
+  const [testEmailFeedback, setTestEmailFeedback] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
+
   const isAuthorizedAdmin =
     Boolean(user) &&
     user?.email === ADMIN_EMAIL &&
@@ -81,6 +92,24 @@ export function AdminDashboard({
   useEffect(() => {
     setSettingsDraft(storeSettings);
   }, [storeSettings]);
+
+  useEffect(() => {
+    if (!authReady || !isAuthorizedAdmin || tab !== 'settings') return;
+    let active = true;
+    fetch('/api/notify-status')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { configured: boolean; recipient: string } | null) => {
+        if (active && data) {
+          setEmailStatus(data);
+        }
+      })
+      .catch(() => {
+        // Ignore status check failures
+      });
+    return () => {
+      active = false;
+    };
+  }, [authReady, isAuthorizedAdmin, tab]);
 
   const loadOrders = useCallback(async () => {
     if (!authReady || !isAuthorizedAdmin) return;
@@ -266,6 +295,34 @@ export function AdminDashboard({
       }
     } finally {
       setSavingSettings(false);
+    }
+  };
+
+  const handleSendTestEmail = async () => {
+    if (!user) return;
+    setSendingTestEmail(true);
+    setTestEmailFeedback(null);
+    try {
+      const idToken = await user.getIdToken();
+      const res = await fetch('/api/notify-test', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+      });
+      const data = (await res.json()) as { ok?: boolean; message?: string };
+      setTestEmailFeedback({
+        ok: Boolean(res.ok && data.ok),
+        text: data.message || 'Could not send test email.',
+      });
+    } catch {
+      setTestEmailFeedback({
+        ok: false,
+        text: 'Network error while sending test email.',
+      });
+    } finally {
+      setSendingTestEmail(false);
     }
   };
 
@@ -843,120 +900,196 @@ export function AdminDashboard({
       )}
 
       {tab === 'settings' && (
-        <form
-          onSubmit={handleSaveSettings}
-          className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 max-w-2xl"
-        >
-          <h2 className="text-lg font-bold text-slate-900">
-            Payment &amp; WhatsApp Configuration
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="space-y-6 max-w-2xl">
+          <form
+            onSubmit={handleSaveSettings}
+            className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+          >
+            <h2 className="text-lg font-bold text-slate-900">
+              Payment &amp; WhatsApp Configuration
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  bKash Number
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={settingsDraft.bkashNumber}
+                  onChange={(e) =>
+                    setSettingsDraft({
+                      ...settingsDraft,
+                      bkashNumber: e.target.value,
+                    })
+                  }
+                  className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  Nagad Number
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={settingsDraft.nagadNumber}
+                  onChange={(e) =>
+                    setSettingsDraft({
+                      ...settingsDraft,
+                      nagadNumber: e.target.value,
+                    })
+                  }
+                  className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  WhatsApp Number
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={settingsDraft.whatsappNumber}
+                  onChange={(e) =>
+                    setSettingsDraft({
+                      ...settingsDraft,
+                      whatsappNumber: e.target.value,
+                    })
+                  }
+                  className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                />
+              </div>
+            </div>
+
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">
-                bKash Number
+                Top Announcement Bar Text
               </label>
               <input
                 type="text"
                 required
-                value={settingsDraft.bkashNumber}
+                value={settingsDraft.announcementText}
                 onChange={(e) =>
                   setSettingsDraft({
                     ...settingsDraft,
-                    bkashNumber: e.target.value,
+                    announcementText: e.target.value,
                   })
                 }
-                className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
               />
             </div>
+
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">
-                Nagad Number
+                Support Hours
               </label>
               <input
                 type="text"
                 required
-                value={settingsDraft.nagadNumber}
+                value={settingsDraft.supportHours}
                 onChange={(e) =>
                   setSettingsDraft({
                     ...settingsDraft,
-                    nagadNumber: e.target.value,
+                    supportHours: e.target.value,
                   })
                 }
-                className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
               />
             </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
-                WhatsApp Number
-              </label>
-              <input
-                type="text"
-                required
-                value={settingsDraft.whatsappNumber}
-                onChange={(e) =>
-                  setSettingsDraft({
-                    ...settingsDraft,
-                    whatsappNumber: e.target.value,
-                  })
-                }
-                className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
-              />
+
+            <div className="flex items-center gap-3 pt-2">
+              <button
+                type="submit"
+                disabled={savingSettings}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg cursor-pointer"
+              >
+                <Save className="w-4 h-4" />
+                <span>{savingSettings ? 'Saving...' : 'Save Settings'}</span>
+              </button>
+              {settingsSaved && (
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                  <Check className="w-4 h-4" />
+                  <span>Saved</span>
+                </span>
+              )}
             </div>
-          </div>
+          </form>
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
-              Top Announcement Bar Text
-            </label>
-            <input
-              type="text"
-              required
-              value={settingsDraft.announcementText}
-              onChange={(e) =>
-                setSettingsDraft({
-                  ...settingsDraft,
-                  announcementText: e.target.value,
-                })
-              }
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
-            />
-          </div>
+          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-5 h-5 text-emerald-600" />
+                <div>
+                  <h2 className="text-base font-bold text-slate-900">
+                    Gmail Order Notifications
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    Alerts sent to{' '}
+                    <span className="font-mono text-slate-700">
+                      {emailStatus?.recipient || ADMIN_EMAIL}
+                    </span>
+                  </p>
+                </div>
+              </div>
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
-              Support Hours
-            </label>
-            <input
-              type="text"
-              required
-              value={settingsDraft.supportHours}
-              onChange={(e) =>
-                setSettingsDraft({
-                  ...settingsDraft,
-                  supportHours: e.target.value,
-                })
-              }
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
-            />
-          </div>
-
-          <div className="flex items-center gap-3 pt-2">
-            <button
-              type="submit"
-              disabled={savingSettings}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg cursor-pointer"
-            >
-              <Save className="w-4 h-4" />
-              <span>{savingSettings ? 'Saving...' : 'Save Settings'}</span>
-            </button>
-            {settingsSaved && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
-                <Check className="w-4 h-4" />
-                <span>Saved</span>
+              <span
+                className={`text-xs font-semibold ${
+                  emailStatus?.configured ? 'text-emerald-700' : 'text-amber-700'
+                }`}
+              >
+                {emailStatus
+                  ? emailStatus.configured
+                    ? 'Active'
+                    : 'App Password Needed'
+                  : 'Checking...'}
               </span>
+            </div>
+
+            {!emailStatus?.configured && (
+              <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                <p className="font-semibold text-slate-800">
+                  How to activate free Gmail alerts:
+                </p>
+                <p>
+                  1. Turn on 2-Step Verification in your Google Account (
+                  <span className="font-mono">{ADMIN_EMAIL}</span>).
+                </p>
+                <p>
+                  2. Go to Google Account → Security → App Passwords and
+                  create a 16-character App Password.
+                </p>
+                <p>
+                  3. Add <span className="font-mono">GMAIL_APP_PASSWORD</span>{' '}
+                  in Settings → Secrets (and in Vercel Environment Variables).
+                </p>
+              </div>
             )}
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                disabled={sendingTestEmail || !emailStatus?.configured}
+                onClick={handleSendTestEmail}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-emerald-600 disabled:bg-slate-300 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer disabled:cursor-not-allowed"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>
+                  {sendingTestEmail ? 'Sending...' : 'Send Test Email'}
+                </span>
+              </button>
+              {testEmailFeedback && (
+                <span
+                  className={`text-xs font-medium ${
+                    testEmailFeedback.ok ? 'text-emerald-700' : 'text-rose-700'
+                  }`}
+                >
+                  {testEmailFeedback.text}
+                </span>
+              )}
+            </div>
           </div>
-        </form>
+        </div>
       )}
     </section>
   );

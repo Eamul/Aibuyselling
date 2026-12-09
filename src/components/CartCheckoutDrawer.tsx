@@ -186,6 +186,24 @@ export function CartCheckoutDrawer({
 
       await batch.commit();
 
+      void fetch('/api/notify-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderCode,
+          customerName: cleanName,
+          customerEmail: cleanEmail,
+          whatsappNumber: cleanWhatsapp,
+          paymentMethod,
+          senderNumber: cleanSender,
+          trxId: cleanTrx,
+          items: orderItems,
+          totalBdt: subtotal,
+        }),
+      }).catch(() => {
+        // Keep customer order receipt unaffected if email alert is not configured yet
+      });
+
       setReceipt({
         orderCode,
         totalBdt: subtotal,
