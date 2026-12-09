@@ -101,7 +101,7 @@ export default function App() {
       const productsQ = query(
         collection(db, 'products'),
         orderBy('sortOrder', 'asc'),
-        limit(24),
+        limit(100),
       );
       const productsSnap = await getDocs(productsQ);
       if (!productsSnap.empty) {
@@ -322,7 +322,7 @@ export default function App() {
                     </button>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-7">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
                     {filteredProducts.map((product) => (
                       <ProductCard
                         key={product.id}
