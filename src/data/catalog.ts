@@ -14,6 +14,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     id: 'chatgpt-plus',
     name: 'ChatGPT Plus',
     slug: 'chatgpt-plus',
+    brandName: 'OpenAI',
     category: 'AI Assistants',
     tagline:
       'GPT-4o, ভয়েস মোড, PDF অ্যানালাইসিস ও ইমেজ জেনারেশন—সবকিছু এখন টাকায় (BDT)।',
@@ -21,6 +22,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'কোনো আন্তর্জাতিক ডুয়েল-কারেন্সি কার্ড ছাড়াই বাংলাদেশে বসে ChatGPT Plus সাবস্ক্রিপশন কিনুন bKash বা Nagad-এ। GPT-4o, ফাইল ও PDF অ্যানালাইসিস, DALL-E ইমেজ জেনারেশন এবং রিজনিং মডেলের প্রিমিয়াম অ্যাক্সেস পাচ্ছেন Shared Account অথবা Dedicated Personal Account প্ল্যানে।',
     seoKeywords:
       'chatgpt plus subscriptions price in bd, chatgpt plus price in bangladesh, buy chatgpt plus bkash, chatgpt plus nagad bd, chatgpt plus shared account bd',
+    seoH1: 'ChatGPT Plus Subscription in Bangladesh',
     seoTitle:
       'ChatGPT Plus Subscriptions Price in BD (৳280) – bKash & Nagad | AI BuySelling',
     seoDescription:
@@ -128,38 +130,135 @@ export const DEFAULT_PRODUCTS: Product[] = [
     id: 'capcut-pro',
     name: 'CapCut Pro',
     slug: 'capcut-pro',
+    brandName: 'CapCut',
     category: 'Video & Editing',
     tagline:
-      'Watermark ছাড়া 4K ভিডিও এক্সপোর্ট, AI ক্যাপশন ও সব Pro ইফেক্ট আনলক।',
+      'Watermark ছাড়া HD/2K/4K ভিডিও এক্সপোর্ট, Pro ইফেক্ট, ফিল্টার ও AI টুলস।',
     description:
-      'Reels, Shorts ও YouTube ভিডিও এডিটিংকে আরও প্রফেশনাল করতে ব্যবহার করুন CapCut Pro। কোনো Watermark ছাড়াই 4K 60fps ভিডিও এক্সপোর্ট করুন এবং পান সব Pro ট্রানজিশন, AI Auto-Captions, Background Remover, Voice Isolation ও প্রিমিয়াম LUTs—Windows, Mac, Android ও iOS-এ। bKash বা Nagad-এ সহজেই অর্ডার করুন।',
+      'Enjoy premium video editing features with CapCut Pro at an affordable price from AI BuySelling! Private & Shared Account অপশন, 28–30 Days ভ্যালিডিটি এবং Watermark ছাড়া HD/2K/4K ভিডিও এক্সপোর্টসহ পাচ্ছেন প্রিমিয়াম ইফেক্টস, ফিল্টার, ফন্টস, ট্রানজিশন ও Pro AI ফিচার—বাংলাদেশের ভিডিও এডিটর, ফ্রিল্যান্সার, YouTuber ও কনটেন্ট ক্রিয়েটরদের জন্য সেরা সমাধান।',
     seoKeywords:
-      'CapCut Pro price in Bangladesh, CapCut Pro bKash, buy CapCut Pro BD, CapCut Pro বাংলা',
+      'CapCut Pro Subscription in bd, CapCut Pro price in Bangladesh, buy CapCut Pro bKash, CapCut Pro Nagad BD, CapCut Pro private shared account Bangladesh',
+    seoH1: 'CapCut Pro Subscription in Bangladesh',
+    seoTitle:
+      'CapCut Pro Subscription in BD (৳300) – Private & Shared | AI BuySelling',
+    seoDescription:
+      'Buy CapCut Pro subscription in BD from ৳300 via bKash or Nagad. Private & Shared accounts, 28–30 days validity, 1–2 devices, watermark-free HD/2K/4K export & Pro AI tools.',
+    productTags: [
+      'CapCut Pro Subscription in bd',
+      'capcut pro price in bangladesh',
+      'buy capcut pro bkash',
+      'capcut pro private account bd',
+      'capcut pro shared account bd',
+    ],
     imageUrl: '/assets/aistudio/CapCut_Pro_Digital_Editing_Bundle_1a1b61bc.png',
-    deliveryTime: '৫–১৫ মিনিটে ডেলিভারি',
-    warrantyNote: 'পুরো ১ মাসের জন্য ১০০% Pro ফিচার আনলক গ্যারান্টি।',
+    deliveryTime: 'Digital Delivery (৫–১৫ মিনিট – সর্বোচ্চ ২৪ ঘণ্টা)',
+    warrantyNote: '28–30 Days Validity · Subject to usage rules and conditions.',
     inStock: true,
     sortOrder: 2,
     features: [
-      'PC ও মোবাইলে Watermark ছাড়া 4K 60fps এক্সপোর্ট',
-      'সব Pro ইফেক্ট, অ্যানিমেশন, ট্রানজিশন ও টেমপ্লেট আনলক',
-      'এক ক্লিকে AI Auto-Captions, Noise Reduction ও Cutout',
-      'ডেস্কটপ ও স্মার্টফোনে স্মুথলি প্রজেক্ট সিঙ্ক সুবিধা',
+      'Watermark-free exports এবং সাপোর্টেড HD/2K/4K কোয়ালিটি',
+      'Premium Effects, Filters, Fonts & Transitions ফুল আনলক',
+      'Available Pro AI ফিচার অ্যাক্সেস (No Credits Included)',
+      '1–2 Devices লিমিট (Shared ও Private অ্যাকাউন্ট টাইপ অনুযায়ী)',
     ],
     plans: [
       {
         id: 'capcut-shared',
         label: 'Shared Account',
-        duration: '1 Month',
+        duration: '28–30 Days',
         priceBdt: 300,
-        note: 'সিঙ্গেল ডিভাইস অ্যাক্সেস · ফুল Pro আনলক',
+        note: 'Shared Account · 1 Device · Digital Delivery · No Credits Included',
       },
       {
         id: 'capcut-personal',
-        label: 'Personal Account',
-        duration: '1 Month',
+        label: 'Private Account',
+        duration: '28–30 Days',
         priceBdt: 600,
-        note: 'মাল্টি-ডিভাইসের জন্য প্রাইভেট অ্যাকাউন্ট',
+        note: 'Private Account · Up to 2 Devices · Digital Delivery · No Credits Included',
+      },
+    ],
+    accountSpecs: [
+      {
+        title: '1. Shared Account (CapCut Pro)',
+        rows: [
+          { label: 'Account Type', value: 'Shared Account' },
+          { label: 'Validity', value: '28–30 Days' },
+          { label: 'Device Limit', value: '1 Device (as per account type)' },
+          { label: 'Credits', value: 'No Credits Included' },
+          { label: 'Features', value: 'Premium Effects, Filters, Fonts & Transitions' },
+          { label: 'AI Tools', value: 'Access to available Pro AI features' },
+          { label: 'Export', value: 'Watermark-free exports & HD/2K/4K quality' },
+          { label: 'Warranty', value: 'Subject to usage rules and conditions' },
+          { label: 'Delivery', value: 'Digital Delivery', highlight: true },
+        ],
+      },
+      {
+        title: '2. Private Account (CapCut Pro)',
+        rows: [
+          { label: 'Account Type', value: 'Private Account' },
+          { label: 'Validity', value: '28–30 Days' },
+          { label: 'Device Limit', value: '1–2 Devices (as per account type)' },
+          { label: 'Credits', value: 'No Credits Included' },
+          { label: 'Features', value: 'Premium Effects, Filters, Fonts & Transitions' },
+          { label: 'AI Tools', value: 'Access to available Pro AI features' },
+          { label: 'Export', value: 'Watermark-free exports & HD/2K/4K quality' },
+          { label: 'Warranty', value: 'Subject to usage rules and conditions' },
+          { label: 'Delivery', value: 'Digital Delivery', highlight: true },
+        ],
+      },
+    ],
+    importantNotices: [
+      'Credits: No Credits Included with either Private or Shared CapCut Pro plans.',
+      'Device Limit: 1–2 Devices strictly as per your purchased account type.',
+      'Warranty: Valid for 28–30 days subject to following usage rules and conditions.',
+      'Do not change account password/security settings or exceed the allowed device limit.',
+    ],
+    longDescription: [
+      {
+        heading: 'CapCut Pro Subscription in Bangladesh — বাজেটে প্রফেশনাল ভিডিও এডিটিং',
+        body: 'বাংলাদেশের YouTuber, TikTok ও Reels ক্রিয়েটর, ভিডিও এডিটর এবং ফ্রিল্যান্সারদের কাছে CapCut Pro এখন সবচেয়ে জনপ্রিয় এডিটিং সফটওয়্যার। প্রিমিয়াম ইফেক্টস, ফিল্টার, ফন্ট, ট্রানজিশন এবং ওয়াটারমার্ক ছাড়া HD/2K/4K এক্সপোর্ট ব্যবহার করতে আন্তর্জাতিক ক্রেডিট কার্ড ছাড়াই AI BuySelling থেকে bKash বা Nagad-এ কিনুন CapCut Pro সাবস্ক্রিপশন।',
+      },
+      {
+        heading: 'Private & Shared Account — কোনটি আপনার কাজের জন্য উপযুক্ত?',
+        body: 'আপনি যদি সাশ্রয়ী দামে (৳৩০০) সিঙ্গেল ডিভাইসে ভিডিও এডিট করতে চান, তবে Shared Account আপনার জন্য পারফেক্ট। আর যদি ১–২টি ডিভাইসে নিজের ডেডিকেটেড প্রোফাইলে প্রাইভেসি ও ক্লাউড প্রজেক্ট আলাদা রেখে কাজ করতে চান, তাহলে ৳৬০০-এ Private Account বেছে নিতে পারেন। উভয় প্ল্যানেই ২৮–৩০ দিনের ভ্যালিডিটি এবং অ্যাভেইলেবল Pro AI ফিচার অ্যাক্সেস পাবেন।',
+      },
+      {
+        heading: 'গুরুত্বপূর্ণ তথ্য: ক্রেডিট, ডিভাইস লিমিট ও ওয়ারেন্টি শর্তাবলী',
+        body: 'CapCut Pro সাবস্ক্রিপশনে কোনো অতিরিক্ত জেনারেটিভ AI ক্রেডিট (No Credits Included) যুক্ত থাকে না, তবে রেগুলার Pro ইফেক্টস, Auto-Captions, ট্রানজিশন, ফিল্টার এবং অ্যাভেইলেবল Pro AI টুলস সম্পূর্ণ আনলক থাকে। নির্ধারিত ডিভাইস লিমিট (১–২ ডিভাইস) ও ব্যবহারের নিয়মাবলী মেনে চললে পুরো ২৮–৩০ দিন সাবস্ক্রিপশন ওয়ারেন্টি কার্যকর থাকে।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'CapCut Pro subscription price in BD কতো?',
+        a: 'AI BuySelling-এ ২৮–৩০ দিনের CapCut Pro Shared Account মাত্র ৳৩০০ এবং Private Account ৳৬০০। কোনো আন্তর্জাতিক কার্ড ছাড়াই bKash বা Nagad-এ অর্ডার করতে পারবেন।',
+      },
+      {
+        q: 'CapCut Pro-তে কি কোনো AI Credits দেওয়া হয়?',
+        a: 'না, এই সাবস্ক্রিপশনে No Credits Included—অর্থাৎ আলাদা জেনারেটিভ AI ক্রেডিট থাকে না। তবে সব Premium Effects, Filters, Fonts, Transitions ও অ্যাভেইলেবল Pro AI ফিচার আনলক থাকে।',
+      },
+      {
+        q: 'একটি CapCut Pro অ্যাকাউন্ট কয়টি ডিভাইসে ব্যবহার করা যাবে?',
+        a: 'অ্যাকাউন্ট টাইপ অনুযায়ী ১ থেকে ২টি ডিভাইসে ব্যবহার করা যায়। নির্ধারিত ডিভাইস লিমিটের বেশি লগইন করলে ওয়ারেন্টি বাতিল হতে পারে।',
+      },
+      {
+        q: 'এক্সপোর্ট কোয়ালিটি কেমন পাওয়া যাবে এবং Watermark থাকবে কি?',
+        a: 'কোনো Watermark থাকবে না। আপনার ডিভাইস ও প্রজেক্ট সাপোর্ট অনুযায়ী HD, 2K এবং 4K কোয়ালিটিতে ভিডিও এক্সপোর্ট করতে পারবেন।',
+      },
+      {
+        q: 'CapCut Pro কি PC (Windows/Mac) এবং Mobile (Android/iOS) দুই জায়গাতেই চলবে?',
+        a: 'হ্যাঁ, CapCut Desktop (Windows/Mac) এবং CapCut Mobile অ্যাপ—দুই প্ল্যাটফর্মেই সাপোর্ট করে (ডিভাইস লিমিট ১–২ ডিভাইস মেনে ব্যবহার করতে হবে)।',
+      },
+      {
+        q: 'সাবস্ক্রিপশনের মেয়াদ (Validity) ও ওয়ারেন্টি কেমন?',
+        a: 'প্রতিটি প্যাকেজের মেয়াদ ২৮–৩০ দিন। অ্যাকাউন্ট ব্যবহারের নিয়ম ও শর্তাবলী (Usage Rules) মেনে চললে পুরো মেয়াদেই সাপোর্ট ও ওয়ারেন্টি পাবেন।',
+      },
+      {
+        q: 'অর্ডার করার কতক্ষণ পর Digital Delivery পাবো?',
+        a: 'bKash বা Nagad পেমেন্ট যাচাইয়ের পর সাধারণত ৫–১৫ মিনিটের মধ্যে (সর্বোচ্চ ২৪ ঘণ্টা) আপনার WhatsApp নম্বরে ডিজিটাল ডেলিভারি পাঠানো হয়।',
+      },
+      {
+        q: 'Shared এবং Private Account-এর মধ্যে পার্থক্য কী?',
+        a: 'Shared Account তুলনামূলক কম দামে শেয়ার্ড স্লটে ১টি ডিভাইসের জন্য দেওয়া হয়। Private Account-এ আপনি প্রাইভেট অ্যাক্সেস পাবেন যেখানে ১–২টি ডিভাইসে নিজের প্রজেক্ট আলাদাভাবে ম্যানেজ করতে পারবেন।',
       },
     ],
   },
@@ -167,31 +266,108 @@ export const DEFAULT_PRODUCTS: Product[] = [
     id: 'descript',
     name: 'Descript',
     slug: 'descript',
+    brandName: 'Descript',
     category: 'Video & Editing',
     tagline:
-      'Word ডকুমেন্ট এডিট করার মতো সহজেই পডকাস্ট ও ভিডিও এডিট করুন।',
+      'Private Hobbyist Account: 400 AI Credits, 10 Media Hours ও Underlord AI কো-এডিটর।',
     description:
-      'বাংলাদেশের YouTuber, পডকাস্টার ও অনলাইন কোর্স ক্রিয়েটরদের জন্য Descript একটি দারুণ সময়-বাঁচানো টুল। আপনার ভিডিও বা অডিও অটোমেটিক ট্রান্সক্রাইব করে দেবে—ফলে লেখা এডিট করলেই ভিডিও কাট হয়ে যাবে। সাথে পাচ্ছেন Studio Sound নয়েজ রিমুভাল, Filler Word ("um", "uh") রিমুভার ও AI Eye Contact।',
+      'You will receive a private Descript Hobbyist account ready to use. এতে পাচ্ছেন 400 AI credits, 10 media hours, 1080p watermark-free export, Underlord AI video co-editor, Studio Sound, Remove Filler Words, Create Clips ও AI Speech with custom voice clones—পুরো মেয়াদের জন্য ফুল ওয়ারেন্টিসহ।',
     seoKeywords:
-      'Descript subscription Bangladesh, Descript Pro price BD, buy Descript via bKash, Descript বাংলা',
+      'descript reseller in bangladesh, descript price in bd, buy descript hobbyist bd, descript bkash nagad, descript private account bangladesh',
+    seoH1: 'Descript Hobbyist Subscription in Bangladesh',
+    seoTitle:
+      'Descript Price in BD (৳1,700) – Private Hobbyist Reseller | AI BuySelling',
+    seoDescription:
+      'Trusted Descript reseller in Bangladesh. Check Descript price in BD & get a ready-to-use private Hobbyist account with 400 AI credits, 10 media hours & full warranty.',
+    productTags: [
+      'descript reseller in bangladesh',
+      'descript price in bd',
+      'descript hobbyist private account bd',
+      'buy descript via bkash',
+      'descript underlord ai bangladesh',
+    ],
     imageUrl: '/assets/aistudio/Descript_AI_BuySelling_Premium_Access_35d16c66.png',
-    deliveryTime: '১০–২০ মিনিটে ডেলিভারি',
-    warrantyNote: 'ভেরিফায়েড মাসিক Creator/Pro ওয়ার্কস্পেস ও সাপোর্ট।',
+    deliveryTime: 'Ready to use after delivery (১০–২০ মিনিট)',
+    warrantyNote: 'Full warranty for the subscription period ✅',
     inStock: true,
     sortOrder: 3,
     features: [
-      'AI ট্রান্সক্রিপ্ট দেখে সরাসরি টেক্সট এডিট করে ভিডিও কাট',
-      'Studio Sound দিয়ে যেকোনো মাইকের ব্যাকগ্রাউন্ড নয়েজ রিমুভ',
-      'এক ক্লিকে Filler Word এবং অপ্রয়োজনীয় নীরবতা ট্রিম',
-      'AI Eye Contact ও গ্রিন-স্ক্রিন ছাড়াই ব্যাকগ্রাউন্ড রিমুভ',
+      '400 AI credits ও 10 media hours ট্রান্সক্রিপশন সুবিধা',
+      '1080p watermark-free video export',
+      'Access to Underlord AI video co-editor & AI Speech custom voice clones',
+      'Studio Sound, Remove Filler Words, Create Clips & more AI tools',
     ],
     plans: [
       {
         id: 'descript-monthly',
-        label: 'Pro / Creator Plan',
+        label: 'Private Hobbyist Account',
         duration: '1 Month',
         priceBdt: 1700,
-        note: 'ভিডিও ও পডকাস্ট প্রোডাকশনের ফুল মাসিক প্যাকেজ',
+        note: '400 AI Credits · 10 Media Hours · Ready to use · Full Warranty',
+      },
+    ],
+    accountSpecs: [
+      {
+        title: 'Private Descript Hobbyist Account Specifications',
+        rows: [
+          { label: 'Account Type', value: 'Private Descript Hobbyist Account' },
+          { label: 'AI Credits', value: '400 AI credits' },
+          { label: 'Media Hours', value: '10 media hours' },
+          { label: 'Export Quality', value: '1080p watermark-free export' },
+          { label: 'AI Co-Editor', value: 'Access to Underlord AI video co-editor' },
+          {
+            label: 'AI Tools Included',
+            value: 'Studio Sound, Remove Filler Words, Create Clips & more AI tools',
+          },
+          { label: 'Voice Cloning', value: 'AI Speech with custom voice clones' },
+          { label: 'Warranty', value: 'Full warranty for the subscription period ✅' },
+          { label: 'Delivery Status', value: 'Ready to use after delivery ✅', highlight: true },
+        ],
+      },
+    ],
+    importantNotices: [
+      'You will receive a private Descript Hobbyist account ready to use immediately after delivery.',
+      'Includes 400 AI credits and 10 media hours for the 1-month subscription period.',
+      'Protected by full warranty throughout the active subscription period.',
+    ],
+    longDescription: [
+      {
+        heading: 'Descript Reseller in Bangladesh — প্রাইভেট Hobbyist অ্যাকাউন্ট',
+        body: 'YouTuber, পডকাস্টার, কোর্স ক্রিয়েটর ও ভিডিও এজেন্সির জন্য Descript একটি বৈপ্লবিক AI ভিডিও ও অডিও এডিটিং প্ল্যাটফর্ম। টেক্সট ডকুমেন্ট এডিট করার মতো সহজেই ট্রান্সক্রিপ্ট থেকে অপ্রয়োজনীয় অংশ কেটে ভিডিও এডিট করা যায়। বাংলাদেশের বিশ্বস্ত Descript reseller হিসেবে AI BuySelling দিচ্ছে সরাসরি ব্যবহারের উপযোগী Private Descript Hobbyist Account—কোনো ডলার কার্ড বা জটিলতা ছাড়াই।',
+      },
+      {
+        heading: 'Descript Price in BD — প্যাকেজে যা যা পাচ্ছেন',
+        body: '৳১,৭০০ টাকায় পাচ্ছেন ৪০০ AI ক্রেডিট, ১০ মিডিয়া আওয়ার্স, 1080p ওয়াটারমার্ক-ফ্রি এক্সপোর্ট এবং Underlord AI ভিডিও কো-এডিটর। এছাড়াও থাকছে Studio Sound দিয়ে মাইক্রোফোনের ব্যাকগ্রাউন্ড নয়েজ রিমুভ, এক ক্লিকে Remove Filler Words, লম্বা ভিডিও থেকে Shorts বানানোর Create Clips এবং নিজের কণ্ঠে AI Speech (custom voice clones) ব্যবহারের সুবিধা।',
+      },
+      {
+        heading: 'Ready to Use & Full Warranty নিশ্চয়তা',
+        body: 'bKash বা Nagad Send Money-এর মাধ্যমে অর্ডার কনফার্ম করার পর আপনার WhatsApp-এ প্রাইভেট Descript অ্যাকাউন্টটি পাঠিয়ে দেওয়া হবে, যা ডেলিভারি পাওয়ার সাথে সাথেই ব্যবহারের জন্য রেডি। পুরো সাবস্ক্রিপশন মেয়াদে আমাদের পক্ষ থেকে পাচ্ছেন ফুল ওয়ারেন্টি ও ডেডিকেটেড সাপোর্ট।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Descript price in BD কতো এবং কোন প্ল্যান পাওয়া যায়?',
+        a: 'AI BuySelling-এ Descript Private Hobbyist (১ মাস) অ্যাকাউন্টের মূল্য ৳১,৭০০। এতে 400 AI credits, 10 media hours ও 1080p watermark-free export অন্তর্ভুক্ত রয়েছে।',
+      },
+      {
+        q: 'এটি কি Shared নাকি Private Descript অ্যাকাউন্ট?',
+        a: 'এটি সম্পূর্ণ একটি Private Descript Hobbyist Account। অন্য কোনো ইউজার আপনার ওয়ার্কস্পেস বা প্রজেক্ট শেয়ার করবে না এবং ডেলিভারির পর সাথে সাথেই ব্যবহার করতে পারবেন।',
+      },
+      {
+        q: '400 AI Credits এবং 10 Media Hours দিয়ে কী কাজ করা যায়?',
+        a: '10 media hours দিয়ে আপনি মাসে ১০ ঘণ্টা পর্যন্ত অডিও/ভিডিও আপলোড ও ট্রান্সক্রাইব করতে পারবেন এবং 400 AI credits ব্যবহার করে Underlord AI co-editor, Studio Sound, Remove Filler Words ও Create Clips চালাতে পারবেন।',
+      },
+      {
+        q: 'Descript Hobbyist অ্যাকাউন্টে কি Watermark ছাড়া ভিডিও এক্সপোর্ট করা যায়?',
+        a: 'হ্যাঁ, আপনি কোনো Watermark ছাড়াই ফুল 1080p কোয়ালিটিতে ভিডিও এক্সপোর্ট করতে পারবেন।',
+      },
+      {
+        q: 'Custom Voice Clone ও Studio Sound ফিচার কি আনলক থাকবে?',
+        a: 'হ্যাঁ, Studio Sound, Remove Filler Words, Create Clips, Underlord AI এবং AI Speech with custom voice clones—সবই এই প্ল্যানে অ্যাক্সেস করতে পারবেন।',
+      },
+      {
+        q: 'অ্যাকাউন্টের ওয়ারেন্টি ও ডেলিভারি প্রক্রিয়া কেমন?',
+        a: 'bKash বা Nagad-এ অর্ডার করার ১০–২০ মিনিটের মধ্যে আপনার WhatsApp-এ লগইন অ্যাক্সেস দেওয়া হবে এবং পুরো সাবস্ক্রিপশন পিরিয়ড জুড়ে ফুল ওয়ারেন্টি পাবেন।',
       },
     ],
   },
@@ -199,20 +375,33 @@ export const DEFAULT_PRODUCTS: Product[] = [
     id: 'elevenlabs',
     name: 'ElevenLabs',
     slug: 'elevenlabs',
+    brandName: 'ElevenLabs',
     category: 'Voice & Audio',
     tagline:
-      '১৩১,০০০ ক্রেডিটসহ মানুষের মতো ন্যাচারাল AI ভয়েসওভার ও ডাবিং।',
+      'Creator Plan (131,000 Credits): প্রফেশনাল AI ভয়েস ক্লোনিং, ২৯+ ভাষা ও কমার্শিয়াল রাইটস।',
     description:
-      'Faceless YouTube চ্যানেল, ডকুমেন্টারি, বিজ্ঞাপন ও অডিওবুকের জন্য একদম মানুষের মতো প্রাণবন্ত AI ভয়েস তৈরি করুন ElevenLabs দিয়ে। এই মাসিক প্ল্যানে পাচ্ছেন ১৩১,০০০ ক্যারেক্টার ক্রেডিট, ইনস্ট্যান্ট ভয়েস ক্লোনিং, ইমোশন কন্ট্রোল এবং ২৯+ ভাষায় ডাবিং সুবিধা—পেমেন্ট করুন bKash বা Nagad-এ।',
+      'বাংলাদেশ থেকে সবচেয়ে সাশ্রয়ী দামে নিন ElevenLabs Creator Plan (১৩১,০০০ ক্যারেক্টার ক্রেডিট)। ইনস্ট্যান্ট ও প্রফেশনাল AI ভয়েস ক্লোনিং, ২৯+ ভাষায় ন্যাচারাল ভয়েস ও ইমোশন কন্ট্রোল এবং YouTube, Reels ও ক্লায়েন্ট কাজের কমার্শিয়াল রাইটস—ডেলিভারি দেওয়া হবে Account Credentials (Username & Password) ফরম্যাটে।',
     seoKeywords:
-      'ElevenLabs price in Bangladesh, ElevenLabs 131k credits bKash, AI voiceover BD, ElevenLabs বাংলা',
+      'elevenlabs price in bangladesh, elevenlabs creator plan in bd, elevenlabs 131000 credits bkash, elevenlabs voice cloning bd, buy elevenlabs bangladesh',
+    seoH1: 'ElevenLabs Creator Plan (131k Credits) in Bangladesh',
+    seoTitle:
+      'ElevenLabs Price in Bangladesh (৳1,600) – Creator Plan 131k Credits | AI BuySelling',
+    seoDescription:
+      'Check ElevenLabs price in Bangladesh & get the Creator Plan with 131,000 credits/month via bKash or Nagad. Instant & pro voice cloning, 29+ languages & commercial rights.',
+    productTags: [
+      'elevenlabs price in bangladesh',
+      'elevenlabs creator plan in bd',
+      'elevenlabs 131000 credits bkash',
+      'elevenlabs voice cloning bangladesh',
+      'buy elevenlabs creator plan bd',
+    ],
     imageUrl: '/assets/aistudio/ElevenLabs_AI_Voice_Promotion_eaad8036.png',
-    deliveryTime: '১০–২০ মিনিটে ডেলিভারি',
-    warrantyNote: 'WhatsApp ডেলিভারির আগে ১৩১k ক্রেডিট ব্যালেন্স ভেরিফায়েড।',
+    deliveryTime: 'Account Credentials (Username & Password) · ১০–২০ মিনিট',
+    warrantyNote: 'ডেলিভারির আগে Creator Plan ও ১৩১,০০০ ক্রেডিট ব্যালেন্স ভেরিফায়েড।',
     inStock: true,
     sortOrder: 4,
     features: [
-      'প্রতি মাসে ১৩১,০০০ ক্যারেক্টার ক্রেডিট (~২+ ঘণ্টা অডিও)',
+      'প্রতি মাসে ১৩১,০০০ ক্যারেক্টার ক্রেডিট',
       'ইনস্ট্যান্ট ও প্রফেশনাল AI ভয়েস ক্লোনিং সুবিধা',
       '২৯+ ভাষায় ন্যাচারাল ভয়েস ও ইমোশন কন্ট্রোল',
       'YouTube, Reels ও ক্লায়েন্ট কাজের কমার্শিয়াল রাইটস',
@@ -220,10 +409,72 @@ export const DEFAULT_PRODUCTS: Product[] = [
     plans: [
       {
         id: 'elevenlabs-131k',
-        label: '131k Credits Plan',
+        label: 'Creator Plan (131k Credits)',
         duration: '1 Month',
         priceBdt: 1600,
-        note: '১৩১,০০০ মাসিক ভয়েস জেনারেশন ক্রেডিটসহ',
+        note: 'Creator Plan · 131,000 Credits · Username & Password Delivery',
+      },
+    ],
+    accountSpecs: [
+      {
+        title: 'ElevenLabs Creator Plan Details',
+        rows: [
+          { label: 'Subscription Tier', value: 'Creator Plan' },
+          { label: 'Total Available Credits', value: '131,000 Credits' },
+          { label: 'Voice Cloning', value: 'ইনস্ট্যান্ট ও প্রফেশনাল AI ভয়েস ক্লোনিং সুবিধা' },
+          { label: 'Languages & Emotion', value: '২৯+ ভাষায় ন্যাচারাল ভয়েস ও ইমোশন কন্ট্রোল' },
+          { label: 'Usage Rights', value: 'YouTube, Reels ও ক্লায়েন্ট কাজের কমার্শিয়াল রাইটস' },
+          {
+            label: 'Delivery Format',
+            value: 'Account Credentials (Username & Password)',
+            highlight: true,
+          },
+        ],
+      },
+    ],
+    importantNotices: [
+      'Subscription Tier: Creator Plan with 131,000 monthly character credits.',
+      'Delivery Format: Account Credentials (Username & Password) sent directly to your WhatsApp.',
+      'Includes full commercial license rights for YouTube monetization, Reels, and client projects.',
+    ],
+    longDescription: [
+      {
+        heading: 'ElevenLabs Price in Bangladesh — সাশ্রয়ী দামে Creator Plan',
+        body: 'Faceless YouTube চ্যানেল, ডকুমেন্টারি, অডিওবুক, ফেসবুক Reels কিংবা ক্লায়েন্টের ভয়েসওভার প্রজেক্টের জন্য বিশ্বসেরা AI ভয়েস টুল হলো ElevenLabs। বাংলাদেশের কনটেন্ট ক্রিয়েটরদের জন্য আন্তর্জাতিক কার্ড ছাড়াই AI BuySelling-এ মাত্র ৳১,৬০০ টাকায় পাওয়া যাচ্ছে ElevenLabs Creator Plan (১৩১,০০০ ক্যারেক্টার ক্রেডিটসহ)।',
+      },
+      {
+        heading: '১৩১,০০০ ক্রেডিট, প্রফেশনাল ভয়েস ক্লোনিং ও ২৯+ ভাষা সাপোর্ট',
+        body: 'Creator Plan-এ আপনি প্রতি মাসে ১,৩১,০০০ ক্যারেক্টার ক্রেডিট পাবেন, যা দিয়ে ২ ঘণ্টারও বেশি স্টুডিও-গ্রেড অডিও জেনারেট করা সম্ভব। এতে থাকছে Instant এবং Professional Voice Cloning—যার মাধ্যমে আপনার নিজের বা অনুমোদিত ভয়েস ক্লোন করে ২৯টিরও বেশি ভাষায় (বাংলা, ইংরেজি, হিন্দি, আরবি ইত্যাদি) একদম ন্যাচারাল ইমোশনসহ ভয়েসওভার তৈরি করতে পারবেন।',
+      },
+      {
+        heading: 'কমার্শিয়াল রাইটস ও Username-Password ডেলিভারি',
+        body: 'অর্ডার কনফার্ম করার ১০–২০ মিনিটের মধ্যেই আপনার WhatsApp নম্বরে সম্পূর্ণ ভেরিফায়েড Account Credentials (Username & Password) ডেলিভারি দেওয়া হবে। Creator Plan-এর সাথে থাকা কমার্শিয়াল রাইটসের কারণে আপনার YouTube চ্যানেল মনিটাইজেশন বা ফ্রিল্যান্সিং মার্কেটপ্লেসের ক্লায়েন্ট প্রজেক্টে নিশ্চিন্তে ব্যবহার করতে পারবেন।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'ElevenLabs price in Bangladesh কতো এবং কোন প্ল্যান পাওয়া যায়?',
+        a: 'AI BuySelling-এ ElevenLabs Creator Plan (১৩১,০০০ ক্রেডিট) ১ মাসের জন্য মাত্র ৳১,৬০০। bKash বা Nagad Send Money করে সহজেই নিতে পারবেন।',
+      },
+      {
+        q: '১৩১,০০০ ক্যারেক্টার ক্রেডিট দিয়ে কতটুকু অডিও তৈরি করা যায়?',
+        a: 'মডেল ও স্পিডের ওপর নির্ভর করে ১৩১,০০০ ক্রেডিট দিয়ে সাধারণত ২ ঘণ্টা বা প্রায় ১৩০+ মিনিটের পরিষ্কার স্টুডিও-কোয়ালিটি ভয়েসওভার তৈরি করা সম্ভব।',
+      },
+      {
+        q: 'অ্যাকাউন্ট কীভাবে ডেলিভারি দেওয়া হবে?',
+        a: 'আপনার অর্ডার ভেরিফাই হওয়ার পর Account Credentials (Username & Password) ফরম্যাটে সরাসরি আপনার WhatsApp নম্বরে পাঠিয়ে দেওয়া হবে।',
+      },
+      {
+        q: 'এই প্ল্যানে কি Voice Cloning এবং বাংলা/২৯+ ভাষা সাপোর্ট করবে?',
+        a: 'হ্যাঁ, Creator Plan-এ Instant ও Professional AI ভয়েস ক্লোনিংয়ের পাশাপাশি বাংলা ও ইংরেজিসহ ২৯+ ভাষায় ইমোশন কন্ট্রোল ব্যবহার করতে পারবেন।',
+      },
+      {
+        q: 'YouTube মনিটাইজেশন বা ক্লায়েন্টের কাজে কি ব্যবহার করা যাবে?',
+        a: 'অবশ্যই। ElevenLabs Creator Plan-এ সম্পূর্ণ কমার্শিয়াল রাইটস অন্তর্ভুক্ত থাকে, তাই YouTube ভিডিও, Reels, বিজ্ঞাপন ও ক্লায়েন্টের কাজে নির্ভয়ে ব্যবহার করতে পারবেন।',
+      },
+      {
+        q: 'ডেলিভারির সময় ক্রেডিট কম থাকলে বা লগইন সমস্যা হলে কী করবো?',
+        a: 'ডেলিভারির আগেই আমরা ১৩১,০০০ ক্রেডিট ব্যালেন্স চেক করে পাঠাই। কোনো লগইন বা টেকনিক্যাল সমস্যা হলে Order ID সহ WhatsApp-এ যোগাযোগ করলে দ্রুত সমাধান পাবেন।',
       },
     ],
   },
@@ -232,18 +483,18 @@ export const DEFAULT_PRODUCTS: Product[] = [
 export const STORE_FAQS = [
   {
     q: 'বাংলাদেশ থেকে কীভাবে পেমেন্ট করবো?',
-    a: 'আপনার পছন্দের প্রোডাক্ট ও প্ল্যান সিলেক্ট করে Cart-এ যান। এরপর 01405656871 নম্বরে bKash বা Nagad (Send Money) করে আপনার WhatsApp নম্বর, সেন্ডার নম্বর এবং TrxID দিয়ে অর্ডার কনফার্ম করুন।',
+    a: 'আপনার পছন্দের প্রোডাক্ট ও প্ল্যান সিলেক্ট করে Cart-এ যান। এরপর 01405656871 নম্বরে bKash বা Nagad (Send Money) করে আপনার WhatsApp নম্বর ও পেমেন্ট নম্বর দিয়ে অর্ডার কনফার্ম করুন।',
   },
   {
     q: 'পেমেন্ট করার কতক্ষণের মধ্যে অ্যাকাউন্ট ডেলিভারি পাবো?',
-    a: 'আমাদের সাপোর্ট আওয়ারে (সকাল ৯:০০ – রাত ১১:৩০) TrxID যাচাইয়ের পর সাধারণত ৫ থেকে ১৫ মিনিটের মধ্যে আপনার WhatsApp নম্বরে লগইন অ্যাক্সেস পাঠিয়ে দেওয়া হয়। Track Order পেজ থেকেও লাইভ স্ট্যাটাস দেখতে পারবেন।',
+    a: 'আমাদের সাপোর্ট আওয়ারে (সকাল ৯:০০ – রাত ১১:৩০) পেমেন্ট যাচাইয়ের পর সাধারণত ৫ থেকে ২০ মিনিটের মধ্যে আপনার WhatsApp নম্বরে লগইন অ্যাক্সেস পাঠিয়ে দেওয়া হয়। Track Order পেজ থেকেও লাইভ স্ট্যাটাস দেখতে পারবেন।',
   },
   {
-    q: 'Shared এবং Personal অ্যাকাউন্টের মধ্যে পার্থক্য কী?',
-    a: 'Shared অ্যাকাউন্ট হলো কম খরচে ব্যবহৃত শেয়ার্ড স্লট যেখানে নির্ধারিত লগইন নিয়ম ও ফুল ওয়ারেন্টি থাকে। আর Personal অ্যাকাউন্ট হলো সম্পূর্ণ আপনার নিজের জন্য প্রাইভেট ডেডিকেটেড অ্যাক্সেস।',
+    q: 'Shared এবং Personal/Private অ্যাকাউন্টের মধ্যে পার্থক্য কী?',
+    a: 'Shared অ্যাকাউন্ট হলো কম খরচে ব্যবহৃত শেয়ার্ড স্লট যেখানে নির্ধারিত ব্যবহারের নিয়ম ও ওয়ারেন্টি থাকে। আর Personal/Private অ্যাকাউন্ট হলো সম্পূর্ণ আপনার নিজের জন্য প্রাইভেট ডেডিকেটেড অ্যাক্সেস।',
   },
   {
     q: 'সাবস্ক্রিপশন চলাকালীন কোনো সমস্যা হলে কী করবো?',
-    a: 'আমাদের প্রতিটি সাবস্ক্রিপশনে ফুল-মান্থ ওয়ারেন্টি রয়েছে। কোনো লগইন বা অ্যাক্সেস সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp-এ মেসেজ দিন—দ্রুত সমাধান বা রিপ্লেসমেন্ট পাবেন।',
+    a: 'প্রতিটি সাবস্ক্রিপশনের নির্ধারিত ওয়ারেন্টি ও ব্যবহারের নিয়মাবলী রয়েছে। কোনো লগইন বা অ্যাক্সেস সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp-এ মেসেজ দিন—দ্রুত সমাধান পাবেন।',
   },
 ];

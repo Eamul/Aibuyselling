@@ -161,7 +161,8 @@ export default function App() {
         p.name.toLowerCase().includes(q) ||
         p.tagline.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
-        p.seoKeywords.toLowerCase().includes(q);
+        p.seoKeywords.toLowerCase().includes(q) ||
+        Boolean(p.productTags?.some((tag) => tag.toLowerCase().includes(q)));
       return matchesCategory && matchesQuery;
     });
   }, [products, selectedCategory, searchQuery]);

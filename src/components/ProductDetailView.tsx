@@ -143,7 +143,7 @@ export function ProductDetailView({
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
-              {product.name} Subscription in Bangladesh
+              {product.seoH1 || `${product.name} Subscription in Bangladesh`}
             </h1>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
@@ -245,65 +245,90 @@ export function ProductDetailView({
         </div>
       </section>
 
-      {/* Account Type Specifications (1. Shared Account & 2. Dedicated Personal Account) */}
+      {/* Account Type & Plan Specifications */}
       {product.accountSpecs && product.accountSpecs.length > 0 && (
         <section className="space-y-4">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              {product.name} Subscription Details &amp; Plan Comparison
+              {product.name} Subscription Details &amp; Specifications
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              অর্ডার করার আগে আপনার প্রয়োজন অনুযায়ী অ্যাকাউন্ট টাইপ ও শর্তাবলী দেখে নিন।
+              অর্ডার করার আগে আপনার প্রয়োজন অনুযায়ী অ্যাকাউন্ট টাইপ, ফিচার ও শর্তাবলী দেখে নিন।
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {product.accountSpecs.map((spec) => (
-              <div
-                key={spec.title}
-                className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
-              >
-                <h3 className="text-lg font-bold text-slate-900">
-                  {spec.title}
-                </h3>
-                <dl className="divide-y divide-slate-100 text-sm">
-                  <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="font-medium text-slate-500">Account Type</dt>
-                    <dd className="font-semibold text-slate-900 text-right">
-                      {spec.accountType}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="font-medium text-slate-500">Subscription</dt>
-                    <dd className="font-semibold text-slate-900 text-right">
-                      {spec.subscription}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="font-medium text-slate-500">Validity</dt>
-                    <dd className="font-semibold text-slate-900 text-right">
-                      {spec.validity}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="font-medium text-slate-500 shrink-0">
-                      Features
-                    </dt>
-                    <dd className="text-slate-700 text-right">
-                      {spec.features}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="font-medium text-slate-500 shrink-0">
-                      Delivery Time
-                    </dt>
-                    <dd className="text-emerald-700 font-medium text-right">
-                      {spec.deliveryTime}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            ))}
+          <div
+            className={`grid grid-cols-1 gap-5 ${
+              product.accountSpecs.length > 1 ? 'md:grid-cols-2' : ''
+            }`}
+          >
+            {product.accountSpecs.map((spec) => {
+              const rows = spec.rows?.length
+                ? spec.rows
+                : [
+                    spec.accountType
+                      ? { label: 'Account Type', value: spec.accountType }
+                      : null,
+                    spec.subscription
+                      ? { label: 'Subscription', value: spec.subscription }
+                      : null,
+                    spec.validity
+                      ? { label: 'Validity', value: spec.validity }
+                      : null,
+                    spec.features
+                      ? { label: 'Features', value: spec.features }
+                      : null,
+                    spec.deliveryTime
+                      ? {
+                          label: 'Delivery Time',
+                          value: spec.deliveryTime,
+                          highlight: true,
+                        }
+                      : null,
+                  ].filter((r): r is NonNullable<typeof r> => r !== null);
+
+              return (
+                <div
+                  key={spec.title}
+                  className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+                >
+                  <h3 className="text-lg font-bold text-slate-900">
+                    {spec.title}
+                  </h3>
+                  <dl
+                    className={`text-sm ${
+                      product.accountSpecs!.length === 1
+                        ? 'grid grid-cols-1 md:grid-cols-2 md:gap-x-8 divide-y md:divide-y-0 border-t border-slate-100'
+                        : 'divide-y divide-slate-100'
+                    }`}
+                  >
+                    {rows.map((row) => (
+                      <div
+                        key={row.label}
+                        className={`py-2.5 flex justify-between gap-4 ${
+                          product.accountSpecs!.length === 1
+                            ? 'md:border-b md:border-slate-100'
+                            : ''
+                        }`}
+                      >
+                        <dt className="font-medium text-slate-500 shrink-0">
+                          {row.label}
+                        </dt>
+                        <dd
+                          className={`text-right ${
+                            row.highlight
+                              ? 'text-emerald-700 font-semibold'
+                              : 'font-semibold text-slate-900'
+                          }`}
+                        >
+                          {row.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              );
+            })}
           </div>
         </section>
       )}
