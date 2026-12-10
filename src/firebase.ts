@@ -7,15 +7,23 @@ import {
 } from 'firebase/auth';
 import {
   doc,
+  FirestoreSettings,
   getDocFromServer,
   initializeFirestore,
 } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
+type ExtendedFirestoreSettings = FirestoreSettings & {
+  useFetchStreams?: boolean;
+};
+
 const app = initializeApp(firebaseConfig);
 export const db = initializeFirestore(
   app,
-  { experimentalForceLongPolling: true },
+  {
+    experimentalForceLongPolling: true,
+    useFetchStreams: false,
+  } as ExtendedFirestoreSettings,
   firebaseConfig.firestoreDatabaseId,
 );
 export const auth = getAuth(app);
