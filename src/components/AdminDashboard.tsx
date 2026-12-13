@@ -173,7 +173,9 @@ export function AdminDashboard({
       });
       await batch.commit();
       await onRefreshStore();
-      setSeedMessage('Synced 4 products and store settings to Firestore.');
+      setSeedMessage(
+        `Synced ${DEFAULT_PRODUCTS.length} products and store settings to Firestore.`,
+      );
     } catch (error) {
       try {
         handleFirestoreError(error, OperationType.WRITE, 'products');
@@ -609,8 +611,8 @@ export function AdminDashboard({
                 Products &amp; SEO Descriptions
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Sync the 4 default products to Firestore to enable live price,
-                stock, and SEO copy updates.
+                Sync the {DEFAULT_PRODUCTS.length} default products to Firestore
+                to enable live price, stock, and SEO copy updates.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -620,7 +622,9 @@ export function AdminDashboard({
                 onClick={handleSeedDefaultProducts}
                 className="px-4 py-2 border border-slate-300 hover:border-slate-400 text-slate-800 text-xs font-semibold rounded-lg cursor-pointer"
               >
-                {seeding ? 'Syncing...' : 'Sync 4 Default Products to Database'}
+                {seeding
+                  ? 'Syncing...'
+                  : `Sync ${DEFAULT_PRODUCTS.length} Default Products to Database`}
               </button>
               <button
                 type="button"

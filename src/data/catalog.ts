@@ -478,6 +478,167 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
     ],
   },
+  {
+    id: 'google-ai-pro',
+    name: 'Google AI Pro',
+    slug: 'google-ai-pro-price-in-bangladesh',
+    brandName: 'Google',
+    category: 'AI Assistants',
+    tagline:
+      'Gemini Pro, Veo 3, Flow, NotebookLM ও 5TB স্টোরেজ—নিজস্ব ইমেইলে ৩ মাসের অ্যাক্টিভেশন।',
+    description:
+      'Get Google AI Pro for 3 months at only ৳2,350! Enjoy advanced AI tools, premium Gemini access, AI video generation with Veo 3 & Flow, NotebookLM Plus and 5TB cloud storage — activated directly on your own email via bKash or Nagad.',
+    seoKeywords:
+      'Google AI Pro Price in Bangladesh, google ai pro 3 months bd, buy google ai pro bkash, gemini pro 5tb storage bangladesh, veo 3 notebooklm plus bd',
+    seoH1: 'Google AI Pro – 3 Months Subscription in Bangladesh',
+    seoTitle: 'Google AI Pro Price in Bangladesh – 3 Months at ৳2,350',
+    seoDescription:
+      'Buy Google AI Pro in Bangladesh for ৳2,350. Get 3 months of individual access, Gemini Pro, Veo 3, Flow, NotebookLM and 5TB storage.',
+    productTags: [
+      'Google AI Pro Price in Bangladesh',
+      'google ai pro 3 months subscription bd',
+      'buy google ai pro bkash nagad',
+      'gemini pro 5tb storage bangladesh',
+      'veo 3 flow notebooklm plus bd',
+    ],
+    imageUrl: '/assets/aistudio/Google_AI_Pro_Neon_Marketing_Banner_a500823c.png',
+    deliveryTime: 'Activated on Your Own Email (১০–৩০ মিনিট)',
+    warrantyNote:
+      '3 Months Validity · Activated on your own email (Subject to Google policies)',
+    inStock: true,
+    sortOrder: 5,
+    features: [
+      'Gemini Pro, Deep Research & Google Workspace integration',
+      'Veo 3, Flow & Whisk for AI video and creative image generation',
+      '5TB Cloud Storage + NotebookLM Plus & 1,000 Monthly AI Credits',
+      'Activated on Your Own Email · 3 Months Individual Access',
+    ],
+    plans: [
+      {
+        id: 'google-ai-pro-3m',
+        label: '3 Months (Individual)',
+        duration: '3 Months',
+        priceBdt: 2350,
+        note: 'On Your Own Email · 5TB Storage · 1,000 Monthly AI Credits',
+      },
+    ],
+    accountSpecs: [
+      {
+        title: 'Google AI Pro – 3 Months Plan Specifications',
+        rows: [
+          { label: 'Price', value: '৳2,350' },
+          { label: 'Subscription', value: '3 Months' },
+          { label: 'Access Type', value: 'Individual' },
+          { label: 'Activation', value: 'On Your Own Email', highlight: true },
+          { label: 'Storage', value: '5TB' },
+          { label: 'AI Credits', value: '1,000 Monthly Credits' },
+          {
+            label: 'Tools',
+            value: 'Gemini, Veo 3, Flow, NotebookLM, Whisk & More',
+          },
+          { label: 'Access', value: 'Google AI Pro Features' },
+        ],
+      },
+    ],
+    importantNotices: [
+      'Subscription validity is 3 months.',
+      'Access is activated on your own email.',
+      'Individual subscription access.',
+      "Up to 5 additional people may be added through Google Family Group, subject to Google's eligibility and sharing rules.",
+      'Some features require additional verification.',
+      "Feature availability and usage limits depend on Google's current policies and region.",
+    ],
+    longDescription: [
+      {
+        heading: "What's Included in Google AI Pro (3 Months)",
+        body: 'বাংলাদেশের AI ক্রিয়েটর, ফ্রিল্যান্সার, স্টুডেন্ট এবং প্রফেশনালদের জন্য এক প্যাকেজেই থাকছে Google-এর সেরা AI ও ক্লাউড প্রোডাক্টিভিটি টুলস—সম্পূর্ণ আপনার নিজস্ব Gmail-এ অ্যাক্টিভেট করা হবে।',
+        bullets: [
+          {
+            label: 'Gemini Pro',
+            detail: 'Advanced AI assistance and research.',
+          },
+          {
+            label: 'Veo 3 & Flow',
+            detail: 'AI-powered video generation.',
+          },
+          {
+            label: '5TB Storage',
+            detail: 'Cloud storage for your files and projects.',
+          },
+          {
+            label: 'NotebookLM Plus',
+            detail: 'AI-powered research and note-taking.',
+          },
+          {
+            label: 'Whisk',
+            detail: 'AI image and creative generation.',
+          },
+          {
+            label: 'Google Workspace',
+            detail: 'Gemini integration with supported Google apps.',
+          },
+          {
+            label: 'Deep Research',
+            detail: 'Advanced AI research capabilities.',
+          },
+          {
+            label: 'Antigravity & Hydrogen',
+            detail: 'Additional AI development tools.',
+          },
+          {
+            label: 'Argon',
+            detail: 'Additional AI tool access.',
+          },
+        ],
+      },
+      {
+        heading: 'Google AI Pro Price in Bangladesh — নিজের ইমেইলে নিরাপদ অ্যাক্টিভেশন',
+        body: 'একবার মাত্র ৳২,৩৫০ টাকায় ৩ মাসের জন্য Google AI Pro সাবস্ক্রিপশন পাবেন (কোনো মাসিক রিনিউয়াল ঝামেলা ছাড়াই)। এতে প্রতি মাসে ১,০০০ AI ক্রেডিট ও ৫TB গুগল ক্লাউড স্টোরেজ থাকছে, এবং Google-এর নিয়ম ও এলিজিবিলিটি অনুযায়ী Google Family Group-এর মাধ্যমে সর্বোচ্চ ৫ জন সদস্যের সাথে শেয়ার করার সুবিধাও পেতে পারেন।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How long is Google AI Pro valid?',
+        a: 'Your subscription is valid for 3 months.',
+      },
+      {
+        q: 'What is the price in Bangladesh?',
+        a: 'The price is ৳2,350 for 3 months.',
+      },
+      {
+        q: 'Will I get access on my own email?',
+        a: 'Yes, Google AI Pro access will be activated on your own email.',
+      },
+      {
+        q: 'How much cloud storage is included?',
+        a: 'You get 5TB of cloud storage.',
+      },
+      {
+        q: 'Does Google AI Pro include Veo 3?',
+        a: 'Yes, eligible Veo 3 and Flow features are included, subject to availability and usage limits.',
+      },
+      {
+        q: 'How many AI credits do I get?',
+        a: 'The plan includes 1,000 AI credits per month for supported AI features.',
+      },
+      {
+        q: 'Can I share the subscription with others?',
+        a: "Google Family Group sharing may allow up to 5 additional members, subject to Google's sharing rules.",
+      },
+      {
+        q: 'Can I use Gemini for research and content creation?',
+        a: 'Yes, Gemini can help with writing, research, brainstorming and productivity tasks.',
+      },
+      {
+        q: 'Does the subscription include NotebookLM Plus?',
+        a: 'Yes, eligible NotebookLM Plus features are included.',
+      },
+      {
+        q: 'Is this a monthly subscription?',
+        a: 'No, this product provides 3 months of subscription access.',
+      },
+    ],
+  },
 ];
 
 export const STORE_FAQS = [

@@ -355,13 +355,31 @@ export function ProductDetailView({
         {product.longDescription && product.longDescription.length > 0 && (
           <section className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
             {product.longDescription.map((sec) => (
-              <div key={sec.heading} className="space-y-2">
+              <div key={sec.heading} className="space-y-3">
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900">
                   {sec.heading}
                 </h2>
                 <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
                   {sec.body}
                 </p>
+                {sec.bullets && sec.bullets.length > 0 && (
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    {sec.bullets.map((item) => (
+                      <li
+                        key={item.label}
+                        className="flex items-start gap-2 text-sm text-slate-700 bg-slate-50/80 border border-slate-100 rounded-lg px-3 py-2"
+                      >
+                        <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>
+                          <strong className="font-semibold text-slate-900">
+                            {item.label}:
+                          </strong>{' '}
+                          {item.detail}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </section>

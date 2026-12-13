@@ -32,6 +32,7 @@ export interface ProductFaqItem {
 export interface ProductDescriptionSection {
   heading: string;
   body: string;
+  bullets?: { label: string; detail: string }[];
 }
 
 export interface Product {

@@ -122,16 +122,25 @@ export default function App() {
       const productsSnap = await getDocs(productsQ);
       if (!productsSnap.empty) {
         const baseBySlug = new Map(DEFAULT_PRODUCTS.map((p) => [p.slug, p]));
+        const baseById = new Map(DEFAULT_PRODUCTS.map((p) => [p.id, p]));
         const loaded = productsSnap.docs.map((d) => {
           const data = d.data() as Omit<Product, 'id'>;
-          const base = baseBySlug.get(data.slug) || baseBySlug.get(d.id);
+          const base = baseBySlug.get(data.slug) || baseById.get(d.id);
           return {
             ...(base || {}),
             id: d.id,
             ...data,
           };
         });
-        setProducts(loaded);
+        const loadedIds = new Set(loaded.map((p) => p.id));
+        const loadedSlugs = new Set(loaded.map((p) => p.slug));
+        const missingDefaults = DEFAULT_PRODUCTS.filter(
+          (p) => !loadedIds.has(p.id) && !loadedSlugs.has(p.slug),
+        );
+        const merged = [...loaded, ...missingDefaults].sort(
+          (a, b) => a.sortOrder - b.sortOrder,
+        );
+        setProducts(merged);
       }
 
       const settingsSnap = await getDoc(doc(db, 'storeSettings', 'public'));
