@@ -639,6 +639,150 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
     ],
   },
+  {
+    id: 'canva-pro',
+    name: 'Canva Pro',
+    slug: 'canva-pro-subscription-in-bd',
+    brandName: 'Canva',
+    category: 'Video & Editing',
+    tagline:
+      '12 Months Subscription: নিজস্ব ইমেইলে Team Invite-এর মাধ্যমে সব Pro টেমপ্লেট ও AI টুলস।',
+    description:
+      'Get Canva Pro for 12 months at only ৳450! Activated directly on your own email through a Canva team invitation with no password sharing required. Unlock all premium templates, fonts, Background Remover, Magic Studio AI, Brand Kit & Resize with instant 24/7 digital delivery via bKash or Nagad.',
+    seoKeywords:
+      'Canva Pro price in BD, Canva Pro 1 year subscription Bangladesh, buy Canva Pro bKash, Canva Pro team invite own email, Canva Pro 12 months BD',
+    seoH1: 'Canva Pro – 12 Months (1 Year) Subscription in Bangladesh',
+    seoTitle: 'Canva Pro Price in BD (৳450 / 1 Year) – Own Email Invite | AI BuySelling',
+    seoDescription:
+      'Buy Canva Pro 12 months (1 year) subscription in Bangladesh for ৳450 via bKash or Nagad. Activation via team invite on your own email, no password sharing & instant delivery.',
+    productTags: [
+      'canva pro price in bd',
+      'canva pro 1 year subscription bangladesh',
+      'canva pro 12 months bd',
+      'canva pro team invite own email',
+      'buy canva pro via bkash nagad',
+    ],
+    imageUrl: '/assets/aistudio/Canva_Pro_Digital_Design_Promo_c33b8603.png',
+    deliveryTime: 'Instant Delivery 24/7 (Team Invitation)',
+    warrantyNote: 'Warranty advertised; duration unspecified · No password sharing required',
+    inStock: true,
+    sortOrder: 6,
+    features: [
+      'Canva Pro for 12 months · All premium features & templates unlocked',
+      'Activation through a team invitation on your own email',
+      'No password sharing required · Your designs stay private',
+      'Instant delivery 24/7 · Background Remover, Brand Kit & Magic Studio AI',
+    ],
+    plans: [
+      {
+        id: 'canva-pro-12m',
+        label: '12 Months (Own Email Invite)',
+        duration: '1 Year',
+        priceBdt: 450,
+        note: 'Team Invitation · No Password Required · Instant Delivery 24/7',
+      },
+    ],
+    accountSpecs: [
+      {
+        title: 'Canva Pro – 12 Months Subscription Details',
+        rows: [
+          { label: 'Price', value: '৳450' },
+          { label: 'Subscription', value: '12 Months (1 Year)' },
+          {
+            label: 'Activation Method',
+            value: 'Team Invitation (On Your Own Email)',
+            highlight: true,
+          },
+          { label: 'Password Required', value: 'No Password Sharing Required' },
+          {
+            label: 'Features & Assets',
+            value: 'All Premium Features, Fonts, Stock Media & Pro Templates',
+          },
+          {
+            label: 'Pro AI & Design Tools',
+            value: 'Background Remover, Magic Studio AI, Brand Kit & Magic Resize',
+          },
+          { label: 'Delivery', value: 'Instant Delivery 24/7', highlight: true },
+          {
+            label: 'Warranty',
+            value: 'Warranty advertised; duration unspecified',
+          },
+        ],
+      },
+    ],
+    importantNotices: [
+      'Activation is provided through a Canva Team Invitation sent to your own email (enter your email at checkout or share via WhatsApp).',
+      'No Canva account password sharing is required at any time.',
+      'Your personal projects and designs remain private to your own workspace.',
+      'Warranty is advertised with duration unspecified — contact WhatsApp support with your Order ID if you ever need assistance.',
+    ],
+    longDescription: [
+      {
+        heading: 'What You Get with Canva Pro (12 Months)',
+        body: 'ডিজাইনার, ফ্রিল্যান্সার, মার্কেটার, ইউটিউবার এবং স্টুডেন্টদের জন্য ১ বছরের Canva Pro সাবস্ক্রিপশন পাচ্ছেন মাত্র ৳৪৫০ টাকায়। নিজের Gmail বা ইমেইলে নিরাপদ Team Invite গ্রহণ করেই সব প্রিমিয়াম ডিজাইন ও AI টুল ব্যবহার করতে পারবেন:',
+        bullets: [
+          {
+            label: 'Canva Pro for 12 Months',
+            detail: 'Full 1-year Pro access at an affordable BDT price.',
+          },
+          {
+            label: 'All Premium Features & Templates',
+            detail: '100M+ Pro stock photos, videos, graphics, audio & Pro fonts.',
+          },
+          {
+            label: 'Team Invitation Activation',
+            detail: 'Activated directly on your own email address.',
+          },
+          {
+            label: 'No Password Sharing',
+            detail: '100% secure — never share your Canva or Gmail password.',
+          },
+          {
+            label: 'Instant Delivery 24/7',
+            detail: 'Fast team invite delivery right after order verification.',
+          },
+          {
+            label: 'Pro AI & Editing Tools',
+            detail: 'Background Remover, Magic Resize, Magic Eraser & Brand Kit.',
+          },
+        ],
+      },
+      {
+        heading: 'Canva Pro Price in BD — কেন Team Invite সবচেয়ে নিরাপদ?',
+        body: 'অন্য কারো শেয়ার্ড অ্যাকাউন্টের পাসওয়ার্ড ব্যবহার করার চেয়ে নিজের ইমেইলে Canva Pro Team Invite নেওয়া অনেক বেশি নিরাপদ ও সুবিধাজনক। একবার ইনভাইট Accept করলেই আপনি Web, Android, iOS এবং Windows/Mac অ্যাপে আগের মতোই নিজের অ্যাকাউন্টে লগইন করে সোশ্যাল মিডিয়া পোস্ট, YouTube থাম্বনেইল, ব্যানার, প্রেজেন্টেশন, সিভি ও ভিডিও এডিট করতে পারবেন—এবং আপনার বানানো সব ডিজাইন একান্তই প্রাইভেট থাকবে।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Canva Pro 1 year (12 months) price in BD কতো?',
+        a: 'AI BuySelling-এ ১২ মাসের (১ বছর) Canva Pro সাবস্ক্রিপশন মাত্র ৳৪৫০। bKash বা Nagad Send Money করে অর্ডার করতে পারবেন।',
+      },
+      {
+        q: 'Canva Pro কীভাবে অ্যাক্টিভেট হবে এবং পাসওয়ার্ড দিতে হবে কি?',
+        a: 'আপনার নিজের ইমেইলে একটি Canva Team Invitation পাঠানো হবে। কোনো পাসওয়ার্ড শেয়ার করার প্রয়োজন নেই—শুধু ইনভাইট লিংকটি Accept করলেই আপনার অ্যাকাউন্ট Pro হয়ে যাবে।',
+      },
+      {
+        q: 'আমার তৈরি ডিজাইনগুলো কি টিমের অন্য কেউ দেখতে পারবে?',
+        a: 'না, টিমে জয়েন করলেও আপনার নিজের তৈরি ডিজাইন ও ফোল্ডারগুলো সম্পূর্ণ প্রাইভেট থাকে যতক্ষণ না আপনি নিজে থেকে কারো সাথে শেয়ার করেন।',
+      },
+      {
+        q: 'Canva Pro-তে কী কী ফিচার আনলক থাকবে?',
+        a: 'সব Premium Templates, Pro Fonts, Stock Photos/Videos, Background Remover, Magic Resize, Magic Studio AI, Brand Kit এবং ওয়াটারমার্ক-ফ্রি হাই-রেজোলিউশন ডাউনলোড সুবিধা আনলক থাকবে।',
+      },
+      {
+        q: 'অর্ডার করার কতক্ষণের মধ্যে ডেলিভারি পাবো?',
+        a: 'Instant delivery 24/7 সাপোর্ট রয়েছে—অর্ডার ও পেমেন্ট কনফার্ম হওয়ার পর দ্রুত আপনার WhatsApp ও ইমেইলে Team Invite লিংক পাঠিয়ে দেওয়া হয়।',
+      },
+      {
+        q: 'মোবাইল ও কম্পিউটার সব ডিভাইসে ব্যবহার করা যাবে কি?',
+        a: 'হ্যাঁ, অ্যাক্টিভেশনের পর Android, iOS, ওয়েব ব্রাউজার এবং Desktop অ্যাপ—সব জায়গাতেই আপনার নিজের ইমেইল দিয়ে ব্যবহার করতে পারবেন।',
+      },
+      {
+        q: 'এই প্যাকেজের ওয়ারেন্টি কেমন?',
+        a: 'এতে Warranty advertised (duration unspecified) সুবিধা রয়েছে। ব্যবহারের সময় কোনো অ্যাক্সেস সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp-এ মেসেজ দিলে সহায়তা পাবেন।',
+      },
+    ],
+  },
 ];
 
 export const STORE_FAQS = [
