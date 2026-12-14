@@ -21,7 +21,10 @@ import {
   Shield,
 } from 'lucide-react';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { DEFAULT_PRODUCTS } from '../data/catalog';
+import {
+  DEFAULT_PRODUCTS,
+  STANDARD_DELIVERY_SUMMARY,
+} from '../data/catalog';
 import {
   ADMIN_EMAIL,
   db,
@@ -639,7 +642,7 @@ export function AdminDashboard({
                     seoKeywords: '',
                     imageUrl:
                       '/assets/aistudio/ChatGPT_Plus_Premium_Access_Banner_a6938a38.png',
-                    deliveryTime: '5–15 min delivery',
+                    deliveryTime: STANDARD_DELIVERY_SUMMARY,
                     warrantyNote: 'Full monthly replacement warranty.',
                     inStock: true,
                     sortOrder: products.length + 1,

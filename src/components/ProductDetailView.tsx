@@ -11,6 +11,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { STANDARD_DELIVERY_LINES } from '../data/catalog';
 import { Product, ProductPlan } from '../types';
 
 interface ProductDetailViewProps {
@@ -112,7 +113,11 @@ export function ProductDetailView({
           <div className="p-6 border-t border-slate-800 bg-slate-900 space-y-3 text-xs text-slate-300 flex-1 flex flex-col justify-center">
             <div className="flex items-start gap-2.5">
               <Clock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              <span>Delivery Time: {product.deliveryTime}</span>
+              <div className="space-y-1">
+                {STANDARD_DELIVERY_LINES.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
             </div>
             <div className="flex items-start gap-2.5">
               <Zap className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -146,9 +151,20 @@ export function ProductDetailView({
               {product.seoH1 || `${product.name} Subscription in Bangladesh`}
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
               {product.description}
             </p>
+
+            <div
+              aria-label="Delivery Time"
+              className="mb-6 bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-xs sm:text-sm text-slate-700 space-y-1"
+            >
+              {STANDARD_DELIVERY_LINES.map((line) => (
+                <p key={line} className="font-medium leading-relaxed">
+                  {line}
+                </p>
+              ))}
+            </div>
 
             <div className="mb-6">
               <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">

@@ -6,7 +6,7 @@ const DEFAULT_TITLE =
 const DEFAULT_DESCRIPTION =
   'বাংলাদেশে সহজেই bKash ও Nagad-এ কিনুন ChatGPT Plus, CapCut Pro, Descript ও ElevenLabs সাবস্ক্রিপশন। ৫–১৫ মিনিটে দ্রুত WhatsApp ডেলিভারি ও ফুল-মান্থ ওয়ারেন্টি।';
 const DEFAULT_KEYWORDS =
-  'AI BuySelling, chatgpt plus subscriptions price in bd, CapCut Pro Subscription in bd, Canva Pro price in BD, Canva Pro 1 year Bangladesh, Google AI Pro Price in Bangladesh, descript reseller in bangladesh, descript price in bd, elevenlabs price in bangladesh, elevenlabs creator plan in bd, ডিজিটাল প্রোডাক্ট বাংলাদেশ';
+  'AI BuySelling, chatgpt plus subscriptions price in bd, CapCut Pro Subscription in bd, Canva Pro price in BD, vidIQ Boost Plan price in BD, Google AI Pro Price in Bangladesh, descript reseller in bangladesh, descript price in bd, elevenlabs price in bangladesh, elevenlabs creator plan in bd, ডিজিটাল প্রোডাক্ট বাংলাদেশ';
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/assets/aistudio/Bangladesh_Digital_Subscription_Marketplace_c1eb78b4.png`;
 
 function setMetaTag(

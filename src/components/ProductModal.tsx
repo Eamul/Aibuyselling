@@ -1,5 +1,6 @@
 import { Check, ShieldCheck, ShoppingCart, X, Zap } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { STANDARD_DELIVERY_LINES } from '../data/catalog';
 import { Product, ProductPlan } from '../types';
 
 interface ProductModalProps {
@@ -95,9 +96,17 @@ export function ProductModal({
               >
                 {product.name}
               </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-5">
+              <p className="text-sm text-slate-600 leading-relaxed mb-3">
                 {product.description}
               </p>
+
+              <div className="mb-5 bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-700 space-y-1">
+                {STANDARD_DELIVERY_LINES.map((line) => (
+                  <p key={line} className="font-medium">
+                    {line}
+                  </p>
+                ))}
+              </div>
 
               <div className="mb-6">
                 <p className="text-xs font-semibold text-slate-900 mb-2.5">

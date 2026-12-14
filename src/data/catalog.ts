@@ -1,5 +1,14 @@
 import { Product, StoreSettings } from '../types';
 
+export const STANDARD_DELIVERY_SUMMARY =
+  '⚡ Fast Delivery: 5–15 Min | 🕐 Delays: Up to 1 Hr';
+
+export const STANDARD_DELIVERY_LINES = [
+  '⚡ Fast Delivery: 5–15 Minutes',
+  '🕐 Delays: Up to 1 Hour',
+  '🛠️ Technical Issues: Resolved Within 24 Hours',
+] as const;
+
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   bkashNumber: '01405656871',
   nagadNumber: '01405656871',
@@ -35,7 +44,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'chatgpt plus shared account price bd',
     ],
     imageUrl: '/assets/aistudio/ChatGPT_Plus_Premium_Access_Banner_a6938a38.png',
-    deliveryTime: '৫ মিনিট – ২৪ ঘণ্টার মধ্যে ডেলিভারি',
+    deliveryTime: STANDARD_DELIVERY_SUMMARY,
     warrantyNote: 'অর্ডার করার আগে বিস্তারিত পড়ে নিন। পারচেজের পর কোনো রিটার্ন বা রিফান্ড নেই।',
     inStock: true,
     sortOrder: 1,
@@ -51,14 +60,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
         label: 'Shared Account',
         duration: '1 Month',
         priceBdt: 280,
-        note: 'Shared Account · 1 Month Validity · Delivery: 5 min – 24 hours',
+        note: 'Shared Account · 1 Month Validity · Fast Delivery: 5–15 Min',
       },
       {
         id: 'chatgpt-personal',
         label: 'Dedicated Personal Account',
         duration: '1 Month',
         priceBdt: 2200,
-        note: 'Dedicated Personal Account · 1 Month Validity · Delivery: 5 min – 24 hours',
+        note: 'Dedicated Personal Account · 1 Month Validity · Fast Delivery: 5–15 Min',
       },
     ],
     accountSpecs: [
@@ -68,7 +77,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
         subscription: 'ChatGPT Plus',
         validity: '1 Month',
         features: 'Access to premium AI models and features.',
-        deliveryTime: 'Within 5 minutes to a maximum of 24 hours.',
+        deliveryTime: '⚡ Fast Delivery: 5–15 Min (Delays up to 1 Hr)',
       },
       {
         title: '2. Dedicated Personal Account',
@@ -76,7 +85,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
         subscription: 'ChatGPT Plus',
         validity: '1 Month',
         features: 'Access to premium AI models and features.',
-        deliveryTime: 'Within 5 minutes to a maximum of 24 hours.',
+        deliveryTime: '⚡ Fast Delivery: 5–15 Min (Delays up to 1 Hr)',
       },
     ],
     importantNotices: [
@@ -96,7 +105,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
       {
         heading: 'কেন AI BuySelling থেকে ChatGPT Plus নেবেন?',
-        body: 'আমাদের অর্ডার প্রসেস সম্পূর্ণ সহজ ও স্বচ্ছ। bKash বা Nagad Send Money করার পর আপনার WhatsApp নম্বর ও পেমেন্ট নম্বর (পূর্ণ নম্বর অথবা শেষ ৪ ডিজিট; TrxID ঐচ্ছিক) দিয়ে অর্ডার কনফার্ম করলেই সাপোর্ট টিম দ্রুত ভেরিফাই করে সাধারণত ৫ মিনিট থেকে সর্বোচ্চ ২৪ ঘণ্টার মধ্যে আপনার WhatsApp-এ অ্যাক্সেস পাঠিয়ে দেয়।',
+        body: 'আমাদের অর্ডার প্রসেস সম্পূর্ণ সহজ ও স্বচ্ছ। bKash বা Nagad Send Money করার পর আপনার WhatsApp নম্বর ও পেমেন্ট নম্বর (পূর্ণ নম্বর অথবা শেষ ৪ ডিজিট; TrxID ঐচ্ছিক) দিয়ে অর্ডার কনফার্ম করলেই সাধারণত ৫–১৫ মিনিটের মধ্যে (দেরি হলে সর্বোচ্চ ১ ঘণ্টা) ডেলিভারি দেওয়া হয়, এবং যেকোনো টেকনিক্যাল সমস্যা ২৪ ঘণ্টার মধ্যে সমাধান করা হয়।',
       },
     ],
     faqs: [
@@ -110,7 +119,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
       {
         q: 'অর্ডার করার পর কত সময়ের মধ্যে ডেলিভারি পাবো?',
-        a: 'পেমেন্ট ভেরিফিকেশনের পর সাধারণত ৫ মিনিটের মধ্যেই WhatsApp-এ ডেলিভারি দেওয়া হয়, তবে টেকনিক্যাল বা সার্ভারের ব্যস্ততার কারণে সর্বোচ্চ ২৪ ঘণ্টা পর্যন্ত সময় লাগতে পারে।',
+        a: 'সাধারণত ৫–১৫ মিনিটের মধ্যেই WhatsApp-এ ফাস্ট ডেলিভারি দেওয়া হয়, আর ব্যস্ততা থাকলে সর্বোচ্চ ১ ঘণ্টা পর্যন্ত সময় লাগতে পারে। কোনো টেকনিক্যাল সমস্যা দেখা দিলে ২৪ ঘণ্টার মধ্যে সমাধান করা হয়।',
       },
       {
         q: 'পেমেন্ট করার পর কি রিটার্ন বা রিফান্ড পাওয়া যাবে?',
@@ -151,7 +160,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'capcut pro shared account bd',
     ],
     imageUrl: '/assets/aistudio/CapCut_Pro_Digital_Editing_Bundle_1a1b61bc.png',
-    deliveryTime: 'Digital Delivery (৫–১৫ মিনিট – সর্বোচ্চ ২৪ ঘণ্টা)',
+    deliveryTime: STANDARD_DELIVERY_SUMMARY,
     warrantyNote: '28–30 Days Validity · Subject to usage rules and conditions.',
     inStock: true,
     sortOrder: 2,
@@ -254,7 +263,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
       {
         q: 'অর্ডার করার কতক্ষণ পর Digital Delivery পাবো?',
-        a: 'bKash বা Nagad পেমেন্ট যাচাইয়ের পর সাধারণত ৫–১৫ মিনিটের মধ্যে (সর্বোচ্চ ২৪ ঘণ্টা) আপনার WhatsApp নম্বরে ডিজিটাল ডেলিভারি পাঠানো হয়।',
+        a: 'bKash বা Nagad পেমেন্ট যাচাইয়ের পর সাধারণত ৫–১৫ মিনিটের মধ্যে (দেরি হলে সর্বোচ্চ ১ ঘণ্টা) আপনার WhatsApp নম্বরে ডিজিটাল ডেলিভারি পাঠানো হয়। কোনো টেকনিক্যাল সমস্যা হলে ২৪ ঘণ্টার মধ্যে সমাধান পাবেন।',
       },
       {
         q: 'Shared এবং Private Account-এর মধ্যে পার্থক্য কী?',
@@ -287,7 +296,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'descript underlord ai bangladesh',
     ],
     imageUrl: '/assets/aistudio/Descript_AI_BuySelling_Premium_Access_35d16c66.png',
-    deliveryTime: 'Ready to use after delivery (১০–২০ মিনিট)',
+    deliveryTime: STANDARD_DELIVERY_SUMMARY,
     warrantyNote: 'Full warranty for the subscription period ✅',
     inStock: true,
     sortOrder: 3,
@@ -367,7 +376,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
       {
         q: 'অ্যাকাউন্টের ওয়ারেন্টি ও ডেলিভারি প্রক্রিয়া কেমন?',
-        a: 'bKash বা Nagad-এ অর্ডার করার ১০–২০ মিনিটের মধ্যে আপনার WhatsApp-এ লগইন অ্যাক্সেস দেওয়া হবে এবং পুরো সাবস্ক্রিপশন পিরিয়ড জুড়ে ফুল ওয়ারেন্টি পাবেন।',
+        a: 'bKash বা Nagad-এ অর্ডার করার ৫–১৫ মিনিটের মধ্যেই (দেরি হলে সর্বোচ্চ ১ ঘণ্টা) আপনার WhatsApp-এ লগইন অ্যাক্সেস দেওয়া হবে এবং যেকোনো টেকনিক্যাল সমস্যা ২৪ ঘণ্টার মধ্যে সমাধানসহ পুরো মেয়াদে ফুল ওয়ারেন্টি পাবেন।',
       },
     ],
   },
@@ -396,7 +405,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'buy elevenlabs creator plan bd',
     ],
     imageUrl: '/assets/aistudio/ElevenLabs_AI_Voice_Promotion_eaad8036.png',
-    deliveryTime: 'Account Credentials (Username & Password) · ১০–২০ মিনিট',
+    deliveryTime: STANDARD_DELIVERY_SUMMARY,
     warrantyNote: 'ডেলিভারির আগে Creator Plan ও ১৩১,০০০ ক্রেডিট ব্যালেন্স ভেরিফায়েড।',
     inStock: true,
     sortOrder: 4,
@@ -448,7 +457,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
       {
         heading: 'কমার্শিয়াল রাইটস ও Username-Password ডেলিভারি',
-        body: 'অর্ডার কনফার্ম করার ১০–২০ মিনিটের মধ্যেই আপনার WhatsApp নম্বরে সম্পূর্ণ ভেরিফায়েড Account Credentials (Username & Password) ডেলিভারি দেওয়া হবে। Creator Plan-এর সাথে থাকা কমার্শিয়াল রাইটসের কারণে আপনার YouTube চ্যানেল মনিটাইজেশন বা ফ্রিল্যান্সিং মার্কেটপ্লেসের ক্লায়েন্ট প্রজেক্টে নিশ্চিন্তে ব্যবহার করতে পারবেন।',
+        body: 'অর্ডার কনফার্ম করার ৫–১৫ মিনিটের মধ্যেই (দেরি হলে সর্বোচ্চ ১ ঘণ্টা) আপনার WhatsApp নম্বরে সম্পূর্ণ ভেরিফায়েড Account Credentials (Username & Password) ডেলিভারি দেওয়া হবে এবং যেকোনো টেকনিক্যাল সমস্যা ২৪ ঘণ্টার মধ্যে সমাধান করা হবে।',
       },
     ],
     faqs: [
@@ -502,7 +511,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'veo 3 flow notebooklm plus bd',
     ],
     imageUrl: '/assets/aistudio/Google_AI_Pro_Neon_Marketing_Banner_a500823c.png',
-    deliveryTime: 'Activated on Your Own Email (১০–৩০ মিনিট)',
+    deliveryTime: STANDARD_DELIVERY_SUMMARY,
     warrantyNote:
       '3 Months Validity · Activated on your own email (Subject to Google policies)',
     inStock: true,
@@ -663,7 +672,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'buy canva pro via bkash nagad',
     ],
     imageUrl: '/assets/aistudio/Canva_Pro_Digital_Design_Promo_c33b8603.png',
-    deliveryTime: 'Instant Delivery 24/7 (Team Invitation)',
+    deliveryTime: STANDARD_DELIVERY_SUMMARY,
     warrantyNote: 'Warranty advertised; duration unspecified · No password sharing required',
     inStock: true,
     sortOrder: 6,
@@ -771,7 +780,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
       {
         q: 'অর্ডার করার কতক্ষণের মধ্যে ডেলিভারি পাবো?',
-        a: 'Instant delivery 24/7 সাপোর্ট রয়েছে—অর্ডার ও পেমেন্ট কনফার্ম হওয়ার পর দ্রুত আপনার WhatsApp ও ইমেইলে Team Invite লিংক পাঠিয়ে দেওয়া হয়।',
+        a: 'সাধারণত ৫–১৫ মিনিটের মধ্যে ফাস্ট ডেলিভারি (দেরি হলে সর্বোচ্চ ১ ঘণ্টা) দেওয়া হয় এবং আপনার WhatsApp ও ইমেইলে Team Invite লিংক পৌঁছে যায়। কোনো টেকনিক্যাল সমস্যা হলে ২৪ ঘণ্টার মধ্যে সমাধান করা হয়।',
       },
       {
         q: 'মোবাইল ও কম্পিউটার সব ডিভাইসে ব্যবহার করা যাবে কি?',
@@ -780,6 +789,151 @@ export const DEFAULT_PRODUCTS: Product[] = [
       {
         q: 'এই প্যাকেজের ওয়ারেন্টি কেমন?',
         a: 'এতে Warranty advertised (duration unspecified) সুবিধা রয়েছে। ব্যবহারের সময় কোনো অ্যাক্সেস সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp-এ মেসেজ দিলে সহায়তা পাবেন।',
+      },
+    ],
+  },
+  {
+    id: 'vidiq-boost',
+    name: 'vidIQ Boost Plan',
+    slug: 'vidiq-boost-plan-price-in-bd',
+    brandName: 'vidIQ',
+    category: 'Video & Editing',
+    tagline:
+      '1 Month Private Personal Account: Password পরিবর্তনযোগ্য, 100% Official ও Full Warranty।',
+    description:
+      'Get vidIQ Boost Plan 1 Month Private Personal Account in Bangladesh at only ৳900! 100% official & authentic subscription where you can change the account password, backed by full warranty & support. Unlock YouTube Keyword Research, SEO Score, Daily Video Ideas, Competitor Tracking & Trend Alerts via bKash or Nagad.',
+    seoKeywords:
+      'vidIQ Boost Plan price in BD, vidIQ Boost 1 month Bangladesh, buy vidIQ Boost bKash, vidIQ private personal account BD, YouTube SEO tool vidIQ Bangladesh',
+    seoH1: 'vidIQ Boost Plan 1 Month (Private Account) in Bangladesh',
+    seoTitle: 'vidIQ Boost Plan Price in BD (৳900 / 1 Month) – Private Account | AI BuySelling',
+    seoDescription:
+      'Buy vidIQ Boost Plan 1 Month Private Personal Account in Bangladesh for ৳900 via bKash or Nagad. 100% official, password changeable, full warranty & fast WhatsApp delivery.',
+    productTags: [
+      'vidIQ Boost Plan price in bd',
+      'vidiq boost 1 month private account',
+      'buy vidiq boost via bkash nagad',
+      'vidiq personal account bangladesh',
+      'youtube seo tool vidiq bd',
+    ],
+    imageUrl: '/assets/aistudio/vidIQ_Boost_Plan_Digital_Storefront_e7884caf.png',
+    deliveryTime: STANDARD_DELIVERY_SUMMARY,
+    warrantyNote: '100% Official & Authentic · Full Warranty & Support · Password Changeable',
+    inStock: true,
+    sortOrder: 7,
+    features: [
+      'Account Type: Personal Private Account (Change password anytime)',
+      '100% Official and Authentic vidIQ Boost Plan · 1 Month Validity',
+      'YouTube Keyword Research, Real-Time SEO Score & Tag Suggestions',
+      'Daily Video Ideas, Competitor Tracking, Trend Alerts & Full Warranty',
+    ],
+    plans: [
+      {
+        id: 'vidiq-boost-1m',
+        label: '1 Month (Private Personal)',
+        duration: '1 Month',
+        priceBdt: 900,
+        note: 'Personal Account · Password Changeable · 100% Official · Full Warranty',
+      },
+    ],
+    accountSpecs: [
+      {
+        title: 'vidIQ Boost Plan – 1 Month Private Account Details',
+        rows: [
+          { label: 'Price', value: '৳900' },
+          { label: 'Subscription', value: 'vidIQ Boost Plan · 1 Month' },
+          {
+            label: 'Account Type',
+            value: 'Personal (Private Account)',
+            highlight: true,
+          },
+          {
+            label: 'Password Security',
+            value: 'You Can Change Account Password',
+            highlight: true,
+          },
+          { label: 'Authenticity', value: '100% Official and Authentic' },
+          { label: 'Warranty & Support', value: 'Full Warranty & Support' },
+          {
+            label: 'YouTube SEO Tools',
+            value: 'Keyword Research, SEO Score, AI Title & Tag Generator',
+          },
+          {
+            label: 'Growth Features',
+            value: 'Daily Ideas, Competitor Tracking, Trend Alerts & AI Coach',
+          },
+        ],
+      },
+    ],
+    importantNotices: [
+      'Account Type: Dedicated Personal Private Account — not shared with other buyers.',
+      'You can change the account password immediately after receiving your login credentials.',
+      '100% official and authentic vidIQ Boost Plan subscription with YouTube-safe access.',
+      'Full Warranty & Support included for the entire 1-month subscription period.',
+    ],
+    longDescription: [
+      {
+        heading: "What's Included in vidIQ Boost Plan (1 Month)",
+        body: 'বাংলাদেশের YouTuber, ভিডিও মার্কেটার এবং ফ্রিল্যান্স চ্যানেল ম্যানেজারদের জন্য সবচেয়ে শক্তিশালী YouTube SEO ও চ্যানেল গ্রোথ টুল হলো vidIQ Boost। মাত্র ৳৯০০ টাকায় পাচ্ছেন ১ মাসের প্রাইভেট পার্সোনাল অ্যাকাউন্ট:',
+        bullets: [
+          {
+            label: 'Personal Private Account',
+            detail: 'Exclusive individual access; change password anytime.',
+          },
+          {
+            label: '100% Official & Authentic',
+            detail: 'Genuine vidIQ Boost subscription with full reliability.',
+          },
+          {
+            label: 'Keyword & Tag Research',
+            detail: 'Find low-competition, high-search YouTube keywords.',
+          },
+          {
+            label: 'Daily Video Ideas & AI Coach',
+            detail: 'AI-tailored content ideas & title suggestions for your niche.',
+          },
+          {
+            label: 'Competitor & Trend Alerts',
+            detail: 'Track rival channels and spot trending topics early.',
+          },
+          {
+            label: 'Full Warranty & Support',
+            detail: 'Dedicated WhatsApp assistance throughout the 1-month validity.',
+          },
+        ],
+      },
+      {
+        heading: 'vidIQ Boost Plan Price in BD — কেন আমাদের Private Account সেরা?',
+        body: 'অন্য শেয়ার্ড অ্যাকাউন্টের তুলনায় Personal Private vidIQ Boost অ্যাকাউন্টে আপনার চ্যানেলের সার্চ ডাটা, সেভ করা কিওয়ার্ড ও কম্পিটিটর লিস্ট সম্পূর্ণ আলাদা ও নিরাপদ থাকে। ডেলিভারির পরই আপনি নিজের পাসওয়ার্ড পরিবর্তন করতে পারবেন এবং Web ড্যাশবোর্ড ও vidIQ Chrome Extension-এ লগইন করে প্রতিটি ভিডিও আপলোডের আগে SEO Score, থাম্বনেইল প্রিভিউ ও ট্যাগ অপ্টিমাইজ করতে পারবেন।',
+      },
+    ],
+    faqs: [
+      {
+        q: 'vidIQ Boost Plan 1 Month price in BD কতো?',
+        a: 'AI BuySelling-এ ১ মাসের vidIQ Boost Plan Private Personal অ্যাকাউন্টের মূল্য মাত্র ৳৯০০। কোনো ডলার কার্ড ছাড়াই bKash বা Nagad-এ কিনতে পারবেন।',
+      },
+      {
+        q: 'এটি কি Shared নাকি Personal Private Account?',
+        a: 'এটি সম্পূর্ণ একটি Personal Private Account। অন্য কোনো ইউজার এই অ্যাকাউন্ট ব্যবহার করবে না।',
+      },
+      {
+        q: 'ডেলিভারি পাওয়ার পর কি অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন করা যাবে?',
+        a: 'হ্যাঁ, ডেলিভারি পাওয়ার পরপরই আপনি নিজে থেকে vidIQ অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন করে নিতে পারবেন।',
+      },
+      {
+        q: 'এটি কি 100% Official এবং Authentic সাবস্ক্রিপশন?',
+        a: 'হ্যাঁ, এটি 100% Official ও Authentic vidIQ Boost সাবস্ক্রিপশন এবং পুরো ১ মাস জুড়ে Full Warranty & Support পাচ্ছেন।',
+      },
+      {
+        q: 'vidIQ Boost দিয়ে কি বাংলা ও ইংরেজি দুই ধরনের YouTube চ্যানেল গ্রো করা যায়?',
+        a: 'অবশ্যই। বাংলা, ইংরেজি বা আন্তর্জাতিক—যেকোনো নিশের YouTube চ্যানেলের জন্য Keyword Research, SEO Score, Daily Ideas এবং Competitor Tracking ব্যবহার করতে পারবেন।',
+      },
+      {
+        q: 'অর্ডার করার কতক্ষণের মধ্যে অ্যাকাউন্ট ডেলিভারি পাবো?',
+        a: 'bKash বা Nagad পেমেন্ট ভেরিফিকেশনের পর সাধারণত ৫–১৫ মিনিটের মধ্যে (দেরি হলে সর্বোচ্চ ১ ঘণ্টা) আপনার WhatsApp নম্বরে প্রাইভেট অ্যাকাউন্টের লগইন তথ্য পাঠানো হয় এবং যেকোনো টেকনিক্যাল সমস্যা ২৪ ঘণ্টার মধ্যে সমাধান করা হয়।',
+      },
+      {
+        q: 'ওয়ারেন্টি পিরিয়ডে কোনো সমস্যা হলে কীভাবে সাপোর্ট পাবো?',
+        a: 'পুরো ১ মাসের ফুল ওয়ারেন্টি রয়েছে। যেকোনো টেকনিক্যাল বা লগইন সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp সাপোর্টে মেসেজ দিলে দ্রুত সমাধান পাবেন।',
       },
     ],
   },
@@ -792,7 +946,7 @@ export const STORE_FAQS = [
   },
   {
     q: 'পেমেন্ট করার কতক্ষণের মধ্যে অ্যাকাউন্ট ডেলিভারি পাবো?',
-    a: 'আমাদের সাপোর্ট আওয়ারে (সকাল ৯:০০ – রাত ১১:৩০) পেমেন্ট যাচাইয়ের পর সাধারণত ৫ থেকে ২০ মিনিটের মধ্যে আপনার WhatsApp নম্বরে লগইন অ্যাক্সেস পাঠিয়ে দেওয়া হয়। Track Order পেজ থেকেও লাইভ স্ট্যাটাস দেখতে পারবেন।',
+    a: '⚡ Fast Delivery: ৫–১৫ মিনিটের মধ্যেই WhatsApp নম্বরে লগইন অ্যাক্সেস পাঠিয়ে দেওয়া হয় (দেরি হলে সর্বোচ্চ ১ ঘণ্টা)। এছাড়া যেকোনো টেকনিক্যাল সমস্যা ২৪ ঘণ্টার মধ্যে সমাধান করা হয়।',
   },
   {
     q: 'Shared এবং Personal/Private অ্যাকাউন্টের মধ্যে পার্থক্য কী?',
