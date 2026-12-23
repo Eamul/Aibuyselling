@@ -8,17 +8,22 @@ import {
   query,
   serverTimestamp,
   setDoc,
+  Timestamp,
+  where,
   writeBatch,
 } from 'firebase/firestore';
 import {
   Check,
+  Copy,
   ExternalLink,
   LogOut,
   Mail,
+  MessageSquareHeart,
   Plus,
   RefreshCw,
   Save,
   Shield,
+  X,
 } from 'lucide-react';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import {
@@ -38,8 +43,16 @@ import {
   OrderStatus,
   Product,
   ProductCategory,
+  ReviewTokenItem,
   StoreSettings,
 } from '../types';
+import {
+  buildWhatsappReviewMessage,
+  deriveAccountType,
+  generateSecureId,
+  normalizeBdWhatsappDigits,
+} from '../utils/reviews';
+import { AdminReviewsTab } from './AdminReviewsTab';
 
 interface AdminDashboardProps {
   user: User | null;
@@ -47,6 +60,7 @@ interface AdminDashboardProps {
   products: Product[];
   storeSettings: StoreSettings;
   onRefreshStore: () => Promise<void>;
+  onRefreshReviews: () => Promise<void>;
 }
 
 export function AdminDashboard({
@@ -55,8 +69,9 @@ export function AdminDashboard({
   products,
   storeSettings,
   onRefreshStore,
+  onRefreshReviews,
 }: AdminDashboardProps) {
-  const [tab, setTab] = useState<'orders' | 'products' | 'settings'>('orders');
+  const [tab, setTab] = useState<'orders' | 'reviews' | 'products' | 'settings'>('orders');
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
   const [statusFilter, setStatusFilter] = useState<'all' | OrderStatus>('all');
@@ -86,6 +101,16 @@ export function AdminDashboard({
     ok: boolean;
     text: string;
   } | null>(null);
+
+  const [creatingInviteFor, setCreatingInviteFor] = useState<string | null>(null);
+  const [reviewInviteModal, setReviewInviteModal] = useState<{
+    orderCode: string;
+    customerName: string;
+    waLink: string;
+    reviewLink: string;
+    message: string;
+  } | null>(null);
+  const [inviteCopied, setInviteCopied] = useState(false);
 
   const isAuthorizedAdmin =
     Boolean(user) &&
@@ -331,6 +356,97 @@ export function AdminDashboard({
     }
   };
 
+  const handleOpenReviewInvite = async (order: OrderRecord) => {
+    setCreatingInviteFor(order.orderCode);
+    setInviteCopied(false);
+    try {
+      // Reuse existing active token for this order if one exists
+      const existingQ = query(
+        collection(db, 'reviewTokens'),
+        where('orderCode', '==', order.orderCode),
+        limit(5),
+      );
+      const existingSnap = await getDocs(existingQ);
+      let tokenId = '';
+      const nowMs = Date.now();
+      for (const docSnap of existingSnap.docs) {
+        const d = docSnap.data() as {
+          status?: string;
+          expiresAt?: { toMillis?: () => number; seconds?: number };
+        };
+        const expMs = d.expiresAt?.toMillis
+          ? d.expiresAt.toMillis()
+          : (d.expiresAt?.seconds || 0) * 1000;
+        if (d.status === 'active' && expMs > nowMs) {
+          tokenId = docSnap.id;
+          break;
+        }
+      }
+
+      if (!tokenId) {
+        tokenId = generateSecureId('rt_', 26);
+        const items: ReviewTokenItem[] = order.items.slice(0, 10).map((item) => {
+          const matchedProd = products.find((p) => p.id === item.productId);
+          return {
+            productId: item.productId,
+            productSlug: matchedProd?.slug || item.productId,
+            productName: item.productName.slice(0, 120),
+            planLabel: item.planLabel.slice(0, 100),
+            accountType: deriveAccountType(item.planLabel),
+            orderItemKey: generateSecureId('oi_', 16),
+          };
+        });
+
+        await setDoc(doc(db, 'reviewTokens', tokenId), {
+          orderCode: order.orderCode,
+          displayName: order.customerName.trim().slice(0, 60) || 'ক্রেতা',
+          items,
+          status: 'active',
+          createdAt: serverTimestamp(),
+          expiresAt: Timestamp.fromMillis(nowMs + 30 * 24 * 60 * 60 * 1000),
+        });
+      }
+
+      const origin = window.location.origin.includes('localhost')
+        ? window.location.origin
+        : 'https://aibuyselling.com';
+      const reviewLink = `${origin}/review/${tokenId}`;
+      const message = buildWhatsappReviewMessage(reviewLink);
+      const waDigits = normalizeBdWhatsappDigits(order.whatsappNumber);
+      const waLink = `https://wa.me/${waDigits}?text=${encodeURIComponent(message)}`;
+
+      setReviewInviteModal({
+        orderCode: order.orderCode,
+        customerName: order.customerName,
+        waLink,
+        reviewLink,
+        message,
+      });
+    } catch (error) {
+      try {
+        handleFirestoreError(
+          error,
+          OperationType.CREATE,
+          'reviewTokens',
+        );
+      } catch (wrapped) {
+        console.error(wrapped);
+      }
+    } finally {
+      setCreatingInviteFor(null);
+    }
+  };
+
+  const handleCopyInvite = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setInviteCopied(true);
+      setTimeout(() => setInviteCopied(false), 1800);
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  };
+
   if (!authReady) {
     return (
       <div className="max-w-[1000px] mx-auto px-4 py-16 text-center text-sm text-slate-500">
@@ -405,19 +521,26 @@ export function AdminDashboard({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
-            {(['orders', 'products', 'settings'] as const).map((t) => (
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
+            {(
+              [
+                { key: 'orders', label: 'Orders' },
+                { key: 'reviews', label: 'রিভিউ ম্যানেজমেন্ট' },
+                { key: 'products', label: 'Products' },
+                { key: 'settings', label: 'Settings' },
+              ] as const
+            ).map((t) => (
               <button
-                key={t}
+                key={t.key}
                 type="button"
-                onClick={() => setTab(t)}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-md capitalize transition-colors cursor-pointer ${
-                  tab === t
+                onClick={() => setTab(t.key)}
+                className={`px-3.5 py-1.5 text-xs font-semibold rounded-md whitespace-nowrap transition-colors cursor-pointer ${
+                  tab === t.key
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                {t}
+                {t.label}
               </button>
             ))}
           </div>
@@ -528,6 +651,21 @@ export function AdminDashboard({
                         <span className="text-xs font-semibold capitalize text-emerald-700">
                           {order.status}
                         </span>
+                        {order.status === 'delivered' && (
+                          <button
+                            type="button"
+                            disabled={creatingInviteFor === order.orderCode}
+                            onClick={() => handleOpenReviewInvite(order)}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-lg cursor-pointer"
+                          >
+                            <MessageSquareHeart className="w-3.5 h-3.5" />
+                            <span>
+                              {creatingInviteFor === order.orderCode
+                                ? 'তৈরি হচ্ছে...'
+                                : 'WhatsApp-এ রিভিউ চাইুন'}
+                            </span>
+                          </button>
+                        )}
                         <a
                           href={waLink}
                           target="_blank"
@@ -604,6 +742,13 @@ export function AdminDashboard({
             </div>
           )}
         </div>
+      )}
+
+      {tab === 'reviews' && (
+        <AdminReviewsTab
+          products={products}
+          onRefreshStoreReviews={onRefreshReviews}
+        />
       )}
 
       {tab === 'products' && (
@@ -1094,6 +1239,96 @@ export function AdminDashboard({
                   {testEmailFeedback.text}
                 </span>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* WhatsApp Review Request Preview Modal */}
+      {reviewInviteModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="WhatsApp-এ রিভিউ চাইুন"
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setReviewInviteModal(null)}
+        >
+          <div
+            className="bg-white rounded-xl max-w-lg w-full p-6 space-y-4 shadow-xl border border-slate-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">
+                  WhatsApp-এ রিভিউ রিকোয়েস্ট প্রিভিউ
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Order: <span className="font-mono">{reviewInviteModal.orderCode}</span> ·{' '}
+                  {reviewInviteModal.customerName}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReviewInviteModal(null)}
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-lg p-4 text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">
+              {reviewInviteModal.message}
+            </div>
+
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-semibold text-slate-600">
+                ইউনিক রিভিউ লিংক (৩০ দিন মেয়াদ):
+              </p>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  readOnly
+                  value={reviewInviteModal.reviewLink}
+                  className="flex-1 px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-700"
+                />
+                <button
+                  type="button"
+                  onClick={() => handleCopyInvite(reviewInviteModal.reviewLink)}
+                  className="inline-flex items-center gap-1 px-3 py-2 border border-slate-200 hover:bg-slate-50 rounded-lg text-xs font-medium text-slate-700 cursor-pointer shrink-0"
+                >
+                  {inviteCopied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>কপি হয়েছে</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>কপি</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setReviewInviteModal(null)}
+                className="px-4 py-2 border border-slate-200 text-slate-700 text-xs font-medium rounded-lg hover:bg-slate-50 cursor-pointer"
+              >
+                বন্ধ করুন
+              </button>
+              <a
+                href={reviewInviteModal.waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg"
+              >
+                <span>WhatsApp-এ পাঠান</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>

@@ -1,16 +1,22 @@
 import { ShoppingCart } from 'lucide-react';
 import { useState } from 'react';
-import { Product, ProductPlan } from '../types';
+import { Product, ProductPlan, ProductRatingSummary } from '../types';
+import { formatRatingBn, toBanglaNumber } from '../utils/reviews';
+import { StarDisplay } from './StarRating';
 
 interface ProductCardProps {
   product: Product;
+  ratingSummary?: ProductRatingSummary;
   onSelectProduct: (product: Product, selectedPlan: ProductPlan) => void;
+  onViewReviews?: (product: Product) => void;
   onQuickAdd: (product: Product, selectedPlan: ProductPlan) => void;
 }
 
 export function ProductCard({
   product,
+  ratingSummary,
   onSelectProduct,
+  onViewReviews,
   onQuickAdd,
 }: ProductCardProps) {
   const [selectedPlanId, setSelectedPlanId] = useState(
@@ -22,6 +28,7 @@ export function ProductCard({
     product.plans.find((p) => p.id === selectedPlanId) || product.plans[0];
 
   const productHref = `/product/${product.slug}`;
+  const hasRealReviews = Boolean(ratingSummary && ratingSummary.count > 0);
 
   return (
     <article className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
@@ -74,6 +81,38 @@ export function ProductCard({
             <h3 className="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug line-clamp-1">
               {product.name}
             </h3>
+          </a>
+
+          <a
+            href={`${productHref}#reviews`}
+            onClick={(e) => {
+              e.preventDefault();
+              if (onViewReviews) {
+                onViewReviews(product);
+              } else {
+                onSelectProduct(product, selectedPlan);
+              }
+            }}
+            className="mt-1 inline-flex flex-wrap items-center gap-1 text-[11px] sm:text-xs text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer"
+          >
+            {hasRealReviews && ratingSummary ? (
+              <>
+                <StarDisplay rating={ratingSummary.average} size="xs" />
+                <span className="font-semibold text-slate-900 tabular-nums">
+                  {formatRatingBn(ratingSummary.average)}
+                </span>
+                <span className="text-slate-500">
+                  ({toBanglaNumber(ratingSummary.count)}টি রিভিউ)
+                </span>
+              </>
+            ) : (
+              <>
+                <StarDisplay rating={0} size="xs" />
+                <span className="text-slate-500 hover:text-emerald-700 underline-offset-2 hover:underline">
+                  রিভিউ দেখুন
+                </span>
+              </>
+            )}
           </a>
 
           <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mt-1 line-clamp-2">

@@ -1,4 +1,4 @@
-import { Product } from '../types';
+import { Product, ProductRatingSummary } from '../types';
 
 const SITE_ORIGIN = 'https://aibuyselling.com';
 const DEFAULT_TITLE =
@@ -55,13 +55,21 @@ function setDynamicSchema(schemaObject: Record<string, unknown> | null): void {
 }
 
 export function applySeoForRoute(options: {
-  view: 'store' | 'product' | 'track' | 'admin';
+  view: 'store' | 'product' | 'track' | 'admin' | 'review';
   product?: Product | null;
+  ratingSummary?: ProductRatingSummary | null;
 }): void {
-  const { view, product } = options;
+  const { view, product, ratingSummary } = options;
 
   if (view === 'admin') {
     document.title = 'Admin Dashboard | AI BuySelling';
+    setMetaTag('name', 'robots', 'noindex, nofollow');
+    setDynamicSchema(null);
+    return;
+  }
+
+  if (view === 'review') {
+    document.title = 'রিভিউ দিন | AI BuySelling';
     setMetaTag('name', 'robots', 'noindex, nofollow');
     setDynamicSchema(null);
     return;
@@ -167,6 +175,17 @@ export function applySeoForRoute(options: {
         },
         ...(additionalProperties.length > 0
           ? { additionalProperty: additionalProperties }
+          : {}),
+        ...(ratingSummary && ratingSummary.count > 0
+          ? {
+              aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: ratingSummary.average.toFixed(1),
+                reviewCount: String(ratingSummary.count),
+                bestRating: '5',
+                worstRating: '1',
+              },
+            }
           : {}),
         offers:
           product.plans.length > 1

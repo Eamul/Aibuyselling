@@ -1,7 +1,7 @@
 import { Menu, ShoppingCart, X } from 'lucide-react';
 import { useState } from 'react';
 
-export type ActiveView = 'store' | 'product' | 'track' | 'admin';
+export type ActiveView = 'store' | 'product' | 'track' | 'admin' | 'review';
 
 interface HeaderProps {
   announcementText: string;

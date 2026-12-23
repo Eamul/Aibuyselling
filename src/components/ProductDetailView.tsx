@@ -1,3 +1,4 @@
+import { User } from 'firebase/auth';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -12,12 +13,25 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { STANDARD_DELIVERY_LINES } from '../data/catalog';
-import { Product, ProductPlan } from '../types';
+import {
+  Product,
+  ProductPlan,
+  ProductRatingSummary,
+  ReviewRecord,
+} from '../types';
+import { formatRatingBn, toBanglaNumber } from '../utils/reviews';
+import { ProductReviewsSection } from './ProductReviewsSection';
+import { StarDisplay } from './StarRating';
 
 interface ProductDetailViewProps {
   product: Product;
   initialPlan: ProductPlan | null;
   relatedProducts: Product[];
+  reviews: ReviewRecord[];
+  ratingSummary?: ProductRatingSummary;
+  reviewsLoading: boolean;
+  user: User | null;
+  onRefreshReviews: () => Promise<void>;
   onBackToStore: () => void;
   onSelectRelated: (product: Product) => void;
   onAddToCart: (product: Product, plan: ProductPlan) => void;
@@ -28,6 +42,11 @@ export function ProductDetailView({
   product,
   initialPlan,
   relatedProducts,
+  reviews,
+  ratingSummary,
+  reviewsLoading,
+  user,
+  onRefreshReviews,
   onBackToStore,
   onSelectRelated,
   onAddToCart,
@@ -45,6 +64,13 @@ export function ProductDetailView({
     setImgFailed(false);
     setOpenFaqIndex(0);
     setAddedFeedback(false);
+    if (window.location.hash === '#reviews') {
+      setTimeout(() => {
+        document
+          .getElementById('reviews')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
   }, [product, initialPlan]);
 
   const selectedPlan =
@@ -147,9 +173,39 @@ export function ProductDetailView({
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
               {product.seoH1 || `${product.name} Subscription in Bangladesh`}
             </h1>
+
+            <a
+              href="#reviews"
+              onClick={(e) => {
+                e.preventDefault();
+                document
+                  .getElementById('reviews')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="mb-3 inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer"
+            >
+              {ratingSummary && ratingSummary.count > 0 ? (
+                <>
+                  <StarDisplay rating={ratingSummary.average} size="sm" />
+                  <span className="font-bold text-slate-900 tabular-nums">
+                    {formatRatingBn(ratingSummary.average)}
+                  </span>
+                  <span>
+                    ({toBanglaNumber(ratingSummary.count)}টি রিভিউ)
+                  </span>
+                </>
+              ) : (
+                <>
+                  <StarDisplay rating={0} size="sm" />
+                  <span className="hover:underline underline-offset-2">
+                    ক্রেতাদের রিভিউ দেখুন
+                  </span>
+                </>
+              )}
+            </a>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
               {product.description}
@@ -467,6 +523,15 @@ export function ProductDetailView({
           ))}
         </section>
       )}
+
+      {/* Customer Reviews Section */}
+      <ProductReviewsSection
+        product={product}
+        reviews={reviews}
+        loading={reviewsLoading}
+        user={user}
+        onRefreshReviews={onRefreshReviews}
+      />
 
       {/* Related Subscriptions */}
       {relatedProducts.length > 0 && (

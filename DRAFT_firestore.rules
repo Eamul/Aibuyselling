@@ -12,6 +12,10 @@ service cloud.firestore {
       return id is string && id.size() >= 2 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    function isValidTokenId(id) {
+      return id is string && id.size() >= 16 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
     function isValidOrderId(id) {
       return id is string && id.size() >= 10 && id.size() <= 16 && id.matches('^ORD-[A-Z0-9]{6,12}$');
     }
@@ -43,6 +47,12 @@ service cloud.firestore {
       return val is string && val.size() >= 4 && val.size() <= 16 && (
         val.matches('^[0-9]{4}$') ||
         val.matches('^(\\+?88)?01[3-9][0-9]{8}$')
+      );
+    }
+
+    function isValidSafeHttpsOrEmpty(url, maxLen) {
+      return url is string && url.size() <= maxLen && (
+        url == '' || url.matches('^https://[^\\s]+$')
       );
     }
 
@@ -137,6 +147,82 @@ service cloud.firestore {
       data.updatedAt is timestamp;
     }
 
+    function isValidReview(data) {
+      return data.keys().hasAll([
+        'productId', 'productSlug', 'productName', 'planLabel', 'accountType',
+        'displayName', 'avatarUrl', 'rating', 'comment', 'productAnswer',
+        'screenshotUrl', 'isVerified', 'source', 'status', 'orderItemKey',
+        'userId', 'helpfulCount', 'adminReply', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'productId', 'productSlug', 'productName', 'planLabel', 'accountType',
+        'displayName', 'avatarUrl', 'rating', 'comment', 'productAnswer',
+        'screenshotUrl', 'isVerified', 'source', 'status', 'orderItemKey',
+        'userId', 'helpfulCount', 'adminReply', 'adminRepliedAt',
+        'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.productId) &&
+      data.productSlug is string && data.productSlug.size() >= 2 && data.productSlug.size() <= 80 && data.productSlug.matches('^[a-z0-9\\-]+$') &&
+      data.productName is string && data.productName.size() >= 2 && data.productName.size() <= 120 &&
+      data.planLabel is string && data.planLabel.size() >= 2 && data.planLabel.size() <= 100 &&
+      data.accountType in ['Shared', 'Personal', 'General'] &&
+      data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 60 &&
+      isValidSafeHttpsOrEmpty(data.avatarUrl, 300) &&
+      data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+      data.comment is string && data.comment.size() >= 3 && data.comment.size() <= 2000 &&
+      data.productAnswer is string && data.productAnswer.size() <= 500 &&
+      isValidSafeHttpsOrEmpty(data.screenshotUrl, 500) &&
+      data.isVerified is bool &&
+      data.source in ['website', 'whatsapp_link', 'admin_import'] &&
+      data.status in ['pending', 'published', 'spam'] &&
+      data.orderItemKey is string && data.orderItemKey.size() <= 100 && (data.orderItemKey == '' || data.orderItemKey.matches('^[a-zA-Z0-9_\\-]+$')) &&
+      data.userId is string && data.userId.size() >= 3 && data.userId.size() <= 128 &&
+      data.helpfulCount is int && data.helpfulCount >= 0 && data.helpfulCount <= 100000 &&
+      data.adminReply is string && data.adminReply.size() <= 800 &&
+      (!('adminRepliedAt' in data) || data.adminRepliedAt == null || data.adminRepliedAt is timestamp) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidReviewToken(data) {
+      return data.keys().hasAll([
+        'orderCode', 'displayName', 'items', 'status', 'createdAt', 'expiresAt'
+      ]) &&
+      data.keys().hasOnly([
+        'orderCode', 'displayName', 'items', 'status', 'createdAt', 'expiresAt'
+      ]) &&
+      isValidOrderId(data.orderCode) &&
+      data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 60 &&
+      data.items is list && data.items.size() >= 1 && data.items.size() <= 10 && data.items[0] is map &&
+      data.status in ['active', 'revoked'] &&
+      data.createdAt is timestamp &&
+      data.expiresAt is timestamp;
+    }
+
+    function isValidReviewReceipt(data) {
+      return data.keys().hasAll([
+        'reviewId', 'tokenId', 'orderItemKey', 'itemIndex', 'productId', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'reviewId', 'tokenId', 'orderItemKey', 'itemIndex', 'productId', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.reviewId) &&
+      isValidTokenId(data.tokenId) &&
+      isValidId(data.orderItemKey) &&
+      data.itemIndex is int && data.itemIndex >= 0 && data.itemIndex < 10 &&
+      isValidId(data.productId) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidReviewVote(data) {
+      return data.keys().hasAll(['reviewId', 'voterKey', 'createdAt']) &&
+      data.keys().hasOnly(['reviewId', 'voterKey', 'createdAt']) &&
+      isValidId(data.reviewId) &&
+      data.voterKey is string && data.voterKey.size() >= 12 && data.voterKey.size() <= 64 && data.voterKey.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.createdAt is timestamp;
+    }
+
     // --- Collection Rules ---
 
     // 1. Products Catalog (Public Read, Admin Write)
@@ -205,7 +291,144 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidOrderId(orderId);
     }
 
-    // 5. Admin Directory (Locked down, read own or admin)
+    // 5. Public Customer Reviews (PII-free; published public, pending/spam admin or author)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (
+        existing().status == 'published' ||
+        isAdmin() ||
+        (isSignedIn() && existing().userId == request.auth.uid)
+      );
+      allow list: if existing().status == 'published' ||
+        isAdmin() ||
+        (isSignedIn() && existing().userId == request.auth.uid);
+      allow create: if isValidId(reviewId) &&
+        isValidReview(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          // Tier 1: Admin import / moderation create
+          isAdmin() ||
+          // Tier 2: Verified buyer via unguessable WhatsApp review link (atomic split-collection receipt)
+          (
+            incoming().isVerified == true &&
+            incoming().source == 'whatsapp_link' &&
+            incoming().status == 'published' &&
+            incoming().helpfulCount == 0 &&
+            incoming().adminReply == '' &&
+            incoming().orderItemKey != '' &&
+            reviewId == 'rev_' + incoming().orderItemKey &&
+            (isSignedIn() ? incoming().userId == request.auth.uid : incoming().userId == 'whatsapp_buyer') &&
+            existsAfter(/databases/$(database)/documents/reviewReceipts/$(reviewId))
+          ) ||
+          // Tier 3: General public website review (unverified until admin approves; starts pending)
+          (
+            incoming().isVerified == false &&
+            incoming().source == 'website' &&
+            incoming().status == 'pending' &&
+            incoming().helpfulCount == 0 &&
+            incoming().adminReply == '' &&
+            incoming().orderItemKey == '' &&
+            (isSignedIn() ? incoming().userId == request.auth.uid : incoming().userId == 'guest')
+          )
+        );
+      allow update: if isValidId(reviewId) &&
+        isValidReview(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          // Tier 1: Admin moderation (publish/spam/reply)
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'adminReply', 'adminRepliedAt', 'updatedAt'
+            ])
+          ) ||
+          // Tier 2: Signed-in author edits own review (cannot fake verified/status/helpful/reply)
+          (
+            isSignedIn() &&
+            existing().userId == request.auth.uid &&
+            incoming().userId == existing().userId &&
+            incoming().productId == existing().productId &&
+            incoming().isVerified == existing().isVerified &&
+            incoming().source == existing().source &&
+            incoming().status == existing().status &&
+            incoming().orderItemKey == existing().orderItemKey &&
+            incoming().helpfulCount == existing().helpfulCount &&
+            incoming().adminReply == existing().adminReply &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'rating', 'comment', 'productAnswer', 'planLabel',
+              'accountType', 'displayName', 'screenshotUrl', 'updatedAt'
+            ])
+          ) ||
+          // Tier 3: Public helpful vote (+1 only on published reviews)
+          (
+            existing().status == 'published' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['helpfulCount', 'updatedAt']) &&
+            incoming().helpfulCount == existing().helpfulCount + 1
+          )
+        );
+      allow delete: if isAdmin() && isValidId(reviewId);
+    }
+
+    // 6. WhatsApp Review Invitation Tokens (Single-Doc Lookup by Secret Token, Admin Manage)
+    match /reviewTokens/{tokenId} {
+      allow get: if isValidTokenId(tokenId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidTokenId(tokenId) &&
+        isValidReviewToken(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() &&
+        isValidTokenId(tokenId) &&
+        isValidReviewToken(incoming()) &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidTokenId(tokenId);
+    }
+
+    // 7. Split-Collection Private Verification Receipts (No public read; prevents token leakage & enforces verified purchase integrity)
+    match /reviewReceipts/{reviewId} {
+      allow get: if isAdmin() && isValidId(reviewId);
+      allow list: if isAdmin();
+      allow create: if isValidId(reviewId) &&
+        isValidReviewReceipt(incoming()) &&
+        incoming().reviewId == reviewId &&
+        reviewId == 'rev_' + incoming().orderItemKey &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/reviews/$(reviewId)) &&
+        getAfter(/databases/$(database)/documents/reviews/$(reviewId)).data.orderItemKey == incoming().orderItemKey &&
+        getAfter(/databases/$(database)/documents/reviews/$(reviewId)).data.productId == incoming().productId &&
+        getAfter(/databases/$(database)/documents/reviews/$(reviewId)).data.isVerified == true &&
+        exists(/databases/$(database)/documents/reviewTokens/$(incoming().tokenId)) &&
+        get(/databases/$(database)/documents/reviewTokens/$(incoming().tokenId)).data.status == 'active' &&
+        get(/databases/$(database)/documents/reviewTokens/$(incoming().tokenId)).data.expiresAt > request.time &&
+        incoming().itemIndex < get(/databases/$(database)/documents/reviewTokens/$(incoming().tokenId)).data.items.size() &&
+        get(/databases/$(database)/documents/reviewTokens/$(incoming().tokenId)).data.items[incoming().itemIndex].orderItemKey == incoming().orderItemKey &&
+        get(/databases/$(database)/documents/reviewTokens/$(incoming().tokenId)).data.items[incoming().itemIndex].productId == incoming().productId;
+      allow update: if isAdmin() &&
+        isValidId(reviewId) &&
+        isValidReviewReceipt(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(reviewId);
+    }
+
+    // 8. Helpful Vote Records (Write-Once Atomic Dedup, Admin Read)
+    match /reviewVotes/{voteId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(voteId) &&
+        isValidReviewVote(incoming()) &&
+        voteId == incoming().reviewId + '_' + incoming().voterKey &&
+        incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/reviews/$(incoming().reviewId)) &&
+        get(/databases/$(database)/documents/reviews/$(incoming().reviewId)).data.status == 'published' &&
+        getAfter(/databases/$(database)/documents/reviews/$(incoming().reviewId)).data.helpfulCount ==
+          get(/databases/$(database)/documents/reviews/$(incoming().reviewId)).data.helpfulCount + 1;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(voteId);
+    }
+
+    // 9. Admin Directory (Locked down, read own or admin)
     match /admins/{uid} {
       allow get: if isValidId(uid) && isSignedIn() && (request.auth.uid == uid || isAdmin());
       allow list, create, update, delete: if false;

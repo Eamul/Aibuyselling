@@ -118,3 +118,60 @@ export interface OrderTrackingRecord {
   createdAt?: unknown;
   updatedAt?: unknown;
 }
+
+export type ReviewAccountType = 'Shared' | 'Personal' | 'General';
+export type ReviewStatus = 'pending' | 'published' | 'spam';
+export type ReviewSource = 'website' | 'whatsapp_link' | 'admin_import';
+
+export interface ReviewRecord {
+  id: string;
+  productId: string;
+  productSlug: string;
+  productName: string;
+  planLabel: string;
+  accountType: ReviewAccountType;
+  displayName: string;
+  avatarUrl: string;
+  rating: number;
+  comment: string;
+  productAnswer: string;
+  screenshotUrl: string;
+  isVerified: boolean;
+  source: ReviewSource;
+  status: ReviewStatus;
+  orderItemKey: string;
+  userId: string;
+  helpfulCount: number;
+  adminReply: string;
+  adminRepliedAt?: unknown;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+  isDemo?: boolean;
+}
+
+export interface ReviewTokenItem {
+  productId: string;
+  productSlug: string;
+  productName: string;
+  planLabel: string;
+  accountType: ReviewAccountType;
+  orderItemKey: string;
+}
+
+export interface ReviewTokenRecord {
+  id: string;
+  orderCode: string;
+  displayName: string;
+  items: ReviewTokenItem[];
+  status: 'active' | 'revoked';
+  createdAt?: unknown;
+  expiresAt?: unknown;
+}
+
+export interface ProductRatingSummary {
+  average: number;
+  count: number;
+  verifiedCount: number;
+  distribution: Record<1 | 2 | 3 | 4 | 5, number>;
+}
+

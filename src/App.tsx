@@ -7,6 +7,7 @@ import {
   limit,
   orderBy,
   query,
+  where,
 } from 'firebase/firestore';
 import { Search } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -20,15 +21,19 @@ import { HowItWorksAndFaq } from './components/HowItWorksAndFaq';
 import { ProductCard } from './components/ProductCard';
 import { ProductDetailView } from './components/ProductDetailView';
 import { ProductModal } from './components/ProductModal';
+import { ReviewSubmitPage } from './components/ReviewSubmitPage';
 import { TrackOrderView } from './components/TrackOrderView';
 import { DEFAULT_PRODUCTS, DEFAULT_STORE_SETTINGS } from './data/catalog';
 import { auth, db, handleFirestoreError, OperationType } from './firebase';
+import { computeRatingSummary } from './utils/reviews';
 import { applySeoForRoute } from './utils/seo';
 import {
   CartItem,
   Product,
   ProductCategory,
   ProductPlan,
+  ProductRatingSummary,
+  ReviewRecord,
   StoreSettings,
 } from './types';
 
@@ -41,23 +46,33 @@ const CATEGORIES: ('All' | ProductCategory)[] = [
   'Voice & Audio',
 ];
 
-function getRouteFromLocation(): { view: ActiveView; slug: string | null } {
+function getRouteFromLocation(): {
+  view: ActiveView;
+  slug: string | null;
+  reviewToken: string | null;
+} {
   const path = window.location.pathname.replace(/\/+$/, '');
   if (path === '/admin' || window.location.hash === '#/admin') {
-    return { view: 'admin', slug: null };
+    return { view: 'admin', slug: null, reviewToken: null };
   }
   if (path === '/track') {
-    return { view: 'track', slug: null };
+    return { view: 'track', slug: null, reviewToken: null };
+  }
+  if (path.startsWith('/review/')) {
+    const token = path.slice('/review/'.length).trim();
+    if (token) {
+      return { view: 'review', slug: null, reviewToken: token };
+    }
   }
   if (path.startsWith('/product/')) {
     const rawSlug = path.slice('/product/'.length).trim().toLowerCase();
     const slug =
       rawSlug === 'chatgpt-subscription-bd' ? 'chatgpt-plus' : rawSlug;
     if (slug) {
-      return { view: 'product', slug };
+      return { view: 'product', slug, reviewToken: null };
     }
   }
-  return { view: 'store', slug: null };
+  return { view: 'store', slug: null, reviewToken: null };
 }
 
 export default function App() {
@@ -70,9 +85,14 @@ export default function App() {
   const [activeProductSlug, setActiveProductSlug] = useState<string | null>(
     () => getRouteFromLocation().slug,
   );
+  const [activeReviewToken, setActiveReviewToken] = useState<string | null>(
+    () => getRouteFromLocation().reviewToken,
+  );
   const [trackCode, setTrackCode] = useState('');
 
   const [products, setProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
+  const [publishedReviews, setPublishedReviews] = useState<ReviewRecord[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
   const [storeSettings, setStoreSettings] = useState<StoreSettings>(
     DEFAULT_STORE_SETTINGS,
   );
@@ -156,9 +176,57 @@ export default function App() {
     }
   }, []);
 
+  const loadPublishedReviews = useCallback(async () => {
+    setReviewsLoading(true);
+    try {
+      const reviewsQ = query(
+        collection(db, 'reviews'),
+        where('status', '==', 'published'),
+        limit(500),
+      );
+      const snap = await getDocs(reviewsQ);
+      setPublishedReviews(
+        snap.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<ReviewRecord, 'id'>),
+        })),
+      );
+    } catch (error) {
+      try {
+        handleFirestoreError(error, OperationType.LIST, 'reviews');
+      } catch (wrapped) {
+        console.error(wrapped);
+      }
+    } finally {
+      setReviewsLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     loadStorefrontData();
-  }, [loadStorefrontData]);
+    loadPublishedReviews();
+  }, [loadStorefrontData, loadPublishedReviews]);
+
+  const reviewsByProduct = useMemo(() => {
+    const map = new Map<string, ReviewRecord[]>();
+    for (const rev of publishedReviews) {
+      const list = map.get(rev.productId);
+      if (list) {
+        list.push(rev);
+      } else {
+        map.set(rev.productId, [rev]);
+      }
+    }
+    return map;
+  }, [publishedReviews]);
+
+  const ratingsByProduct = useMemo(() => {
+    const map = new Map<string, ProductRatingSummary>();
+    for (const [productId, list] of reviewsByProduct.entries()) {
+      map.set(productId, computeRatingSummary(list));
+    }
+    return map;
+  }, [reviewsByProduct]);
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
@@ -186,14 +254,21 @@ export default function App() {
   }, [products, activeProductSlug]);
 
   useEffect(() => {
-    applySeoForRoute({ view: activeView, product: activeProduct });
-  }, [activeView, activeProduct]);
+    applySeoForRoute({
+      view: activeView,
+      product: activeProduct,
+      ratingSummary: activeProduct
+        ? ratingsByProduct.get(activeProduct.id) || null
+        : null,
+    });
+  }, [activeView, activeProduct, ratingsByProduct]);
 
   useEffect(() => {
     const syncRoute = () => {
       const next = getRouteFromLocation();
       setActiveView(next.view);
       setActiveProductSlug(next.slug);
+      setActiveReviewToken(next.reviewToken);
     };
     window.addEventListener('popstate', syncRoute);
     window.addEventListener('hashchange', syncRoute);
@@ -227,15 +302,28 @@ export default function App() {
     }
   };
 
-  const handleOpenProductPage = (prod: Product, plan?: ProductPlan) => {
+  const handleOpenProductPage = (
+    prod: Product,
+    plan?: ProductPlan,
+    hash?: string,
+  ) => {
     setModalInitialPlan(plan || null);
     setActiveProductSlug(prod.slug);
+    setActiveReviewToken(null);
     setActiveView('product');
-    const targetPath = `/product/${prod.slug}`;
-    if (window.location.pathname !== targetPath) {
+    const targetPath = `/product/${prod.slug}${hash || ''}`;
+    if (`${window.location.pathname}${window.location.hash}` !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (hash === '#reviews') {
+      setTimeout(() => {
+        document
+          .getElementById('reviews')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const addItemToCart = (product: Product, plan: ProductPlan) => {
@@ -395,8 +483,12 @@ export default function App() {
                       <ProductCard
                         key={product.id}
                         product={product}
+                        ratingSummary={ratingsByProduct.get(product.id)}
                         onSelectProduct={(prod, plan) => {
                           handleOpenProductPage(prod, plan);
+                        }}
+                        onViewReviews={(prod) => {
+                          handleOpenProductPage(prod, undefined, '#reviews');
                         }}
                         onQuickAdd={handleQuickAdd}
                       />
@@ -417,6 +509,11 @@ export default function App() {
                 relatedProducts={products.filter(
                   (p) => p.id !== activeProduct.id,
                 )}
+                reviews={reviewsByProduct.get(activeProduct.id) || []}
+                ratingSummary={ratingsByProduct.get(activeProduct.id)}
+                reviewsLoading={reviewsLoading}
+                user={user}
+                onRefreshReviews={loadPublishedReviews}
                 onBackToStore={() => handleNavigate('store', 'catalog')}
                 onSelectRelated={(rel) => handleOpenProductPage(rel)}
                 onAddToCart={addItemToCart}
@@ -451,6 +548,15 @@ export default function App() {
             />
           )}
 
+          {activeView === 'review' && activeReviewToken && (
+            <ReviewSubmitPage
+              token={activeReviewToken}
+              user={user}
+              onBackToStore={() => handleNavigate('store', 'catalog')}
+              onRefreshReviews={loadPublishedReviews}
+            />
+          )}
+
           {activeView === 'admin' && (
             <AdminDashboard
               user={user}
@@ -458,6 +564,7 @@ export default function App() {
               products={products}
               storeSettings={storeSettings}
               onRefreshStore={loadStorefrontData}
+              onRefreshReviews={loadPublishedReviews}
             />
           )}
         </main>
