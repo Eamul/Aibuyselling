@@ -86,14 +86,17 @@ export function ProductCard({
               role="group"
               aria-label={`Select plan for ${product.name}`}
             >
-              {product.plans.map((plan) => {
+              {product.plans.map((plan, idx) => {
                 const isSelected = plan.id === selectedPlan?.id;
+                const spanFull = product.plans.length === 3 && idx === 2;
                 return (
                   <button
                     key={plan.id}
                     type="button"
                     onClick={() => setSelectedPlanId(plan.id)}
                     className={`px-1 sm:px-2 py-1.5 text-[10px] sm:text-[11px] font-medium rounded-md transition-colors leading-tight text-center cursor-pointer ${
+                      spanFull ? 'col-span-2' : ''
+                    } ${
                       isSelected
                         ? 'bg-white text-slate-900 shadow-sm'
                         : 'text-slate-600 hover:text-slate-900'

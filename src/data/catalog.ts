@@ -28,19 +28,20 @@ export const DEFAULT_PRODUCTS: Product[] = [
     tagline:
       'GPT-4o, ভয়েস মোড, PDF অ্যানালাইসিস ও ইমেজ জেনারেশন—সবকিছু এখন টাকায় (BDT)।',
     description:
-      'কোনো আন্তর্জাতিক ডুয়েল-কারেন্সি কার্ড ছাড়াই বাংলাদেশে বসে ChatGPT Plus সাবস্ক্রিপশন কিনুন bKash বা Nagad-এ। GPT-4o, ফাইল ও PDF অ্যানালাইসিস, DALL-E ইমেজ জেনারেশন এবং রিজনিং মডেলের প্রিমিয়াম অ্যাক্সেস পাচ্ছেন Shared Account অথবা Dedicated Personal Account প্ল্যানে।',
+      'কোনো আন্তর্জাতিক ডুয়েল-কারেন্সি কার্ড ছাড়াই বাংলাদেশে বসে ChatGPT Plus সাবস্ক্রিপশন কিনুন bKash বা Nagad-এ। GPT-4o, GPT 6.3 Astra, ফাইল ও PDF অ্যানালাইসিস, DALL-E ইমেজ জেনারেশন এবং রিজনিং মডেলের প্রিমিয়াম অ্যাক্সেস পাচ্ছেন Shared Account, Dedicated Personal Account অথবা আপনার নিজের ইমেইলে অ্যাক্টিভেটেড Personal (GPT 6.3 Astra) প্ল্যানে।',
     seoKeywords:
-      'chatgpt plus subscriptions price in bd, chatgpt plus price in bangladesh, buy chatgpt plus bkash, chatgpt plus nagad bd, chatgpt plus shared account bd',
+      'chatgpt plus subscriptions price in bd, chatgpt plus own mail bangladesh, gpt 6.3 astra chatgpt plus bd, buy chatgpt plus bkash, chatgpt plus shared account bd',
     seoH1: 'ChatGPT Plus Subscription in Bangladesh',
     seoTitle:
-      'ChatGPT Plus Subscriptions Price in BD (৳280) – bKash & Nagad | AI BuySelling',
+      'ChatGPT Plus Subscriptions Price in BD (৳280–৳2,450) | AI BuySelling',
     seoDescription:
-      'Buy ChatGPT Plus subscription in Bangladesh from ৳280/month via bKash or Nagad. Choose Shared Account or Dedicated Personal Account with 5 min–24h WhatsApp delivery.',
+      'Buy ChatGPT Plus in Bangladesh via bKash or Nagad. Shared (৳280), Dedicated Personal (৳2,200), or Own-Mail Personal with GPT 6.3 Astra (৳2,450, pay after trying, instant delivery).',
     productTags: [
       'chatgpt plus subscriptions price in bd',
       'chatgpt plus price in bangladesh',
+      'chatgpt plus on own mail bd',
+      'gpt 6.3 astra bangladesh',
       'buy chatgpt plus via bkash',
-      'chatgpt plus dedicated personal account bd',
       'chatgpt plus shared account price bd',
     ],
     imageUrl: '/assets/aistudio/ChatGPT_Plus_Premium_Access_Banner_a6938a38.png',
@@ -50,8 +51,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
     sortOrder: 1,
     features: [
       'লেটেস্ট GPT-4o ও প্রিমিয়াম AI রিজনিং মডেলের ফুল অ্যাক্সেস',
+      'Own-Mail Personal প্ল্যানে GPT 6.3 Astra ও আগে ব্যবহার করে পেমেন্টের সুবিধা',
       'PDF, Excel, কোড ও ইমেজ আপলোড করে দ্রুত অ্যানালাইসিস',
-      'ফাস্ট ও প্রায়োরিটি রেসপন্স স্পিড — পিক আওয়ারেও কোনো দেরি নয়',
       'DALL-E ইমেজ জেনারেশন, ওয়েব ব্রাউজিং ও Custom GPTs সুবিধা',
     ],
     plans: [
@@ -68,6 +69,13 @@ export const DEFAULT_PRODUCTS: Product[] = [
         duration: '1 Month',
         priceBdt: 2200,
         note: 'Dedicated Personal Account · 1 Month Validity · Fast Delivery: 5–15 Min',
+      },
+      {
+        id: 'chatgpt-personal-own-mail',
+        label: 'Personal (Own Mail · GPT 6.3 Astra)',
+        duration: '1 Month',
+        priceBdt: 2450,
+        note: 'On Your Own Mail · GPT 6.3 Astra · আগে ব্যবহার করে দেখে পেমেন্ট · Instant Delivery',
       },
     ],
     accountSpecs: [
@@ -87,43 +95,64 @@ export const DEFAULT_PRODUCTS: Product[] = [
         features: 'Access to premium AI models and features.',
         deliveryTime: '⚡ Fast Delivery: 5–15 Min (Delays up to 1 Hr)',
       },
+      {
+        title: '3. Personal (Own Mail · GPT 6.3 Astra)',
+        rows: [
+          { label: 'Account Type', value: 'Personal ChatGPT Plus' },
+          { label: 'Activation', value: 'On Your Own Mail', highlight: true },
+          { label: 'AI Model', value: 'GPT 6.3 Astra' },
+          { label: 'Validity', value: '1 Month' },
+          {
+            label: 'Payment Policy',
+            value: 'আগে ব্যবহার করে দেখবেন, তারপর টাকা দিবেন',
+            highlight: true,
+          },
+          { label: 'Price', value: '৳2,450' },
+          { label: 'Delivery Time', value: 'Instant Delivery', highlight: true },
+        ],
+      },
     ],
     importantNotices: [
       'Shared accounts are used by multiple users.',
       'Personal accounts are dedicated to one customer.',
+      'Personal (Own Mail · GPT 6.3 Astra · ৳2,450) activates on your own email with Instant Delivery — আগে ব্যবহার করে দেখবেন, তারপর টাকা দিবেন।',
       'No returns or refunds are accepted after purchase.',
       'Please read the product details carefully before ordering.',
     ],
     longDescription: [
       {
         heading: 'ChatGPT Plus Subscriptions Price in BD — বাংলাদেশে সহজ সমাধান',
-        body: 'বাংলাদেশে ফ্রিল্যান্সিং, সফটওয়্যার ডেভেলপমেন্ট, ডিজিটাল মার্কেটিং, কনটেন্ট রাইটিং এবং একাডেমিক রিসার্চের জন্য ChatGPT Plus এখন সবচেয়ে প্রয়োজনীয় AI টুল। আন্তর্জাতিক ডলার কার্ড না থাকায় অনেকেই সরাসরি সাবস্ক্রিপশন নিতে পারেন না। AI BuySelling-এ আপনি মাত্র ৳২৮০ টাকায় Shared Account অথবা ৳২,২০০ টাকায় Dedicated Personal Account নিতে পারবেন সম্পূর্ণ বাংলাদেশি টাকায় (bKash ও Nagad-এর মাধ্যমে)।',
+        body: 'বাংলাদেশে ফ্রিল্যান্সিং, সফটওয়্যার ডেভেলপমেন্ট, ডিজিটাল মার্কেটিং, কনটেন্ট রাইটিং এবং একাডেমিক রিসার্চের জন্য ChatGPT Plus এখন সবচেয়ে প্রয়োজনীয় AI টুল। আন্তর্জাতিক ডলার কার্ড না থাকায় অনেকেই সরাসরি সাবস্ক্রিপশন নিতে পারেন না। AI BuySelling-এ আপনি মাত্র ৳২৮০ টাকায় Shared Account, ৳২,২০০ টাকায় Dedicated Personal Account অথবা ৳২,৪৫০ টাকায় নিজের ইমেইলে অ্যাক্টিভেটেড Personal (GPT 6.3 Astra) প্ল্যান নিতে পারবেন সম্পূর্ণ বাংলাদেশি টাকায় (bKash ও Nagad-এর মাধ্যমে)।',
       },
       {
-        heading: 'Shared Account vs Dedicated Personal Account — কোনটি আপনার জন্য সেরা?',
-        body: 'আপনি যদি বাজেট-ফ্রেন্ডলি খরচে GPT-4o, প্রিমিয়াম AI মডেল ও রিসার্চ ফিচার ব্যবহার করতে চান, তাহলে Shared Account প্ল্যানটি বেছে নিতে পারেন—যেখানে একাধিক ইউজার একসাথে শেয়ার্ড স্লটে অ্যাক্সেস ব্যবহার করেন। আর আপনার প্রজেক্ট যদি সম্পূর্ণ প্রাইভেট হয়, চ্যাট হিস্ট্রি একান্ত ব্যক্তিগত রাখতে চান বা অফিস/টিম ছাড়াই একা ব্যবহার করতে চান, তাহলে Dedicated Personal Account নেওয়া সবচেয়ে নিরাপদ ও নিরবচ্ছিন্ন সমাধান।',
+        heading: 'তিনটি প্ল্যানের মধ্যে কোনটি আপনার জন্য সেরা?',
+        body: 'বাজেট-ফ্রেন্ডলি খরচে প্রিমিয়াম AI মডেল ও রিসার্চ ফিচার ব্যবহার করতে চাইলে Shared Account (৳২৮০) বেছে নিতে পারেন। আলাদা প্রাইভেট অ্যাকাউন্ট চাইলে Dedicated Personal Account (৳২,২০০) ভালো অপশন। আর যদি নিজের ইমেইলেই অ্যাক্টিভেশন, GPT 6.3 Astra মডেল ব্যবহারের সুবিধা, ইনস্ট্যান্ট ডেলিভারি এবং আগে ব্যবহার করে দেখে পরে পেমেন্ট করার নিশ্চয়তা চান—তাহলে Personal (Own Mail · GPT 6.3 Astra · ৳২,৪৫০) আপনার জন্য সেরা পছন্দ।',
       },
       {
         heading: 'কেন AI BuySelling থেকে ChatGPT Plus নেবেন?',
-        body: 'আমাদের অর্ডার প্রসেস সম্পূর্ণ সহজ ও স্বচ্ছ। bKash বা Nagad Send Money করার পর আপনার WhatsApp নম্বর ও পেমেন্ট নম্বর (পূর্ণ নম্বর অথবা শেষ ৪ ডিজিট; TrxID ঐচ্ছিক) দিয়ে অর্ডার কনফার্ম করলেই সাধারণত ৫–১৫ মিনিটের মধ্যে (দেরি হলে সর্বোচ্চ ১ ঘণ্টা) ডেলিভারি দেওয়া হয়, এবং যেকোনো টেকনিক্যাল সমস্যা ২৪ ঘণ্টার মধ্যে সমাধান করা হয়।',
+        body: 'আমাদের অর্ডার প্রসেস সম্পূর্ণ সহজ ও স্বচ্ছ। Own-Mail GPT 6.3 Astra প্ল্যানে আপনি আগে ব্যবহার করে নিশ্চিত হয়ে তারপর টাকা পরিশোধ করতে পারবেন। আর অন্য প্ল্যানগুলোতে bKash বা Nagad Send Money করে আপনার WhatsApp নম্বর ও পেমেন্ট নম্বর (পূর্ণ নম্বর অথবা শেষ ৪ ডিজিট; TrxID ঐচ্ছিক) দিয়ে অর্ডার কনফার্ম করলেই দ্রুত ডেলিভারি দেওয়া হয়, এবং যেকোনো টেকনিক্যাল সমস্যা ২৪ ঘণ্টার মধ্যে সমাধান করা হয়।',
       },
     ],
     faqs: [
       {
         q: 'ChatGPT Plus subscription price in Bangladesh কতো?',
-        a: 'AI BuySelling-এ ১ মাসের ChatGPT Plus Shared Account-এর দাম ৳২৮০ এবং Dedicated Personal Account-এর দাম ৳২,২০০। কোনো লুকানো চার্জ বা ডলার কার্ডের প্রয়োজন নেই।',
+        a: 'AI BuySelling-এ ১ মাসের ChatGPT Plus Shared Account-এর দাম ৳২৮০, Dedicated Personal Account-এর দাম ৳২,২০০ এবং Personal (Own Mail · GPT 6.3 Astra) প্ল্যানের দাম ৳২,৪৫০। কোনো লুকানো চার্জ বা ডলার কার্ডের প্রয়োজন নেই।',
+      },
+      {
+        q: 'Personal (Own Mail · GPT 6.3 Astra) প্ল্যানটির বিশেষ সুবিধা কী?',
+        a: 'এই প্ল্যানটি সরাসরি আপনার নিজের ইমেইলে অ্যাক্টিভেট করে দেওয়া হয়, এতে GPT 6.3 Astra ব্যবহার করতে পারবেন, ডেলিভারি পাবেন ইনস্ট্যান্ট এবং সবচেয়ে বড় সুবিধা হলো—আপনি আগে ব্যবহার করে দেখবেন, তারপর ৳২,৪৫০ টাকা দিবেন।',
       },
       {
         q: 'Shared Account এবং Dedicated Personal Account-এর মধ্যে মূল পার্থক্য কী?',
-        a: 'Shared Account একাধিক কাস্টমার শেয়ার করে ব্যবহার করেন, তাই এর দাম অনেক কম। অন্যদিকে Dedicated Personal Account শুধুমাত্র একজন কাস্টমারের জন্যই নির্ধারিত থাকে, ফলে আপনার চ্যাট ও প্রাইভেসি সম্পূর্ণ আলাদা থাকে।',
+        a: 'Shared Account একাধিক কাস্টমার শেয়ার করে ব্যবহার করেন, তাই এর দাম অনেক কম। অন্যদিকে Dedicated Personal Account এবং Own-Mail Personal অ্যাকাউন্ট শুধুমাত্র একজন কাস্টমারের জন্যই নির্ধারিত থাকে, ফলে আপনার চ্যাট ও প্রাইভেসি সম্পূর্ণ আলাদা থাকে।',
       },
       {
         q: 'অর্ডার করার পর কত সময়ের মধ্যে ডেলিভারি পাবো?',
-        a: 'সাধারণত ৫–১৫ মিনিটের মধ্যেই WhatsApp-এ ফাস্ট ডেলিভারি দেওয়া হয়, আর ব্যস্ততা থাকলে সর্বোচ্চ ১ ঘণ্টা পর্যন্ত সময় লাগতে পারে। কোনো টেকনিক্যাল সমস্যা দেখা দিলে ২৪ ঘণ্টার মধ্যে সমাধান করা হয়।',
+        a: 'Personal (Own Mail · GPT 6.3 Astra) প্ল্যানে Instant Delivery দেওয়া হয়। অন্যান্য প্ল্যানে সাধারণত ৫–১৫ মিনিটের মধ্যে (দেরি হলে সর্বোচ্চ ১ ঘণ্টা) WhatsApp-এ ডেলিভারি দেওয়া হয়। কোনো টেকনিক্যাল সমস্যা দেখা দিলে ২৪ ঘণ্টার মধ্যে সমাধান করা হয়।',
       },
       {
         q: 'পেমেন্ট করার পর কি রিটার্ন বা রিফান্ড পাওয়া যাবে?',
-        a: 'না, ডিজিটাল সাবস্ক্রিপশন প্রোডাক্ট হওয়ায় একবার পারচেজ ও ডেলিভারি সম্পন্ন হলে কোনো রিটার্ন বা রিফান্ড গ্রহণ করা হয় না। তাই অর্ডার করার আগে অনুগ্রহ করে Shared এবং Personal প্ল্যানের বিস্তারিত ও Important Notice ভালোভাবে পড়ে নিন।',
+        a: 'না, ডিজিটাল সাবস্ক্রিপশন প্রোডাক্ট হওয়ায় একবার পারচেজ ও ডেলিভারি সম্পন্ন হলে কোনো রিটার্ন বা রিফান্ড গ্রহণ করা হয় না। তাই অর্ডার করার আগে অনুগ্রহ করে সব প্ল্যানের বিস্তারিত ও Important Notice ভালোভাবে পড়ে নিন।',
       },
       {
         q: 'bKash বা Nagad-এ অর্ডার করতে কি TrxID দেওয়া বাধ্যতামূলক?',

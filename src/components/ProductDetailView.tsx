@@ -188,14 +188,17 @@ export function ProductDetailView({
                 Select Account Plan
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {product.plans.map((plan) => {
+                {product.plans.map((plan, idx) => {
                   const active = plan.id === selectedPlan?.id;
+                  const spanFull = product.plans.length === 3 && idx === 2;
                   return (
                     <button
                       key={plan.id}
                       type="button"
                       onClick={() => setSelectedPlanId(plan.id)}
                       className={`text-left p-4 rounded-xl border transition-colors cursor-pointer ${
+                        spanFull ? 'sm:col-span-2' : ''
+                      } ${
                         active
                           ? 'border-emerald-600 bg-emerald-50/60'
                           : 'border-slate-200 hover:border-slate-300 bg-white'
@@ -275,7 +278,11 @@ export function ProductDetailView({
 
           <div
             className={`grid grid-cols-1 gap-5 ${
-              product.accountSpecs.length > 1 ? 'md:grid-cols-2' : ''
+              product.accountSpecs.length >= 3
+                ? 'md:grid-cols-2 lg:grid-cols-3'
+                : product.accountSpecs.length === 2
+                  ? 'md:grid-cols-2'
+                  : ''
             }`}
           >
             {product.accountSpecs.map((spec) => {
