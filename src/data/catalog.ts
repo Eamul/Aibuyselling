@@ -12,7 +12,7 @@ export const STANDARD_DELIVERY_LINES = [
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   bkashNumber: '01405656871',
   nagadNumber: '01405656871',
-  whatsappNumber: '01405656871',
+  whatsappNumber: '01985481363',
   announcementText:
     '৫–১৫ মিনিটে WhatsApp ডেলিভারি · bKash ও Nagad (Send Money): 01405656871',
   supportHours: 'সকাল ৯:০০ – রাত ১১:৩০ (প্রতিদিন)',
