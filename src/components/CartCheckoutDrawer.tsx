@@ -583,7 +583,9 @@ export function CartCheckoutDrawer({
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition-colors"
                 >
-                  <span>WhatsApp-এ রিসিপ্ট পাঠান</span>
+                  <span>
+                    WhatsApp-এ রিসিপ্ট পাঠান ({storeSettings.whatsappNumber})
+                  </span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
                 <button

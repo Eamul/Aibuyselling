@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2, Clock, MessageSquare, ShieldCheck } from 'luc
 import { useState } from 'react';
 
 interface HeroProps {
+  whatsappNumber: string;
   onBrowseCatalog: () => void;
   onTrackOrder: () => void;
 }
@@ -9,8 +10,14 @@ interface HeroProps {
 const HERO_IMAGE =
   '/assets/aistudio/Bangladesh_Digital_Subscription_Marketplace_c1eb78b4.png';
 
-export function Hero({ onBrowseCatalog, onTrackOrder }: HeroProps) {
+export function Hero({
+  whatsappNumber,
+  onBrowseCatalog,
+  onTrackOrder,
+}: HeroProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const cleanWa = whatsappNumber.replace(/[^0-9]/g, '');
+  const waHref = `https://wa.me/${cleanWa.startsWith('88') ? cleanWa : `88${cleanWa}`}`;
 
   return (
     <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-12">
@@ -106,17 +113,22 @@ export function Hero({ onBrowseCatalog, onTrackOrder }: HeroProps) {
             </p>
           </div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-4 flex items-start gap-3">
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-white border border-slate-200 hover:border-emerald-300 rounded-xl p-4 flex items-start gap-3 transition-colors"
+        >
           <MessageSquare className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-semibold text-slate-900">
               WhatsApp সাপোর্ট
             </p>
-            <p className="text-xs text-slate-500 mt-0.5">
-              প্রতিদিন সরাসরি কাস্টমার সহায়তা
+            <p className="text-xs font-mono font-semibold text-emerald-700 mt-0.5">
+              {whatsappNumber}
             </p>
           </div>
-        </div>
+        </a>
       </div>
     </section>
   );

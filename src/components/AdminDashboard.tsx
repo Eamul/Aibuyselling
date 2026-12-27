@@ -231,7 +231,7 @@ export function AdminDashboard({
           : orderStatusDraft === 'processing'
             ? 'Payment verified. Preparing your account access.'
             : orderStatusDraft === 'cancelled'
-              ? 'Order cancelled. Contact WhatsApp support for details.'
+              ? `Order cancelled. Contact WhatsApp support (${storeSettings.whatsappNumber}) for details.`
               : 'Waiting for TrxID verification.';
 
       batch.update(doc(db, 'orderTracking', order.orderCode), {

@@ -405,6 +405,7 @@ export default function App() {
           {activeView === 'store' && (
             <>
               <Hero
+                whatsappNumber={storeSettings.whatsappNumber}
                 onBrowseCatalog={() => handleNavigate('store', 'catalog')}
                 onTrackOrder={() => handleNavigate('track')}
               />
@@ -497,7 +498,10 @@ export default function App() {
                 )}
               </section>
 
-              <HowItWorksAndFaq bkashNumber={storeSettings.bkashNumber} />
+              <HowItWorksAndFaq
+                bkashNumber={storeSettings.bkashNumber}
+                whatsappNumber={storeSettings.whatsappNumber}
+              />
             </>
           )}
 
@@ -505,6 +509,7 @@ export default function App() {
             activeProduct ? (
               <ProductDetailView
                 product={activeProduct}
+                whatsappNumber={storeSettings.whatsappNumber}
                 initialPlan={modalInitialPlan}
                 relatedProducts={products.filter(
                   (p) => p.id !== activeProduct.id,

@@ -14,7 +14,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   nagadNumber: '01405656871',
   whatsappNumber: '01985481363',
   announcementText:
-    '৫–১৫ মিনিটে WhatsApp ডেলিভারি · bKash ও Nagad (Send Money): 01405656871',
+    'bKash ও Nagad: 01405656871 · WhatsApp সাপোর্ট: 01985481363',
   supportHours: 'সকাল ৯:০০ – রাত ১১:৩০ (প্রতিদিন)',
 };
 
@@ -512,7 +512,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
       {
         q: 'ডেলিভারির সময় ক্রেডিট কম থাকলে বা লগইন সমস্যা হলে কী করবো?',
-        a: 'ডেলিভারির আগেই আমরা ১৩১,০০০ ক্রেডিট ব্যালেন্স চেক করে পাঠাই। কোনো লগইন বা টেকনিক্যাল সমস্যা হলে Order ID সহ WhatsApp-এ যোগাযোগ করলে দ্রুত সমাধান পাবেন।',
+        a: 'ডেলিভারির আগেই আমরা ১৩১,০০০ ক্রেডিট ব্যালেন্স চেক করে পাঠাই। কোনো লগইন বা টেকনিক্যাল সমস্যা হলে Order ID সহ WhatsApp (01985481363)-এ যোগাযোগ করলে দ্রুত সমাধান পাবেন।',
       },
     ],
   },
@@ -752,7 +752,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'Activation is provided through a Canva Team Invitation sent to your own email (enter your email at checkout or share via WhatsApp).',
       'No Canva account password sharing is required at any time.',
       'Your personal projects and designs remain private to your own workspace.',
-      'Warranty is advertised with duration unspecified — contact WhatsApp support with your Order ID if you ever need assistance.',
+      'Warranty is advertised with duration unspecified — contact WhatsApp support (01985481363) with your Order ID if you ever need assistance.',
     ],
     longDescription: [
       {
@@ -817,7 +817,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
       {
         q: 'এই প্যাকেজের ওয়ারেন্টি কেমন?',
-        a: 'এতে Warranty advertised (duration unspecified) সুবিধা রয়েছে। ব্যবহারের সময় কোনো অ্যাক্সেস সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp-এ মেসেজ দিলে সহায়তা পাবেন।',
+        a: 'এতে Warranty advertised (duration unspecified) সুবিধা রয়েছে। ব্যবহারের সময় কোনো অ্যাক্সেস সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp (01985481363)-এ মেসেজ দিলে সহায়তা পাবেন।',
       },
     ],
   },
@@ -926,7 +926,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
           },
           {
             label: 'Full Warranty & Support',
-            detail: 'Dedicated WhatsApp assistance throughout the 1-month validity.',
+            detail: 'Dedicated WhatsApp assistance (01985481363) throughout the 1-month validity.',
           },
         ],
       },
@@ -962,7 +962,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
       {
         q: 'ওয়ারেন্টি পিরিয়ডে কোনো সমস্যা হলে কীভাবে সাপোর্ট পাবো?',
-        a: 'পুরো ১ মাসের ফুল ওয়ারেন্টি রয়েছে। যেকোনো টেকনিক্যাল বা লগইন সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp সাপোর্টে মেসেজ দিলে দ্রুত সমাধান পাবেন।',
+        a: 'পুরো ১ মাসের ফুল ওয়ারেন্টি রয়েছে। যেকোনো টেকনিক্যাল বা লগইন সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp সাপোর্ট (01985481363)-এ মেসেজ দিলে দ্রুত সমাধান পাবেন।',
       },
     ],
   },
@@ -983,6 +983,6 @@ export const STORE_FAQS = [
   },
   {
     q: 'সাবস্ক্রিপশন চলাকালীন কোনো সমস্যা হলে কী করবো?',
-    a: 'প্রতিটি সাবস্ক্রিপশনের নির্ধারিত ওয়ারেন্টি ও ব্যবহারের নিয়মাবলী রয়েছে। কোনো লগইন বা অ্যাক্সেস সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp-এ মেসেজ দিন—দ্রুত সমাধান পাবেন।',
+    a: 'প্রতিটি সাবস্ক্রিপশনের নির্ধারিত ওয়ারেন্টি ও ব্যবহারের নিয়মাবলী রয়েছে। কোনো লগইন বা অ্যাক্সেস সমস্যা হলে আপনার Order ID সহ আমাদের WhatsApp (01985481363)-এ মেসেজ দিন—দ্রুত সমাধান পাবেন।',
   },
 ];

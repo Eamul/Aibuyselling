@@ -4,10 +4,16 @@ import { STORE_FAQS } from '../data/catalog';
 
 interface HowItWorksAndFaqProps {
   bkashNumber: string;
+  whatsappNumber: string;
 }
 
-export function HowItWorksAndFaq({ bkashNumber }: HowItWorksAndFaqProps) {
+export function HowItWorksAndFaq({
+  bkashNumber,
+  whatsappNumber,
+}: HowItWorksAndFaqProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const cleanWa = whatsappNumber.replace(/[^0-9]/g, '');
+  const waHref = `https://wa.me/${cleanWa.startsWith('88') ? cleanWa : `88${cleanWa}`}`;
 
   return (
     <section
@@ -54,7 +60,16 @@ export function HowItWorksAndFaq({ bkashNumber }: HowItWorksAndFaqProps) {
               </h3>
               <p className="text-sm text-slate-600 mt-1 leading-relaxed">
                 TrxID ভেরিফিকেশনের পর ৫–১৫ মিনিটের মধ্যে সরাসরি আপনার WhatsApp
-                নম্বরে লগইন ডিটেইলস পৌঁছে যাবে।
+                নম্বরে লগইন ডিটেইলস পৌঁছে যাবে। সাপোর্ট নম্বর:{' '}
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono font-semibold text-emerald-700 hover:underline"
+                >
+                  {whatsappNumber}
+                </a>
+                ।
               </p>
             </div>
           </div>

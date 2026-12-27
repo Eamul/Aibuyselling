@@ -25,6 +25,7 @@ import { StarDisplay } from './StarRating';
 
 interface ProductDetailViewProps {
   product: Product;
+  whatsappNumber: string;
   initialPlan: ProductPlan | null;
   relatedProducts: Product[];
   reviews: ReviewRecord[];
@@ -40,6 +41,7 @@ interface ProductDetailViewProps {
 
 export function ProductDetailView({
   product,
+  whatsappNumber,
   initialPlan,
   relatedProducts,
   reviews,
@@ -52,6 +54,8 @@ export function ProductDetailView({
   onAddToCart,
   onBuyNow,
 }: ProductDetailViewProps) {
+  const cleanWa = whatsappNumber.replace(/[^0-9]/g, '');
+  const waHref = `https://wa.me/${cleanWa.startsWith('88') ? cleanWa : `88${cleanWa}`}`;
   const [selectedPlanId, setSelectedPlanId] = useState<string>(
     initialPlan?.id || product.plans[0]?.id || '',
   );
@@ -148,7 +152,16 @@ export function ProductDetailView({
             <div className="flex items-start gap-2.5">
               <Zap className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
               <span>
-                bKash ও Nagad (Send Money) পেমেন্ট · সরাসরি WhatsApp-এ ডেলিভারি
+                bKash ও Nagad (Send Money) পেমেন্ট · সরাসরি WhatsApp-এ ডেলিভারি (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono font-semibold text-emerald-400 hover:underline"
+                >
+                  {whatsappNumber}
+                </a>
+                )
               </span>
             </div>
             <div className="flex items-start gap-2.5">
